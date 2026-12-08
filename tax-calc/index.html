@@ -224,6 +224,8 @@
   footer strong{color:#7C8695;font-weight:700}
   footer .foot-brand{margin-top:10px;font-size:11px;font-weight:800;color:#8A94A6}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  /* 임시 숨김 블록(2026-12-08): 광고·제휴 자리 표시 박스. hidden 속성을 지우면 다시 보입니다. */
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -246,8 +248,8 @@
     </div>
   </header>
 
-  <!-- AD SLOT : TOP -->
-  <div class="ad-slot" aria-hidden="true">
+  <!-- AD SLOT : TOP — 임시 숨김(2026-12-08). 실제 애드센스 코드를 넣을 때 아래 div의 hidden 속성을 지우고 adsbygoogle 스크립트로 교체하세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
     <span class="ad-tag">AD</span>
     <div class="ad-title">구글 애드센스 · 상단 반응형 광고 슬롯</div>
     <div class="ad-desc">adsbygoogle 자리 (예시)</div>
@@ -441,15 +443,15 @@
     <a class="guide-more" href="https://gangple.tistory.com/category/%EA%B8%88%EC%9C%B5%C2%B7%EC%A7%80%EC%9B%90%EA%B8%88" target="_blank" rel="noopener">연말정산·지원금 글 전체 보기 →</a>
   </section>
 
-  <!-- AD SLOT : MID -->
-  <div class="ad-slot" aria-hidden="true">
+  <!-- AD SLOT : MID — 임시 숨김(2026-12-08). 실제 애드센스 코드를 넣을 때 아래 div의 hidden 속성을 지우고 adsbygoogle 스크립트로 교체하세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
     <span class="ad-tag">AD</span>
     <div class="ad-title">구글 애드센스 · 본문 중간 광고 슬롯</div>
     <div class="ad-desc">결과 확인 직후 노출 지점 (예시)</div>
   </div>
 
-  <!-- AFFILIATE -->
-  <section class="card aff-card" aria-label="수익화 영역 예시">
+  <!-- AFFILIATE — 임시 숨김(2026-12-08). 실제 쿠팡 파트너스·금융 제휴 링크를 넣을 때 아래 section의 hidden 속성을 지우고 링크로 교체하세요. -->
+  <section class="card aff-card" aria-label="수익화 영역 예시" hidden>
     <div class="aff-head">
       <h2>제휴 수익 영역</h2>
       <span>예시</span>
@@ -483,8 +485,8 @@
     </ul>
   </details>
 
-  <!-- AD SLOT : BOTTOM -->
-  <div class="ad-slot tall" aria-hidden="true">
+  <!-- AD SLOT : BOTTOM — 임시 숨김(2026-12-08). 실제 애드센스 코드를 넣을 때 아래 div의 hidden 속성을 지우고 adsbygoogle 스크립트로 교체하세요. -->
+  <div class="ad-slot tall" aria-hidden="true" hidden>
     <span class="ad-tag">AD</span>
     <div class="ad-title">구글 애드센스 · 하단 고정형 광고 슬롯</div>
     <div class="ad-desc">스크롤 끝 도달 지점 (예시)</div>

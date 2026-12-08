@@ -690,9 +690,11 @@
     rows += bdRow({
       name: "기본한도",
       amount: won(c.base) + "원",
-      desc: c.excess > 0
-        ? "공제액 " + won(c.gross) + "원 → 기본한도 " + man(c.baseLim) + "만원 적용"
-        : "공제액 " + won(c.gross) + "원 전액 인정 (기본한도 " + man(c.baseLim) + "만원)",
+      desc: c.gross === 0
+        ? "문턱을 넘으면 기본한도 " + man(c.baseLim) + "만원까지 공제돼요"
+        : (c.excess > 0
+            ? "공제액 " + won(c.gross) + "원 → 기본한도 " + man(c.baseLim) + "만원 적용"
+            : "공제액 " + won(c.gross) + "원 전액 인정 (기본한도 " + man(c.baseLim) + "만원)"),
       bar: c.baseLim > 0 ? clampPct(c.gross / c.baseLim * 100) : 0,
       meta: "한도 " + man(c.baseLim) + "만원",
       metaRight: c.excess > 0 ? "초과 " + won(c.excess) + "원" : "여유 " + won(Math.max(0, c.baseLim - c.gross)) + "원"

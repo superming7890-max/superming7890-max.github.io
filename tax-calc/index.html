@@ -215,6 +215,19 @@
   .aff-cta{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:11px;padding:10px;border-radius:12px;background:var(--blue-soft);color:var(--blue-d);font-size:12px;font-weight:800;letter-spacing:-.01em}
   .aff-foot{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:9.5px;line-height:1.55;color:#A9B2C0}
 
+  /* ---------- CROSS LINK ---------- */
+  .crosslink{
+    display:flex;align-items:center;gap:11px;margin:0 16px 14px;padding:14px 15px;
+    border-radius:18px;background:linear-gradient(135deg,#E6FBF5 0%,#EDF3FF 100%);
+    border:1px solid #D5EFE7;text-decoration:none;color:inherit;
+  }
+  .crosslink:active{opacity:.85}
+  .crosslink-ico{flex:none;width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 8px rgba(46,107,255,.12)}
+  .crosslink-body{flex:1;min-width:0}
+  .crosslink-t{display:block;font-size:12.8px;font-weight:800;color:var(--blue-d);letter-spacing:-.02em}
+  .crosslink-s{display:block;font-size:10.8px;color:#5B7391;margin-top:2px;line-height:1.4}
+  .crosslink-go{flex:none;font-size:16px;color:#8FA9D6}
+
   /* ---------- DETAILS / FOOTER ---------- */
   details.card{padding:16px 18px}
   details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--ink-2)}
@@ -501,6 +514,16 @@
     <div class="ad-title">구글 애드센스 · 하단 고정형 광고 슬롯</div>
     <div class="ad-desc">스크롤 끝 도달 지점 (예시)</div>
   </div>
+
+  <!-- 카드 계산기 상호 연결 (2026-12-08) -->
+  <a class="crosslink" href="/card-calc/">
+    <span class="crosslink-ico">💳</span>
+    <span class="crosslink-body">
+      <span class="crosslink-t">카드, 어디에 얼마나 써야 이득일까?</span>
+      <span class="crosslink-s">신용카드·체크카드 황금비율 계산기로 12월 사용 전략 확인</span>
+    </span>
+    <span class="crosslink-go">›</span>
+  </a>
 
   <footer>
     <strong>2026년 귀속 연말정산 참고용 계산기.</strong> 공제 요건은 소득·주택·가구 상황에 따라 달라질 수 있으니, 실제 신고 전 홈택스 모의계산과 국세청 안내를 함께 확인해 주세요.

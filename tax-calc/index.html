@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E6BFF">
+<title>2026 연말정산 1분 환급 계산기 | 월세·청약·연금·고향사랑</title>
+<meta name="description" content="월세·주택청약·연금저축·IRP·고향사랑기부금 4가지만 고르면 1분 만에 예상 환급액과 남은 공제 한도를 계산해 드립니다. 2026년 귀속 개정 반영.">
+<link rel="canonical" href="https://superming7890-max.github.io/tax-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Awake Story Tools">
+<meta property="og:title" content="2026 연말정산 1분 환급 계산기 | 월세·청약·연금·고향사랑">
+<meta property="og:description" content="월세·주택청약·연금저축·IRP·고향사랑기부금 4가지만 고르면 1분 만에 예상 환급액과 남은 공제 한도를 계산해 드립니다. 2026년 귀속 개정 반영.">
+<meta property="og:url" content="https://superming7890-max.github.io/tax-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%A7%BE</text></svg>">
+<style>
+  :root{
+    --blue:#2E6BFF; --blue-d:#1B4FD8; --blue-soft:#EDF3FF;
+    --mint:#08C79B; --mint-soft:#E6FBF5;
+    --ink:#0F1724; --ink-2:#333D4B; --sub:#6B7684; --sub-2:#98A2B3;
+    --line:#EAEDF2; --bg:#F3F6FA; --white:#fff;
+    --radius:22px;
+    --shadow:0 6px 24px rgba(15,23,36,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, #E7EEFF 0%, rgba(231,238,255,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+  }
+  .app{max-width:390px;margin:0 auto;padding:0 0 40px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#2E6BFF 0%,#3F7BFF 46%,#08C79B 125%);
+    color:#fff;padding:22px 20px 26px;border-radius:0 0 30px 30px;
+    box-shadow:0 12px 30px rgba(46,107,255,.22);
+  }
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero:before{width:220px;height:220px;right:-90px;top:-110px;background:radial-gradient(circle,rgba(255,255,255,.32),rgba(255,255,255,0) 70%)}
+  .hero:after{width:180px;height:180px;left:-70px;bottom:-110px;background:radial-gradient(circle,rgba(0,255,209,.35),rgba(0,255,209,0) 70%)}
+  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;opacity:.95}
+  .brand-dot{width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px}
+  .year-badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(4px)}
+  .hero h1{position:relative;margin:14px 0 0;font-size:27px;line-height:1.28;font-weight:800;letter-spacing:-.035em}
+  .hero h1 em{font-style:normal;color:#C9FFEE}
+  .hero p{position:relative;margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.9);max-width:310px}
+  .hero-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .hero-meta span{font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+
+  /* ---------- AD SLOT ---------- */
+  .ad-slot{
+    margin:14px 16px;border:1.5px dashed #C7CFDB;border-radius:16px;background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.65),rgba(255,255,255,.65) 8px,rgba(246,248,251,.65) 8px,rgba(246,248,251,.65) 16px);
+    padding:14px;text-align:center;color:var(--sub-2);
+  }
+  .ad-slot .ad-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#8A94A6;border:1px solid #C7CFDB;border-radius:4px;padding:1px 5px;margin-bottom:6px}
+  .ad-slot .ad-title{font-size:11.5px;font-weight:600;color:#7A8598}
+  .ad-slot .ad-desc{font-size:10.5px;color:#A3ACBB;margin-top:2px}
+  .ad-slot.tall{padding:22px 14px}
+
+  /* ---------- CARD ---------- */
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 16px 14px;padding:20px 18px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .card-head h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:7px}
+  .card-head h2 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:800}
+  .card-head .side{font-size:11.5px;font-weight:600;color:var(--sub-2)}
+
+  /* ---------- FIELDS ---------- */
+  .field{padding:14px 0;border-top:1px solid var(--line)}
+  .field:first-of-type{border-top:0;padding-top:0}
+  .field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .field-label .lbl{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  .field-label .lbl i{font-style:normal;color:var(--blue);font-weight:800;margin-right:4px;font-size:12px}
+  .field-label .hint{font-size:11px;color:var(--sub-2);font-weight:600;white-space:nowrap}
+  .field-note{margin:8px 0 0;font-size:11px;line-height:1.45;color:var(--sub-2)}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{
+    appearance:none;font-family:inherit;cursor:pointer;
+    padding:12px 10px;border-radius:14px;border:1.5px solid var(--line);background:#FBFCFE;
+    font-size:12.5px;font-weight:700;color:#5A6472;letter-spacing:-.02em;line-height:1.35;
+    transition:border-color .15s,background .15s,color .15s,transform .06s;
+  }
+  .seg button:active{transform:scale(.985)}
+  .seg button[aria-checked="true"]{
+    border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d);
+    box-shadow:inset 0 0 0 1px rgba(46,107,255,.14);
+  }
+  .seg button[aria-checked="true"]:after{content:" ✓";font-size:11px}
+
+  .input-row{display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;transition:border-color .15s,background .15s}
+  .input-row:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(46,107,255,.1)}
+  .input-row input{
+
+    flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:inherit;
+    font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em;text-align:right;padding:0;
+    -moz-appearance:textfield;
+  }
+  .input-row input::-webkit-outer-spin-button,
+  .input-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .input-row input::placeholder{color:#C0C8D4;font-weight:700}
+  .input-row .unit{font-size:12.5px;font-weight:700;color:var(--sub);flex:none}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{
+    appearance:none;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#6A7484;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;line-height:1;
+    transition:all .13s;
+  }
+  .chips button:hover{border-color:#CBD5E4;color:#3B4B60}
+  .chips button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d)}
+
+  .privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:11px;color:var(--sub-2);font-weight:600}
+
+  /* ---------- RESULT ---------- */
+  .result-card{padding:16px 16px 8px}
+  .total-block{
+    position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;
+    background:linear-gradient(140deg,#1B2B55 0%,#2350C8 55%,#2E6BFF 100%);
+    color:#fff;box-shadow:0 10px 24px rgba(27,43,85,.22);
+  }
+  .total-block:after{content:"";position:absolute;width:170px;height:170px;right:-70px;bottom:-95px;border-radius:50%;background:radial-gradient(circle,rgba(8,199,155,.5),rgba(8,199,155,0) 70%)}
+  .total-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .total-top .t{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:-.01em}
+  .reset{
+    appearance:none;font-family:inherit;cursor:pointer;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.92);
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;
+  }
+  .reset:hover{background:rgba(255,255,255,.22)}
+  .total-num{position:relative;display:flex;align-items:baseline;gap:4px;margin-top:6px}
+  .total-num .approx{font-size:14px;font-weight:700;color:#C9FFEE;margin-right:2px}
+  .total-num strong{font-size:33px;line-height:1.1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .total-num .won{font-size:15px;font-weight:700;color:rgba(255,255,255,.9)}
+  .total-sub{position:relative;margin:7px 0 0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.72)}
+  .total-sub b{color:#fff;font-weight:700}
+
+  .bd-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 4px}
+  .bd-title span{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  .bd-title em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub-2)}
+  .bd{list-style:none;margin:0;padding:0}
+  .bd-row{padding:13px 2px 12px;border-top:1px solid var(--line)}
+  .bd-row:first-child{border-top:0}
+  .bd-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .bd-name{font-size:13px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+  .bd-name .tag{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;background:var(--mint-soft);color:#079E7B;letter-spacing:.01em}
+  .bd-amt{font-size:14.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bd-desc{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--sub)}
+  .bar{height:5px;border-radius:999px;background:#EEF1F6;margin-top:8px;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2E6BFF,#08C79B);transition:width .35s ease}
+  .bd-meta{margin:5px 0 0;font-size:10.5px;color:var(--sub-2);display:flex;justify-content:space-between;gap:8px}
+  .bd-row.off .bd-name{color:var(--sub-2)}
+  .bd-row.off .bd-amt{font-size:12px;font-weight:700;color:var(--sub-2);background:#F3F5F9;padding:3px 7px;border-radius:7px}
+  .bd-row.off .bd-desc{color:#A9B2C0}
+
+  /* ---------- ROOM ---------- */
+  .room-card{background:linear-gradient(180deg,#F3FFFB 0%,#FFFFFF 70%);border:1px solid #D9F5EC}
+  .room-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .room-head h2{font-size:15.5px;font-weight:800;margin:0;letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+  .room-head .badge{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--mint);color:#fff;letter-spacing:.02em}
+  .room-lead{margin:8px 0 0;font-size:12px;line-height:1.5;color:#4C6A62}
+  .room-lead b{color:#07836A;font-weight:800}
+  .room-list{list-style:none;margin:14px 0 0;padding:0}
+  .room-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #E4F5EF}
+  .room-list li:first-child{border-top:0}
+  .room-ico{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#E7FAF4;font-size:14px}
+  .room-body{flex:1;min-width:0}
+  .room-name{display:block;font-size:12px;font-weight:800;color:#223F38}
+  .room-text{display:block;font-size:10.8px;color:#6C8B83;margin-top:1px;line-height:1.4}
+  .room-plus{flex:none;font-size:12.5px;font-weight:800;color:#089D7D;font-variant-numeric:tabular-nums}
+  .room-plus.muted{color:#A6B6B1;font-weight:700;font-size:11px}
+  .room-note{margin:12px 0 0;padding-top:10px;border-top:1px dashed #D9F5EC;font-size:10.5px;color:#7C968F;line-height:1.5}
+
+  /* ---------- GUIDES ---------- */
+  .guide-list{list-style:none;margin:0;padding:0}
+  .guide-list li+li{border-top:1px solid var(--line)}
+  .guide-list a{display:flex;align-items:center;gap:11px;padding:13px 0;text-decoration:none;color:inherit}
+  .guide-list a:active{opacity:.7}
+  .g-ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:#F2F6FF}
+  .g-ico.m{background:#EDFBF6}
+  .g-ico.y{background:#FFF7E8}
+  .g-ico.p{background:#F6F1FF}
+  .g-body{flex:1;min-width:0}
+  .g-name{display:block;font-size:12.8px;font-weight:700;color:var(--ink-2);line-height:1.35}
+  .g-desc{display:block;font-size:10.8px;color:var(--sub-2);margin-top:2px;line-height:1.4}
+  .g-arrow{flex:none;color:#C0C8D4;font-size:15px}
+  .guide-more{display:block;margin-top:12px;text-align:center;font-size:11.5px;font-weight:700;color:var(--blue);text-decoration:none;padding:10px;border-radius:12px;background:var(--blue-soft)}
+
+  /* ---------- AFFILIATE ---------- */
+  .aff-card{border:1.5px dashed #D5DCE8;background:#FBFCFE;box-shadow:none}
+  .aff-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .aff-head h2{font-size:13.5px;font-weight:800;margin:0;color:#5C6879}
+  .aff-head span{font-size:9.5px;font-weight:800;color:#98A2B3;border:1px solid #D5DCE8;border-radius:5px;padding:2px 5px;letter-spacing:.04em}
+  .aff-sub{margin:0 0 12px;font-size:10.5px;color:#A3ACBB}
+  .aff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .aff-tile{border:1px dashed #D5DCE8;border-radius:14px;padding:12px 10px;background:#fff;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+  .aff-tile .k{font-size:9.5px;font-weight:800;color:#B0BACB;letter-spacing:.02em}
+  .aff-tile .n{display:block;font-size:11.5px;font-weight:700;color:#7D8899;line-height:1.4;margin-top:6px}
+  .aff-tile .c{display:block;font-size:9.5px;color:#BFC7D4;margin-top:8px}
+  .aff-foot{margin:10px 0 0;font-size:10px;color:#AEB7C6;line-height:1.5}
+
+  /* ---------- DETAILS / FOOTER ---------- */
+  details.card{padding:16px 18px}
+  details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary:after{content:"▾";color:var(--sub-2);font-size:12px;transition:transform .2s}
+  details[open].card summary:after{transform:rotate(180deg)}
+  .basis{margin:12px 0 0;padding:0;list-style:none;font-size:11px;line-height:1.65;color:var(--sub)}
+  .basis li{padding:7px 0;border-top:1px solid var(--line)}
+  .basis li:first-child{border-top:0;padding-top:0}
+  .basis b{color:var(--ink-2);font-weight:800}
+  footer{margin:20px 20px 0;font-size:10.5px;line-height:1.75;color:#9AA4B2}
+  footer strong{color:#7C8695;font-weight:700}
+  footer .foot-brand{margin-top:10px;font-size:11px;font-weight:800;color:#8A94A6}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <a class="brand" href="https://gangple.tistory.com/" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">
+        <span class="brand-dot">✦</span> Awake Story
+      </a>
+      <span class="year-badge">2026년 귀속</span>
+    </div>
+    <h1>1분이면 끝나는<br><em>연말정산 환급 계산</em></h1>
+    <p>월세·청약·연금·고향사랑, 딱 4가지만 고르면 예상 환급액과 아직 남은 공제 한도까지 바로 보여드려요.</p>
+    <div class="hero-meta">
+      <span>✔ 2026년 개정 반영</span>
+      <span>✔ 무료</span>
+      <span>✔ 입력값 저장 없음</span>
+    </div>
+  </header>
+
+  <!-- AD SLOT : TOP -->
+  <div class="ad-slot" aria-hidden="true">
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 상단 반응형 광고 슬롯</div>
+    <div class="ad-desc">adsbygoogle 자리 (예시)</div>
+  </div>
+
+  <!-- INPUT CARD -->
+  <section class="card" aria-label="내 조건 입력">
+    <div class="card-head">
+      <h2><span class="num">1</span>내 조건 입력</h2>
+      <span class="side">1분이면 충분해요</span>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>①</i>총급여 구간</span>
+        <span class="hint">세전 연봉</span>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="총급여 구간">
+        <button type="button" class="seg-btn" data-bracket="1" role="radio" aria-checked="true">5,500만원 이하</button>
+        <button type="button" class="seg-btn" data-bracket="2" role="radio" aria-checked="false">5,500~7,000만원</button>
+        <button type="button" class="seg-btn" data-bracket="3" role="radio" aria-checked="false">7,000~8,000만원</button>
+        <button type="button" class="seg-btn" data-bracket="4" role="radio" aria-checked="false">8,000만원 초과</button>
+      </div>
+      <p class="field-note">공제율이 구간마다 달라져요. 상여·성과급 포함 금액으로 골라 주세요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>②</i>주택 보유</span>
+        <span class="hint">본인·배우자 기준</span>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="주택 보유">
+        <button type="button" class="seg-btn" data-house="none" role="radio" aria-checked="true">무주택 세대주</button>
+        <button type="button" class="seg-btn" data-house="own" role="radio" aria-checked="false">유주택</button>
+      </div>
+      <p class="field-note">월세·청약 공제는 무주택 세대주(또는 배우자)만 받을 수 있어요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>③</i>연간 월세 합계</span>
+        <span class="hint">한도 1,000만원</span>
+      </div>
+      <div class="input-row">
+        <input id="rent" type="number" inputmode="numeric" min="0" max="10000" step="10" placeholder="0" aria-label="연간 월세 합계(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="rent">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="300">300만</button>
+        <button type="button" data-val="600">600만</button>
+        <button type="button" data-val="1000">1,000만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>④</i>주택청약종합저축</span>
+        <span class="hint">한도 300만원</span>
+      </div>
+      <div class="input-row">
+        <input id="savings" type="number" inputmode="numeric" min="0" max="10000" step="10" placeholder="0" aria-label="주택청약종합저축 연간 납입액(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="savings">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="120">120만</button>
+        <button type="button" data-val="240">240만</button>
+        <button type="button" data-val="300">300만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑤</i>연금저축 + IRP</span>
+        <span class="hint">합산 900만원</span>
+      </div>
+      <div class="input-row">
+        <input id="pension" type="number" inputmode="numeric" min="0" max="10000" step="10" placeholder="0" aria-label="연금저축·IRP 연간 합산 납입액(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="pension">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="300">300만</button>
+        <button type="button" data-val="600">600만</button>
+        <button type="button" data-val="900">900만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑥</i>고향사랑기부금</span>
+        <span class="hint">연 2,000만원 한도</span>
+      </div>
+      <div class="input-row">
+        <input id="hometown" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="0" aria-label="연간 고향사랑기부금(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="hometown">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="10">10만</button>
+        <button type="button" data-val="20">20만</button>
+        <button type="button" data-val="50">50만</button>
+      </div>
+      <p class="field-note">10만원까지는 전액, 20만원까지는 44% 돌려받아요. 답례품 30%는 별도 혜택이에요.</p>
+    </div>
+
+    <p class="privacy">🔒 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산돼요</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card result-card" id="result" aria-live="polite">
+    <div class="total-block">
+      <div class="total-top">
+        <span class="t">예상 환급(절세)액</span>
+        <button type="button" class="reset" id="reset">초기화</button>
+      </div>
+      <div class="total-num">
+        <span class="approx">약</span>
+        <strong id="total">0</strong>
+        <span class="won">원</span>
+      </div>
+      <p class="total-sub" id="totalSub">아래 항목 값을 입력하면 실시간으로 계산돼요.</p>
+    </div>
+
+    <div class="bd-title">
+      <span>항목별 내역</span>
+      <em>2026년 귀속 기준</em>
+    </div>
+    <ul class="bd" id="breakdown"></ul>
+  </section>
+
+  <!-- ROOM -->
+  <section class="card room-card">
+    <div class="room-head">
+      <h2>더 아낄 수 있는 한도 <span class="badge">TIP</span></h2>
+    </div>
+    <p class="room-lead" id="roomLead">한도를 채우면 얼마나 더 돌려받을 수 있는지 확인해 보세요.</p>
+    <ul class="room-list" id="roomList"></ul>
+    <p class="room-note">※ 연금저축은 12월 말까지 넣은 금액이 2026년 귀속에 반영돼요. 남은 한도가 있다면 12월 31일 전에 채우는 게 유리해요.</p>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="card">
+    <div class="card-head">
+      <h2>항목별 자세한 가이드</h2>
+      <span class="side">Awake Story</span>
+    </div>
+    <ul class="guide-list">
+      <li>
+        <a href="https://gangple.tistory.com/entry/2026-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EC%97%B0%EA%B8%88%EC%A0%80%EC%B6%95%C2%B7IRP-%EC%84%B8%EC%95%A1%EA%B3%B5%EC%A0%9C-%EB%A7%89%EC%B0%A8-%EC%B4%9D%EC%A0%95%EB%A6%AC-%E2%80%94-%ED%95%9C%EB%8F%84-900%EB%A7%8C-%EC%9B%90%C2%B7%ED%99%98%EA%B8%89%EC%95%A1%C2%B7%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener">
+          <span class="g-ico p">💰</span>
+          <span class="g-body">
+            <span class="g-name">연금저축·IRP 세액공제 막차 총정리</span>
+            <span class="g-desc">900만원 한도 · 환급액 계산 · 주의사항</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://gangple.tistory.com/entry/2026-%EA%B3%A0%ED%96%A5%EC%82%AC%EB%9E%91%EA%B8%B0%EB%B6%80%EC%A0%9C-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EC%84%B8%EC%95%A1%EA%B3%B5%EC%A0%9C-%EC%B4%9D%EC%A0%95%EB%A6%AC-%E2%80%94-20%EB%A7%8C%EC%9B%90-44-%EC%83%81%ED%96%A5%C2%B7%EB%8B%B5%EB%A1%80%ED%92%88%C2%B712%EC%9B%94-%EC%B6%94%EA%B0%80-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener">
+          <span class="g-ico y">🎁</span>
+          <span class="g-body">
+            <span class="g-name">고향사랑기부제 세액공제 총정리</span>
+            <span class="g-desc">20만원 44% 상향 · 답례품 30% · 12월 이벤트</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://gangple.tistory.com/entry/2026-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EC%9B%94%EC%84%B8-%EC%84%B8%EC%95%A1%EA%B3%B5%EC%A0%9C-%EC%A1%B0%EA%B1%B4-%ED%95%9C%EB%8F%84-%EC%B4%9D%EC%A0%95%EB%A6%AC-%EC%B5%9C%EB%8C%80-170%EB%A7%8C%EC%9B%90-%ED%99%98%EA%B8%89-%EC%A7%91%EC%A3%BC%EC%9D%B8-%EB%8F%99%EC%9D%98-%EB%94%B0%EB%A1%9C-%EC%82%AC%EB%8A%94-%EB%B0%B0%EC%9A%B0%EC%9E%90-%EA%B0%9C%EC%A0%95%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener">
+          <span class="g-ico m">🏠</span>
+          <span class="g-body">
+            <span class="g-name">월세 세액공제 조건·한도 총정리</span>
+            <span class="g-desc">최대 170만원 환급 · 집주인 동의 · 따로 사는 배우자</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://gangple.tistory.com/entry/2026-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EC%A3%BC%ED%83%9D%EC%B2%AD%EC%95%BD%EC%A2%85%ED%95%A9%EC%A0%80%EC%B6%95-%EC%86%8C%EB%93%9D%EA%B3%B5%EC%A0%9C-%EC%B4%9D%EC%A0%95%EB%A6%AC-%EC%B5%9C%EB%8C%80-120%EB%A7%8C%EC%9B%90-%EA%B3%B5%EC%A0%9C-%EC%A1%B0%EA%B1%B4-%EB%B0%B0%EC%9A%B0%EC%9E%90-%ED%99%95%EB%8C%80-%EB%AC%B4%EC%A3%BC%ED%83%9D%ED%99%95%EC%9D%B8%EC%84%9C-%EB%93%B1%EB%A1%9D-%EB%B0%A9%EB%B2%95%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener">
+          <span class="g-ico">📑</span>
+          <span class="g-body">
+            <span class="g-name">주택청약종합저축 소득공제 총정리</span>
+            <span class="g-desc">최대 120만원 공제 · 배우자 확대 · 무주택확인서</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+    </ul>
+    <a class="guide-more" href="https://gangple.tistory.com/category/%EA%B8%88%EC%9C%B5%C2%B7%EC%A7%80%EC%9B%90%EA%B8%88" target="_blank" rel="noopener">연말정산·지원금 글 전체 보기 →</a>
+  </section>
+
+  <!-- AD SLOT : MID -->
+  <div class="ad-slot" aria-hidden="true">
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 본문 중간 광고 슬롯</div>
+    <div class="ad-desc">결과 확인 직후 노출 지점 (예시)</div>
+  </div>
+
+  <!-- AFFILIATE -->
+  <section class="card aff-card" aria-label="수익화 영역 예시">
+    <div class="aff-head">
+      <h2>제휴 수익 영역</h2>
+      <span>예시</span>
+    </div>
+    <p class="aff-sub">쿠팡 파트너스·금융 제휴 링크가 들어갈 자리예요. (프로토타입 예시)</p>
+    <div class="aff-grid">
+      <div class="aff-tile">
+        <span class="k">쿠팡 파트너스</span>
+        <span class="n">연말정산 준비<br>아이템 모음</span>
+        <span class="c">제휴 링크 자리</span>
+      </div>
+      <div class="aff-tile">
+        <span class="k">금융 제휴</span>
+        <span class="n">연금저축·IRP<br>계좌 개설 안내</span>
+        <span class="c">제휴 링크 자리</span>
+      </div>
+    </div>
+    <p class="aff-foot">실제 운영 시 각 제휴 코드로 교체하고, 광고·제휴 표기는 명확히 남겨 주세요.</p>
+  </section>
+
+  <!-- BASIS -->
+  <details class="card">
+    <summary>계산 기준과 주의사항 보기</summary>
+    <ul class="basis">
+      <li><b>월세 세액공제</b> — 무주택 세대주(배우자 포함) + 총급여 8,000만원 이하. 연 1,000만원 한도, 5,500만원 이하 17% · 초과 15%. 지방소득세 포함 시 약 1.1배 효과.</li>
+      <li><b>주택청약종합저축 소득공제</b> — 무주택 + 총급여 7,000만원 이하. 납입액 연 300만원 한도 × 40% = 최대 120만원 소득공제. 절세액은 구간별 한계세율(지방세 포함 약 16.5% / 26.4%)로 환산한 추정치예요.</li>
+      <li><b>연금저축·IRP 세액공제</b> — 합산 연 900만원 한도. 총급여 5,500만원 이하 16.5%, 초과 13.2% (지방소득세 포함).</li>
+      <li><b>고향사랑기부제</b> — 10만원 이하 100%, 10만원 초과~20만원 이하 44%, 20만원 초과분 16.5% (연 2,000만원 한도). 답례품은 기부액의 30% 별도.</li>
+      <li>부양가족·의료비·신용카드·보험료 등 다른 공제는 반영하지 않은 <b>추가 절세 추정치</b>예요. 실제 환급액은 근로소득 원천징수와 다른 공제에 따라 달라집니다.</li>
+      <li>본 계산기는 참고용이며 세무 신고·상담을 대체하지 않습니다.</li>
+    </ul>
+  </details>
+
+  <!-- AD SLOT : BOTTOM -->
+  <div class="ad-slot tall" aria-hidden="true">
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 하단 고정형 광고 슬롯</div>
+    <div class="ad-desc">스크롤 끝 도달 지점 (예시)</div>
+  </div>
+
+  <footer>
+    <strong>2026년 귀속 연말정산 참고용 계산기.</strong> 공제 요건은 소득·주택·가구 상황에 따라 달라질 수 있으니, 실제 신고 전 홈택스 모의계산과 국세청 안내를 함께 확인해 주세요.
+    <div class="foot-brand">Awake Story · gangple.tistory.com</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var state = { bracket: 1, house: "none", rent: 0, savings: 0, pension: 0, hometown: 0 };
+
+  var BR = {
+    1: { rate: 0.17,  pen: 0.165, marginal: 0.165 },
+    2: { rate: 0.15,  pen: 0.132, marginal: 0.264 },
+    3: { rate: 0.15,  pen: 0.132, marginal: 0.297 },
+    4: { rate: null,  pen: 0.132, marginal: 0.385 }
+  };
+
+  var LIMIT_RENT = 10000000;   // 1,000만원
+  var LIMIT_SAV  = 3000000;    // 300만원
+  var LIMIT_PEN  = 9000000;    // 900만원
+  var LIMIT_HOME = 20000000;   // 2,000만원
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function man(n){ return (n/10000).toLocaleString("ko-KR", {maximumFractionDigits:1}); }
+  function clampPct(v){ return Math.max(0, Math.min(100, v)); }
+
+  // 고향사랑기부금 세액공제: 10만원 이하 100%, 10만~20만 44%, 20만 초과 16.5%
+  function hometownDeduction(amount){
+    var a = Math.min(Math.max(amount, 0), LIMIT_HOME);
+    var t1 = Math.min(a, 100000) * 1.00;
+    var t2 = Math.max(0, Math.min(a, 200000) - 100000) * 0.44;
+    var t3 = Math.max(0, a - 200000) * 0.165;
+    return t1 + t2 + t3;
+  }
+
+  function compute(){
+    var b = BR[state.bracket];
+    var rentWon  = state.rent * 10000;
+    var savWon   = state.savings * 10000;
+    var penWon   = state.pension * 10000;
+    var homeWon  = state.hometown * 10000;
+
+    var noHouse = state.house === "none";
+    var rentEligible = noHouse && b.rate !== null;
+    var savEligible  = noHouse && state.bracket <= 2;
+
+    var rentBase = Math.min(rentWon, LIMIT_RENT);
+    var rentDed  = rentEligible ? rentBase * b.rate : 0;
+
+    var savBase = Math.min(savWon, LIMIT_SAV) * 0.4;
+    var savDed  = savEligible ? savBase * b.marginal : 0;
+
+    var penBase = Math.min(penWon, LIMIT_PEN);
+    var penDed  = penBase * b.pen;
+
+    var homeDed = hometownDeduction(homeWon);
+
+    var total = rentDed + savDed + penDed + homeDed;
+
+    // 남은 한도
+    var rentRemain = rentEligible ? Math.max(0, LIMIT_RENT - Math.min(rentWon, LIMIT_RENT)) : 0;
+    var savRemain  = savEligible  ? Math.max(0, LIMIT_SAV  - Math.min(savWon,  LIMIT_SAV))  : 0;
+    var penRemain  = Math.max(0, LIMIT_PEN - Math.min(penWon, LIMIT_PEN));
+    var homeRemain = Math.max(0, 200000 - Math.min(homeWon, 200000));
+
+    var rentExtra = rentRemain * (b.rate || 0);
+    var savExtra  = savRemain * 0.4 * b.marginal;
+    var penExtra  = penRemain * b.pen;
+    var homeExtra = homeRemain > 0 ? (hometownDeduction(Math.max(homeWon, 0) + homeRemain) - homeDed) : 0;
+
+    var extra = rentExtra + savExtra + penExtra + homeExtra;
+
+    return {
+      b: b, noHouse: noHouse, rentEligible: rentEligible, savEligible: savEligible,
+      rentWon: rentWon, savWon: savWon, penWon: penWon, homeWon: homeWon,
+      rentBase: rentBase, rentDed: rentDed, savBase: savBase, savDed: savDed,
+      penBase: penBase, penDed: penDed, homeDed: homeDed,
+      total: total, extra: extra, totalMax: total + extra,
+      rentRemain: rentRemain, savRemain: savRemain, penRemain: penRemain, homeRemain: homeRemain,
+      rentExtra: rentExtra, savExtra: savExtra, penExtra: penExtra, homeExtra: homeExtra
+    };
+  }
+
+  var ICONS = { rent: "🏠", savings: "📑", pension: "💰", hometown: "🎁" };
+
+  function bdRow(o){
+    var cls = o.eligible ? "bd-row" : "bd-row off";
+    var amount = o.eligible ? won(o.amount) + "원" : "대상 아님";
+    var bar = "";
+    if (o.eligible){
+      var pct = o.limit ? clampPct((o.used / o.limit) * 100) : 0;
+      bar = '<div class="bar"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
+            '<p class="bd-meta"><span>' + o.meta + '</span><span>' + o.metaRight + '</span></p>';
+    } else {
+      bar = '<p class="bd-meta"><span>' + o.offText + '</span></p>';
+    }
+    return '<li class="' + cls + '">' +
+      '<div class="bd-top">' +
+        '<span class="bd-name">' + o.name + (o.tag ? ' <span class="tag">' + o.tag + '</span>' : '') + '</span>' +
+        '<span class="bd-amt">' + amount + '</span>' +
+      '</div>' +
+      '<p class="bd-desc">' + o.desc + '</p>' + bar +
+    '</li>';
+  }
+
+  function render(){
+    var c = compute();
+    var b = c.b;
+
+    // 총액
+    $("total").textContent = won(c.total);
+    var anyInput = state.rent || state.savings || state.pension || state.hometown;
+    if (!anyInput){
+      $("totalSub").innerHTML = "아래 항목 값을 입력하면 실시간으로 계산돼요.";
+    } else {
+      $("totalSub").innerHTML = "월세 <b>" + won(c.rentDed) + "원</b> · 청약 <b>" + won(c.savDed) + "원</b> · 연금 <b>" + won(c.penDed) + "원</b> · 고향사랑 <b>" + won(c.homeDed) + "원</b>";
+    }
+
+    // 항목별
+    var rows = "";
+
+    // 월세
+    rows += bdRow({
+      name: "월세 세액공제",
+      tag: c.rentEligible && c.rentDed > 0 ? "17%" : "",
+      eligible: c.rentEligible,
+      amount: c.rentDed,
+      desc: c.rentEligible
+        ? "월세 " + man(c.rentWon) + "만원 중 " + man(c.rentBase) + "만원 × " + (b.rate * 100) + "%"
+        : (state.house === "own" ? "무주택 세대주·배우자만 받을 수 있는 공제예요." : "총급여 8,000만원 초과는 공제 대상이 아니에요."),
+      used: Math.min(c.rentWon, LIMIT_RENT),
+      limit: LIMIT_RENT,
+      meta: c.rentEligible ? "한도 1,000만원 중 " + man(Math.min(c.rentWon, LIMIT_RENT)) + "만원 사용" : "",
+      metaRight: c.rentEligible ? "지방세 포함 약 " + won(c.rentDed * 1.1) + "원" : "",
+      offText: "월세를 입력해도 이 조건에서는 공제되지 않아요."
+    });
+
+    // 청약
+    rows += bdRow({
+      name: "주택청약 소득공제",
+      tag: c.savEligible && c.savDed > 0 ? "40%" : "",
+      eligible: c.savEligible,
+      amount: c.savDed,
+      desc: c.savEligible
+        ? "납입 " + man(Math.min(c.savWon, LIMIT_SAV)) + "만원 × 40% = 소득공제 " + won(c.savBase) + "원 × 한계세율 " + (b.marginal * 100).toFixed(1) + "%"
+        : (state.house === "own" ? "무주택 세대주·배우자만 받을 수 있는 공제예요." : "총급여 7,000만원 초과는 공제 대상이 아니에요."),
+      used: Math.min(c.savWon, LIMIT_SAV),
+      limit: LIMIT_SAV,
+      meta: c.savEligible ? "한도 300만원 중 " + man(Math.min(c.savWon, LIMIT_SAV)) + "만원 납입" : "",
+      metaRight: c.savEligible ? "최대 120만원 소득공제" : "",
+      offText: "청약 납입액을 입력해도 이 조건에서는 공제되지 않아요."
+    });
+
+    // 연금
+    rows += bdRow({
+      name: "연금저축·IRP 세액공제",
+      tag: c.penDed > 0 ? (b.pen * 100).toFixed(1).replace(".0","") + "%" : "",
+      eligible: true,
+      amount: c.penDed,
+      desc: "납입 " + man(c.penBase) + "만원 × " + (b.pen * 100).toFixed(1) + "% (지방소득세 포함)",
+      used: c.penBase,
+      limit: LIMIT_PEN,
+      meta: "한도 900만원 중 " + man(c.penBase) + "만원 납입",
+      metaRight: c.penRemain > 0 ? "남은 한도 " + man(c.penRemain) + "만원" : "한도 소진",
+      offText: ""
+    });
+
+    // 고향사랑
+    rows += bdRow({
+      name: "고향사랑기부제",
+      tag: c.homeDed > 0 ? "최대 100%" : "",
+      eligible: true,
+      amount: c.homeDed,
+      desc: state.hometown > 0
+        ? "기부 " + man(c.homeWon) + "만원 · 10만원까지 100%, 20만원까지 44%, 초과분 16.5%"
+        : "10만원까지 전액, 20만원까지 44% 공제돼요.",
+      used: Math.min(c.homeWon, LIMIT_HOME),
+      limit: 200000,
+      meta: "답례품 " + man(Math.min(c.homeWon, 20000000) * 0.3) + "만원 상당 별도",
+      metaRight: "연 2,000만원 한도",
+      offText: ""
+    });
+
+    $("breakdown").innerHTML = rows;
+
+    // 더 아낄 수 있는 한도
+    var items = [];
+
+    if (c.rentEligible){
+      if (c.rentRemain > 0){
+        items.push({ i: ICONS.rent, n: "월세", t: man(c.rentRemain) + "만원 더 내면 (" + (b.rate * 100) + "%)", p: "+" + won(c.rentExtra) + "원" });
+      } else {
+        items.push({ i: ICONS.rent, n: "월세", t: "한도 1,000만원 모두 채웠어요", p: "완료", muted: true });
+      }
+    } else {
+      items.push({ i: ICONS.rent, n: "월세", t: state.house === "own" ? "무주택 세대주만 대상" : "총급여 8,000만원 초과", p: "대상 아님", muted: true });
+    }
+
+    if (c.savEligible){
+      if (c.savRemain > 0){
+        items.push({ i: ICONS.savings, n: "청약", t: man(c.savRemain) + "만원 더 넣으면 (40% 소득공제)", p: "+" + won(c.savExtra) + "원" });
+      } else {
+        items.push({ i: ICONS.savings, n: "청약", t: "한도 300만원 모두 채웠어요", p: "완료", muted: true });
+      }
+    } else {
+      items.push({ i: ICONS.savings, n: "청약", t: state.house === "own" ? "무주택 세대주만 대상" : "총급여 7,000만원 초과", p: "대상 아님", muted: true });
+    }
+
+    if (c.penRemain > 0){
+      items.push({ i: ICONS.pension, n: "연금저축", t: man(c.penRemain) + "만원 더 넣으면 (" + (b.pen * 100).toFixed(1) + "%)", p: "+" + won(c.penExtra) + "원" });
+    } else {
+      items.push({ i: ICONS.pension, n: "연금저축", t: "한도 900만원 모두 채웠어요", p: "완료", muted: true });
+    }
+
+    if (c.homeRemain > 0){
+      items.push({ i: ICONS.hometown, n: "고향사랑", t: "20만원까지 " + man(c.homeRemain) + "만원 더 (44%)", p: "+" + won(c.homeExtra) + "원" });
+    } else {
+      items.push({ i: ICONS.hometown, n: "고향사랑", t: "20만원 구간까지 채웠어요", p: "완료", muted: true });
+    }
+
+    $("roomList").innerHTML = items.map(function(it){
+      return '<li><span class="room-ico">' + it.i + '</span>' +
+        '<span class="room-body"><span class="room-name">' + it.n + '</span><span class="room-text">' + it.t + '</span></span>' +
+        '<span class="room-plus' + (it.muted ? " muted" : "") + '">' + it.p + '</span></li>';
+    }).join("");
+
+    if (c.extra > 0){
+      $("roomLead").innerHTML = "지금보다 <b>" + won(c.extra) + "원</b> 더 돌려받을 수 있어요. 한도를 다 채우면 약 <b>" + won(c.totalMax) + "원</b>까지 가능해요.";
+    } else {
+      $("roomLead").innerHTML = "지금 조건에서 <b>받을 수 있는 공제를 모두 채웠어요.</b>";
+    }
+  }
+
+  // ---------- events ----------
+  document.querySelectorAll(".seg-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (btn.dataset.bracket){
+        state.bracket = Number(btn.dataset.bracket);
+        document.querySelectorAll("[data-bracket]").forEach(function(el){
+          el.setAttribute("aria-checked", el === btn ? "true" : "false");
+        });
+      }
+      if (btn.dataset.house){
+        state.house = btn.dataset.house;
+        document.querySelectorAll("[data-house]").forEach(function(el){
+          el.setAttribute("aria-checked", el === btn ? "true" : "false");
+        });
+      }
+      render();
+    });
+  });
+
+  ["rent", "savings", "pension", "hometown"].forEach(function(key){
+    var input = $(key);
+    input.addEventListener("input", function(){
+      var v = parseInt(input.value, 10);
+      if (isNaN(v) || v < 0) v = 0;
+      var max = key === "hometown" ? 2000 : 10000;
+      if (v > max) { v = max; input.value = String(max); }
+      state[key] = v;
+      syncChips(key);
+      render();
+    });
+  });
+
+  function syncChips(key){
+    var box = document.querySelector('[data-chips="' + key + '"]');
+    if (!box) return;
+    box.querySelectorAll("button").forEach(function(ch){
+      ch.classList.toggle("on", Number(ch.dataset.val) === state[key]);
+    });
+  }
+
+  document.querySelectorAll(".chips button").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var key = ch.parentElement.dataset.chips;
+      state[key] = Number(ch.dataset.val);
+      $(key).value = state[key];
+      syncChips(key);
+      render();
+    });
+  });
+
+  $("reset").addEventListener("click", function(){
+    state = { bracket: 1, house: "none", rent: 0, savings: 0, pension: 0, hometown: 0 };
+    ["rent", "savings", "pension", "hometown"].forEach(function(k){ $(k).value = ""; syncChips(k); });
+    document.querySelectorAll("[data-bracket]").forEach(function(el){ el.setAttribute("aria-checked", el.dataset.bracket === "1" ? "true" : "false"); });
+    document.querySelectorAll("[data-house]").forEach(function(el){ el.setAttribute("aria-checked", el.dataset.house === "none" ? "true" : "false"); });
+    render();
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

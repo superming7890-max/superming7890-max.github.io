@@ -198,17 +198,19 @@
   .guide-more{display:block;margin-top:12px;text-align:center;font-size:11.5px;font-weight:700;color:var(--blue);text-decoration:none;padding:10px;border-radius:12px;background:var(--blue-soft)}
 
   /* ---------- AFFILIATE ---------- */
-  .aff-card{border:1.5px dashed #D5DCE8;background:#FBFCFE;box-shadow:none}
-  .aff-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-  .aff-head h2{font-size:13.5px;font-weight:800;margin:0;color:#5C6879}
-  .aff-head span{font-size:9.5px;font-weight:800;color:#98A2B3;border:1px solid #D5DCE8;border-radius:5px;padding:2px 5px;letter-spacing:.04em}
-  .aff-sub{margin:0 0 12px;font-size:10.5px;color:#A3ACBB}
-  .aff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .aff-tile{border:1px dashed #D5DCE8;border-radius:14px;padding:12px 10px;background:#fff;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
-  .aff-tile .k{font-size:9.5px;font-weight:800;color:#B0BACB;letter-spacing:.02em}
-  .aff-tile .n{display:block;font-size:11.5px;font-weight:700;color:#7D8899;line-height:1.4;margin-top:6px}
-  .aff-tile .c{display:block;font-size:9.5px;color:#BFC7D4;margin-top:8px}
-  .aff-foot{margin:10px 0 0;font-size:10px;color:#AEB7C6;line-height:1.5}
+  .aff-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .aff-head h2{font-size:14px;font-weight:800;margin:0;color:var(--ink);letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+  .aff-head span{flex:none;font-size:9px;font-weight:800;color:#8A94A6;border:1px solid #D5DCE8;border-radius:5px;padding:2px 5px;letter-spacing:.06em}
+  .aff-sub{margin:0 0 12px;font-size:10.5px;color:#98A2B3;line-height:1.5}
+  .aff-item{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 14px 12px;margin-top:8px;transition:border-color .15s,transform .06s}
+  .aff-item:first-of-type{margin-top:0}
+  .aff-item:active{transform:scale(.994);border-color:#CBD5E4}
+  .aff-tag{display:inline-block;font-size:9.5px;font-weight:800;color:#079E7B;background:var(--mint-soft);border-radius:5px;padding:2px 6px;margin-bottom:7px;letter-spacing:.01em}
+  .aff-name{display:block;font-size:13px;font-weight:800;color:var(--ink-2);line-height:1.42;letter-spacing:-.02em}
+  .aff-reason{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:4px}
+  .aff-price{display:block;font-size:11.5px;font-weight:700;color:var(--blue-d);margin-top:7px;font-variant-numeric:tabular-nums}
+  .aff-cta{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:11px;padding:10px;border-radius:12px;background:var(--blue-soft);color:var(--blue-d);font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .aff-foot{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:9.5px;line-height:1.55;color:#A9B2C0}
 
   /* ---------- DETAILS / FOOTER ---------- */
   details.card{padding:16px 18px}
@@ -450,26 +452,31 @@
     <div class="ad-desc">결과 확인 직후 노출 지점 (예시)</div>
   </div>
 
-  <!-- AFFILIATE — 임시 숨김(2026-12-08). 실제 쿠팡 파트너스·금융 제휴 링크를 넣을 때 아래 section의 hidden 속성을 지우고 링크로 교체하세요. -->
-  <section class="card aff-card" aria-label="수익화 영역 예시" hidden>
+  <!-- AFFILIATE — 쿠팡 파트너스 실제 링크 연결(2026-12-08). 링크 교체 시 공정위 대가성 문구는 그대로 두세요. -->
+  <section class="card aff-card" aria-label="연말정산에 도움되는 추천 상품">
     <div class="aff-head">
-      <h2>제휴 수익 영역</h2>
-      <span>예시</span>
+      <h2>🎁 연말정산 준비하며 같이 보면 좋은 것</h2>
+      <span>AD</span>
     </div>
-    <p class="aff-sub">쿠팡 파트너스·금융 제휴 링크가 들어갈 자리예요. (프로토타입 예시)</p>
-    <div class="aff-grid">
-      <div class="aff-tile">
-        <span class="k">쿠팡 파트너스</span>
-        <span class="n">연말정산 준비<br>아이템 모음</span>
-        <span class="c">제휴 링크 자리</span>
-      </div>
-      <div class="aff-tile">
-        <span class="k">금융 제휴</span>
-        <span class="n">연금저축·IRP<br>계좌 개설 안내</span>
-        <span class="c">제휴 링크 자리</span>
-      </div>
-    </div>
-    <p class="aff-foot">실제 운영 시 각 제휴 코드로 교체하고, 광고·제휴 표기는 명확히 남겨 주세요.</p>
+    <p class="aff-sub">쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있어요. 가격·할인은 2026년 12월 8일 기준이에요.</p>
+
+    <a class="aff-item" href="https://link.coupang.com/a/ji1941zqAS" target="_blank" rel="noopener noreferrer">
+      <span class="aff-tag">도서 · 로켓배송</span>
+      <span class="aff-name">월급쟁이 부자로 은퇴하라 (10만 부 돌파 기념 증보판)</span>
+      <span class="aff-reason">공제 한도와 노후 준비가 왜 이렇게 설계됐는지 이해되는 직장인 재테크 베스트셀러</span>
+      <span class="aff-price">17,820원 · 평점 5.0 (리뷰 324)</span>
+      <span class="aff-cta">쿠팡에서 확인하기 →</span>
+    </a>
+
+    <a class="aff-item" href="https://link.coupang.com/a/ji2c9kLlsG" target="_blank" rel="noopener noreferrer">
+      <span class="aff-tag">홈오피스 · 로켓배송</span>
+      <span class="aff-name">홈플래닛 3단 높이조절 모니터 받침대</span>
+      <span class="aff-reason">모니터를 눈높이에 맞춰 목·어깨 부담을 줄여 주는 1만 원 이하 데스크 정리템</span>
+      <span class="aff-price">9,790원 · 평점 5.0 (리뷰 2,391)</span>
+      <span class="aff-cta">쿠팡에서 확인하기 →</span>
+    </a>
+
+    <p class="aff-foot">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
   <!-- BASIS -->

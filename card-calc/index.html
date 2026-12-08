@@ -40,6 +40,7 @@
     font-size:15px; line-height:1.5;
     -webkit-font-smoothing:antialiased;
     letter-spacing:-.01em;
+    word-break:keep-all; overflow-wrap:break-word;
   }
   .app{max-width:390px;margin:0 auto;padding:0 0 40px;}
 
@@ -155,9 +156,9 @@
   .meter span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7FFFE4,#08C79B);transition:width .35s ease}
   .meter-meta{position:relative;display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10.5px;color:rgba(255,255,255,.68);font-weight:600;font-variant-numeric:tabular-nums}
 
-  .msg{display:flex;gap:8px;margin:14px 0 0;padding:12px 13px;border-radius:14px;font-size:12px;line-height:1.5;background:#F4F6FA;color:var(--ink-2)}
+  .msg{position:relative;margin:14px 0 0;padding:12px 13px 12px 37px;border-radius:14px;font-size:12px;line-height:1.55;background:#F4F6FA;color:var(--ink-2)}
   .msg b{font-weight:800}
-  .msg:before{content:"💡";flex:none;font-size:13px;line-height:1.35}
+  .msg:before{content:"💡";position:absolute;left:13px;top:11px;font-size:13px;line-height:1.4}
   .msg.good{background:var(--mint-soft);color:#0A6B58}
   .msg.good:before{content:"✅"}
   .msg.warn{background:var(--amber-soft);color:#8A5512}
@@ -308,7 +309,6 @@
         <button type="button" data-val="3000">3,000만</button>
         <button type="button" data-val="4000">4,000만</button>
         <button type="button" data-val="5000">5,000만</button>
-        <button type="button" data-val="6000">6,000만</button>
         <button type="button" data-val="8000">8,000만</button>
       </div>
       <p class="field-note">세전 연봉(상여·성과급 포함) 기준이에요. <b>문턱 = 총급여의 25%</b></p>

@@ -206,70 +206,92 @@ input{font:inherit;color:inherit}
   font-size:.55em;font-weight:800;letter-spacing:.14em;color:#8ff6e2;background:#0a0f22;
 }
 
-/* chrome mock */
-.chrome{position:absolute;inset:0;pointer-events:none;color:#fff}
-.c-row{display:flex;align-items:center;gap:.55em}
-.c-ico{width:1.35em;height:1.35em;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 .1em .16em rgba(0,0,0,.75))}
-.c-ico svg{width:100%;height:100%;display:block}
-.c-top{position:absolute;left:0;right:0;top:0;padding:.55em .7em;justify-content:space-between}
-.c-top .c-right{display:flex;align-items:center;gap:.7em;margin-left:auto}
-.c-logo{font-size:1.05em;font-weight:800;letter-spacing:-.02em;text-shadow:0 .08em .18em rgba(0,0,0,.8)}
-.c-logo i{color:#ff4d5e;font-style:normal}
-.c-title{font-size:1.02em;font-weight:800;letter-spacing:-.02em;text-shadow:0 .08em .18em rgba(0,0,0,.8)}
-.c-tabs{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;gap:1.1em;font-size:.86em;font-weight:700}
-.c-tabs span{opacity:.62;text-shadow:0 .08em .18em rgba(0,0,0,.8)}
-.c-tabs span.on{opacity:1;position:relative}
-.c-tabs span.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-.32em;width:1.5em;height:.14em;border-radius:2px;background:#fff}
-.c-search{position:absolute;right:.7em;top:50%;transform:translateY(-50%)}
+/* ===== chrome mock — proportions measured from real iPhone captures (2026-12) ===== */
+.chrome-root{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff;transition:opacity .18s}
+.chrome-root.off{opacity:0}
+.cr{position:absolute}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:var(--bottom);background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.5) 56%,rgba(0,0,0,0) 100%)}
+.island{left:50%;top:1.15%;transform:translateX(-50%);width:23%;height:2.6%;border-radius:99px;background:#000}
+.sb{left:0;right:0;top:1.5%;height:3.6%;display:flex;align-items:center;justify-content:space-between;padding:0 5.8%;font-size:.95em;font-weight:700;letter-spacing:-.01em}
+.sb .l,.sb .r{display:flex;align-items:center;gap:.32em}
+.sb svg{height:1em;width:auto;display:block}
+.sb .bat{display:inline-flex;align-items:center;justify-content:center;height:1.1em;padding:0 .22em;border-radius:.32em;background:#fff;color:#000;font-size:.82em;font-weight:800;letter-spacing:0}
+.ic{display:block;filter:drop-shadow(0 .08em .18em rgba(0,0,0,.7))}
+.ic svg{width:100%;height:100%;display:block}
 
-/* rail */
-.c-rail{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:.3em;padding:.25em 0;height:100%;overflow:hidden}
-.c-act{display:flex;flex-direction:column;align-items:center;gap:.18em;font-size:.5em;font-weight:700;letter-spacing:.01em;line-height:1}
-.c-act .c-ico{width:2.7em;height:2.7em;filter:drop-shadow(0 .12em .2em rgba(0,0,0,.8))}
-.c-act .c-num{font-size:1.6em;white-space:nowrap;text-shadow:0 .08em .2em rgba(0,0,0,.85)}
-.ava{
-  width:2.05em;height:2.05em;border-radius:50%;
-  background:linear-gradient(140deg,#5cf3d6,#8b5cf6 60%,#ff8a5c);
-  border:.12em solid rgba(255,255,255,.92);box-shadow:0 .15em .35em rgba(0,0,0,.6);
-  position:relative;flex:0 0 auto;
-}
-.ava.plus::after{
-  content:"+";position:absolute;left:50%;bottom:-.5em;transform:translateX(-50%);
-  width:1.15em;height:1.15em;border-radius:50%;background:#ff2d55;color:#fff;
-  font-size:.85em;font-weight:800;display:grid;place-items:center;line-height:1;
-}
-.disc{
-  width:1.9em;height:1.9em;border-radius:50%;
-  background:conic-gradient(from 210deg,#7c6cf0,#2de2c0,#7c6cf0);
-  box-shadow:0 .15em .3em rgba(0,0,0,.6);position:relative;
-  animation:spin 6s linear infinite;
-}
-.disc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#0b0f22;border:.06em solid rgba(255,255,255,.55)}
+/* header rows */
+.back{width:1.5em;height:1.5em}
+.h-title{font-size:1.34em;font-weight:800;line-height:1.62;letter-spacing:-.015em;text-align:center;text-shadow:0 .05em .2em rgba(0,0,0,.9)}
+.h-title em{display:block;font-style:normal;color:#ffd34d}
+.h-tabs{font-size:1.05em;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.h-tabs span{opacity:.6;margin:0 .28em}
+.h-tabs span.on{opacity:1;font-weight:800}
+.dot-r{display:inline-block;width:.34em;height:.34em;border-radius:50%;background:#ff2d55;vertical-align:super;margin-left:.05em}
+
+/* action rail */
+.rl{right:1.2%;width:12.6%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.1em;line-height:1}
+.rl-ico{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 .1em .2em rgba(0,0,0,.85))}
+.rl-ico svg{width:100%;height:100%;display:block}
+.rl-num{font-size:.62em;font-weight:800;letter-spacing:.01em;text-shadow:0 .08em .2em rgba(0,0,0,.9)}
+.rl-lab{font-size:.5em;font-weight:700;letter-spacing:.02em;text-shadow:0 .08em .2em rgba(0,0,0,.9)}
+.ava{border-radius:50%;background:radial-gradient(circle at 38% 32%,#a9e9ff,#4b2fbf 62%,#0b0826);border:.07em solid rgba(255,255,255,.92);box-shadow:0 .14em .3em rgba(0,0,0,.6);position:relative;flex:0 0 auto}
+.ava.plus::after{content:"+";position:absolute;left:50%;bottom:-.42em;transform:translateX(-50%);width:1.55em;height:1.55em;border-radius:50%;background:#ff2d55;color:#fff;font-size:.62em;font-weight:700;display:grid;place-items:center;line-height:1;border:.14em solid #fff5f3}
+.disc{width:1.9em;height:1.9em;border-radius:50%;background:conic-gradient(from 210deg,#3a3d45,#1b1d22 40%,#5b5f6a 70%,#3a3d45);box-shadow:0 .15em .3em rgba(0,0,0,.6);position:relative;animation:spin 7s linear infinite}
+.disc::after{content:"";position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle at 50% 20%,#ff5a5a,#b3122a 70%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* bottom chrome */
-.c-bottom{position:absolute;left:0;right:0;bottom:0;padding:.62em .72em .75em}
-.c-handle{font-size:.78em;font-weight:800;text-shadow:0 .08em .2em rgba(0,0,0,.85)}
-.c-handle .c-ava{width:1.5em;height:1.5em;margin-right:.4em}
-.c-sub{
-  margin-left:.55em;padding:.16em .6em;border-radius:.35em;font-size:.62em;font-weight:800;
-  background:#fff;color:#0a0a0a;box-shadow:0 .1em .2em rgba(0,0,0,.5);
-}
-.c-desc{
-  font-size:.74em;line-height:1.5;margin-top:.28em;color:rgba(255,255,255,.96);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  text-shadow:0 .08em .2em rgba(0,0,0,.85);
-}
-.c-desc .tag{color:#8fd5ff}
-.c-music{display:flex;align-items:center;gap:.3em;font-size:.68em;line-height:1.6;margin-top:.2em;padding-bottom:.1em;color:rgba(255,255,255,.94);white-space:nowrap;overflow:hidden;text-shadow:0 .08em .2em rgba(0,0,0,.85)}
-.c-music .c-ico{width:1.05em;height:1.05em}
-.c-music .tick{overflow:hidden;text-overflow:ellipsis}
-.c-progress{position:absolute;left:.55em;right:.55em;bottom:.18em;height:.1em;border-radius:2px;background:rgba(255,255,255,.28)}
-.c-progress i{display:block;height:100%;width:38%;border-radius:2px;background:#fff}
-.c-nav{display:flex;justify-content:space-around;align-items:center;margin-top:.42em;padding-bottom:.1em}
-.c-nav .c-ico{width:1.3em;height:1.3em;opacity:.92}
-.c-nav .plus{width:1.7em;height:1.05em;border-radius:.28em;background:linear-gradient(90deg,#2de2c0,#5b7cff);display:grid;place-items:center;font-weight:900;font-size:.7em;color:#06121a}
-.c-nav .c-item{display:flex;flex-direction:column;align-items:center;gap:.12em;font-size:.46em;opacity:.72}
+/* bottom blocks */
+.b-row{display:flex;align-items:center;gap:.45em}
+.tt-live{display:inline-flex;align-items:center;padding:.08em .3em;border:1px solid rgba(255,255,255,.92);border-radius:.32em;font-size:.62em;font-weight:800;letter-spacing:.04em;line-height:1.3}
+.ava-s{width:1.85em;height:1.85em;border-radius:50%;background:radial-gradient(circle at 38% 32%,#a9e9ff,#4b2fbf 62%,#0b0826);border:.06em solid rgba(255,255,255,.9);box-shadow:0 .12em .3em rgba(0,0,0,.5);flex:0 0 auto}
+.b-name{font-size:.84em;font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 .07em .18em rgba(0,0,0,.9)}
+.b-sub{padding:.06em .85em;border-radius:.5em;background:rgba(255,255,255,.17);font-size:.78em;font-weight:700;white-space:nowrap}
+.b-title{font-size:.84em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .07em .18em rgba(0,0,0,.9)}
+.b-chip{display:inline-flex;align-items:center;gap:.25em;padding:.05em .42em;border-radius:.85em;border:1px solid rgba(255,255,255,.5);font-size:.6em;font-weight:700}
+.b-chip .ic{width:1em;height:1em}
+.b-meta{display:flex;align-items:center;gap:.3em;font-size:.68em;font-weight:600;color:rgba(255,255,255,.96);text-shadow:0 .07em .18em rgba(0,0,0,.9)}
+.b-meta .ic{width:1.15em;height:1.15em}
+.b-share{display:flex;align-items:center;justify-content:center;gap:.5em;background:rgba(255,255,255,.15);border-radius:.5em;font-size:.82em;font-weight:700;padding:.55em 0;text-shadow:none}
+.b-share .ic{width:1.15em;height:1.15em}
+.scrub{height:.09em;background:rgba(255,255,255,.55);border-radius:2px}
+.scrub i{display:block;height:100%;width:26%;background:#fff;border-radius:2px}
+
+/* YT nav capsule */
+.navc{border-radius:99px;background:rgba(14,14,16,.5);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.nc-i{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
+.nc-i svg{width:1.65em;height:1.65em;display:block}
+.nc-prof{position:absolute;top:50%;transform:translateY(-50%);height:74%;border-radius:99px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.nc-prof .ava-s{width:auto;height:100%;aspect-ratio:1;border-width:.05em}
+
+/* TikTok bottom */
+.loc{background:rgba(0,0,0,.38);border-radius:.5em;padding:.32em .5em;max-width:64%;text-shadow:0 .06em .16em rgba(0,0,0,.8)}
+.loc .l1{display:flex;align-items:center;gap:.3em;font-size:.68em;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden}
+.loc .l1 .ic{width:1.1em;height:1.1em;flex:0 0 auto}
+.loc .l2{font-size:.6em;line-height:1.35;color:rgba(255,255,255,.82);margin-left:1.4em}
+.tt-name{font-size:.86em;font-weight:700;text-shadow:0 .07em .18em rgba(0,0,0,.9)}
+.tt-desc{font-size:.78em;line-height:1.45;font-weight:500;text-shadow:0 .07em .18em rgba(0,0,0,.9)}
+.tt-desc b{font-weight:800}
+
+/* TikTok tab bar */
+.ttbar{background:#000;display:flex;align-items:center;justify-content:space-around}
+.tt-tab{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.1em;font-size:.56em;font-weight:600;color:#fff}
+.tt-tab .ic{width:1.85em;height:1.85em}
+.tt-tab .badge{position:absolute;right:.1em;top:-.35em;min-width:1.6em;padding:.1em .3em;border-radius:99px;background:#fe2c55;font-size:.72em;font-weight:800;text-align:center;line-height:1.2}
+.tt-plus{width:2.5em;height:1.5em;border-radius:.45em;background:#fff;display:grid;place-items:center;position:relative;box-shadow:0 0 0 .09em #25f4ee,0 0 0 .18em #fe2c55}
+.tt-plus::before{content:"";position:absolute;left:50%;top:50%;width:.9em;height:.16em;background:#111;transform:translate(-50%,-50%)}
+.tt-plus::after{content:"";position:absolute;left:50%;top:50%;width:.16em;height:.9em;background:#111;transform:translate(-50%,-50%)}
+
+/* Instagram header / bottom */
+.ig-name{font-size:.82em;font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 .07em .18em rgba(0,0,0,.9)}
+.ig-follow{border:1px solid rgba(255,255,255,.45);border-radius:.45em;padding:.05em .6em;font-size:.68em;font-weight:700;white-space:nowrap}
+.ig-cap{font-size:.76em;line-height:1.4;font-weight:600;text-shadow:0 .07em .18em rgba(0,0,0,.9)}
+.ig-nav{border-radius:99px;background:#181818;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center}
+.ig-i{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
+.ig-i svg{width:1.5em;height:1.5em;display:block}
+.ig-reel{position:absolute;top:50%;transform:translateY(-50%);border-radius:99px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;height:84%}
+.ig-reel svg{width:1.45em;height:1.45em;display:block}
+.dot-dm{position:absolute;right:-.1em;bottom:.15em;width:.4em;height:.4em;border-radius:50%;background:#ff3040}
+.ig-ava{width:1.5em;height:1.5em;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffd9a8,#c2472c 70%);border:.05em solid rgba(255,255,255,.6)}
 
 /* text overlays */
 .fx{
@@ -320,6 +342,7 @@ input{font:inherit;color:inherit}
   border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;line-height:1.45;
 }
 .margins b{color:var(--text);font-weight:700}
+.margins-note{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.45;color:var(--dim)}
 .legend{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--muted)}
 .legend .li{display:flex;align-items:flex-start;gap:8px;line-height:1.35}
 .sw-box{width:13px;height:13px;border-radius:4px;flex:0 0 auto;margin-top:2px}
@@ -470,16 +493,6 @@ textarea.in{min-height:62px}
 .tiny-safe{display:inline-flex;align-items:center;gap:5px}
 .tiny-safe svg{width:11px;height:11px}
 </style>
-<!-- SEO / social (GitHub Pages deploy) -->
-<link rel="canonical" href="https://superming7890-max.github.io/shorts-checker/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Awake Story Tools">
-<meta property="og:title" content="SafeShorts — 9:16 Safe-Zone Checker &amp; Hook Scorer">
-<meta property="og:description" content="Preview your 9:16 Shorts, Reels and TikTok safe zones and score your first-3-second hook before you post. Runs entirely in your browser.">
-<meta property="og:url" content="https://superming7890-max.github.io/shorts-checker/">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="robots" content="index,follow">
 </head>
 <body>
 
@@ -588,11 +601,13 @@ textarea.in{min-height:62px}
           </div>
 
           <div class="zones" id="zones">
-            <div class="zone z-top" id="zTop"><span class="zl" data-i18n="zoneTop">Status bar · search</span><div class="chrome" id="chromeTop"></div></div>
-            <div class="zone z-rail" id="zRail"><span class="zl" id="railLabel" data-i18n="zoneRail">Action rail</span><div class="chrome" id="chromeRail"></div></div>
-            <div class="zone z-bottom" id="zBottom"><span class="zl" data-i18n="zoneBottom">Channel · title · sound</span><div class="chrome" id="chromeBottom"></div></div>
+            <div class="zone z-top" id="zTop"><span class="zl" data-i18n="zoneTop">Status bar · header</span></div>
+            <div class="zone z-rail" id="zRail"><span class="zl" id="railLabel" data-i18n="zoneRail">Action rail</span></div>
+            <div class="zone z-bottom" id="zBottom"><span class="zl" data-i18n="zoneBottom">Caption · actions · nav</span></div>
             <div class="safe-frame" id="safeFrame"><span class="safe-tag" data-i18n="safeLabel">SAFE AREA</span></div>
           </div>
+
+          <div class="chrome-root" id="chromeRoot" aria-hidden="true"></div>
 
           <div class="grid-guides" id="gridGuides"></div>
 
@@ -610,7 +625,8 @@ textarea.in{min-height:62px}
       <div class="stage-side">
         <div class="margins">
           <b data-i18n="keepOut">Keep-out margins</b><br>
-          <span id="marginText">1080×1920 · top 220 px · bottom 380 px · right 130 px</span>
+          <span id="marginText">1080×1920 · top 359 px · bottom 740 px · right 150 px</span>
+          <div class="margins-note" data-i18n="marginsNote">One common iPhone · Galaxy safety margin — measured on iPhone in Dec 2026, then widened to the widest UI overlap on either phone.</div>
         </div>
         <div class="legend">
           <div class="li"><span class="sw-box safe"></span><span data-i18n="legSafe">Safe area — text stays readable</span></div>
@@ -771,18 +787,25 @@ textarea.in{min-height:62px}
   /* ============================================================
      1. Data
      ============================================================ */
+  /* Measured on real iPhone captures (Dec 2026), then widened into one
+     common iPhone + Galaxy safe margin: the widest UI overlap the same clip
+     meets on either phone, on your own clip and on someone else's, plus a
+     small buffer. Percentages are of the 9:16 frame; px are at 1080x1920. */
   var PLATFORMS = {
     youtube: {
-      top: 11.5, bottom: 19.8, right: 12.0, railTop: 28, railBottom: 76,
-      px: { top: 220, bottom: 380, right: 130 }
+      top: 18.7, bottom: 38.5, right: 13.9, railTop: 48.0, railBottom: 86.5,
+      px: { top: 359, bottom: 740, right: 150 },
+      measured: { top: 319, bottom: 678, right: 130 }
     },
     tiktok: {
-      top: 10.4, bottom: 25.0, right: 13.0, railTop: 28, railBottom: 74,
-      px: { top: 200, bottom: 480, right: 140 }
+      top: 13.3, bottom: 27.0, right: 15.4, railTop: 43.0, railBottom: 87.0,
+      px: { top: 255, bottom: 519, right: 166 },
+      measured: { top: 215, bottom: 457, right: 146 }
     },
     reels: {
-      top: 12.5, bottom: 21.9, right: 11.1, railTop: 28, railBottom: 76,
-      px: { top: 240, bottom: 420, right: 120 }
+      top: 13.6, bottom: 25.6, right: 13.9, railTop: 48.5, railBottom: 85.3,
+      px: { top: 261, bottom: 492, right: 150 },
+      measured: { top: 221, bottom: 430, right: 130 }
     }
   };
 
@@ -832,12 +855,13 @@ textarea.in{min-height:62px}
       stageKicker: 'Preview',
       stageTitle: 'Safe-zone simulator',
       stageSub: 'Pick the platform, drop your clip, then drag the text where you plan to place it.',
-      zoneTop: 'Status bar · search',
-      zoneRail: 'Actions',
-      zoneBottom: 'Channel · title · sound',
+      zoneTop: 'Status bar · header',
+      zoneRail: 'Action rail',
+      zoneBottom: 'Caption · actions · nav bar',
       safeLabel: 'SAFE AREA',
       phoneCaption: 'Everything is simulated locally — your file never leaves the browser.',
       keepOut: 'Keep-out margins',
+      marginsNote: 'One common iPhone · Galaxy safety margin — measured on iPhone in Dec 2026, then widened to the widest UI overlap on either phone, on your own clip and on someone else\u2019s.',
       legSafe: 'Safe area — text stays readable',
       legUI: 'Covered by platform UI — viewers lose your text',
       legTxt: 'Your text — drag it to test',
@@ -870,7 +894,7 @@ textarea.in{min-height:62px}
       proBtn: 'AI Auto-Rewrite Hook',
       proHint: '3 rewritten hooks in your voice · one tap',
       footLocal: 'No uploads. Nothing leaves this page.',
-      footNote: 'Safe-zone margins follow commonly published 1080×1920 overlay measurements (YouTube Shorts 220/380/130 px, TikTok 200/480/140 px, Reels 240/420/120 px). Platforms change their UI without notice — use the live preview as the final check.',
+      footNote: 'Safe-zone margins were measured from real iPhone screenshots of each app in December 2026, then widened into one common iPhone · Galaxy safety margin that covers the widest UI overlap — your own clip (share bar) and someone else\u2019s (follow/subscribe button), on both iPhone and Galaxy. Platforms change their UI without notice — use the live preview as the final check.',
       footProto: 'concept prototype',
       perMonth: '/ month',
       notify: 'Notify me',
@@ -936,12 +960,13 @@ textarea.in{min-height:62px}
       stageKicker: '미리보기',
       stageTitle: '세이프존 시뮬레이터',
       stageSub: '플랫폼을 고르고 내 영상을 올린 뒤, 글자를 놓을 위치로 끌어 보세요.',
-      zoneTop: '상태바 · 검색',
+      zoneTop: '상태바 · 헤더',
       zoneRail: '우측 아이콘',
-      zoneBottom: '채널 · 제목 · 음원',
+      zoneBottom: '캡션 · 액션 · 하단 바',
       safeLabel: '세이프 영역',
       phoneCaption: '모든 처리는 브라우저 안에서만 — 파일이 서버로 올라가지 않습니다.',
       keepOut: '가려지는 여백',
+      marginsNote: 'iPhone · Galaxy 공통 안전 기준 — 2026년 12월 아이폰 실측값에 가장 넓은 UI 가림 영역(내 영상·남의 영상, 아이폰·갤럭시)을 반영해 넓힌 값입니다.',
       legSafe: '세이프 영역 — 글자가 읽히는 곳',
       legUI: '플랫폼 UI에 가려짐 — 시청자가 글자를 놓침',
       legTxt: '내 글자 — 끌어서 위치 테스트',
@@ -974,7 +999,7 @@ textarea.in{min-height:62px}
       proBtn: 'AI 훅 자동 재작성',
       proHint: '내 말투로 3가지 훅 · 버튼 한 번',
       footLocal: '업로드 없음. 이 페이지 밖으로 나가는 데이터가 없습니다.',
-      footNote: '세이프존 여백은 널리 공개된 1080×1920 오버레이 실측값을 따랐습니다 (YouTube Shorts 220/380/130 px, TikTok 200/480/140 px, Reels 240/420/120 px). 플랫폼은 예고 없이 UI를 바꾸므로 최종 확인은 실제 화면으로 하세요.',
+      footNote: '세이프존 여백은 2026년 12월 아이폰에서 앱 화면을 직접 측정한 값에, iPhone · Galaxy 공통 안전 기준(가장 넓은 UI 가림 영역 반영)을 적용해 넓힌 값입니다. 내 영상(공유 바)과 남의 영상(구독 버튼) 화면 차이까지 덮습니다. 플랫폼은 예고 없이 UI를 바꾸므로 최종 확인은 실제 화면으로 하세요.',
       footProto: '컨셉 프로토타입',
       perMonth: '/ 월',
       notify: '알림 받기',
@@ -1034,21 +1059,39 @@ textarea.in{min-height:62px}
   var ICONS = {
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>',
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2.6" y="6.4" width="12.8" height="11.2" rx="2.4"/><path d="M15.4 11l6-3.2v8.4l-6-3.2z"/></svg>',
-    cast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2.6" y="4.4" width="18.8" height="13" rx="2"/><path d="M6 21h12"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6l-1.4-1.3C5.4 14.6 2.5 11.9 2.5 8.6 2.5 5.9 4.6 3.8 7.3 3.8c1.5 0 3 .8 3.9 2 .9-1.2 2.4-2 3.9-2 2.7 0 4.8 2.1 4.8 4.8 0 3.3-2.9 6-8.1 10.7z"/></svg>',
-    comment: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2.2 6.7 2.2 11.3c0 2.6 1.4 4.9 3.6 6.4-.2 1.2-.9 2.5-1.9 3.3 1.9.1 3.6-.6 4.8-1.5 1 .3 2.1.4 3.3.4 5.5 0 9.8-3.7 9.8-8.3S17.5 3 12 3z"/></svg>',
-    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.4 18-4.1-7.5L3 9.4z"/></svg>',
+    heartO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M12 20.1l-1.2-1.1C5.7 14.6 3 12 3 8.9 3 6.4 4.9 4.4 7.4 4.4c1.4 0 2.7.7 3.6 1.9.9-1.2 2.2-1.9 3.6-1.9 2.5 0 4.4 2 4.4 4.5 0 3.1-2.7 5.7-7.8 10.1z"/></svg>',
+    commentF: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2.2 6.7 2.2 11.3c0 2.6 1.4 4.9 3.6 6.4-.2 1.2-.9 2.5-1.9 3.3 1.9.1 3.6-.6 4.8-1.5 1 .3 2.1.4 3.3.4 5.5 0 9.8-3.7 9.8-8.3S17.5 3 12 3z"/></svg>',
+    commentO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M12 3.9c5.1 0 9.1 3.4 9.1 7.6S17.1 19.1 12 19.1c-1.1 0-2.2-.2-3.2-.5-1.2.8-2.8 1.4-4.5 1.3.9-.8 1.6-2.1 1.7-3.3-1.9-1.4-3.1-3.6-3.1-5.9C2.9 7.3 6.9 3.9 12 3.9z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.4 18-4.1-7.5L3 9.4z"/></svg>',
+    shareArrow: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 3.4l8 5.9c.7.5.7 1.5 0 2l-8 5.9v-3.6c-3.9.1-6.9 1.3-9 3.6-.6.6-1.1 1.4-1.5 2.3-.4 1-1.9.7-2-.3-.1-1-.2-2-.2-2.9C.5 9.4 5.2 4.9 13.2 4.6z" transform="translate(1 0)"/></svg>',
     bookmark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2.8h12a1 1 0 011 1v17.4l-7-4.5-7 4.5V3.8a1 1 0 011-1z"/></svg>',
+    bookmarkO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.4 3.6h11.2a.8.8 0 01.8.8v16l-6.4-4.2-6.4 4.2v-16a.8.8 0 01.8-.8z"/></svg>',
     thumbup: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 10.5h3.2v10H2.5z"/><path d="M7.4 20.5V10.1l4.5-7.6c1.5.2 2.4 1.2 2.2 2.7l-.6 3.6h4.8c1.4 0 2.2 1 1.9 2.3l-1.6 7.4c-.2 1-1 1.9-2.2 1.9z"/></svg>',
     thumbdown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 13.5h-3.2v-10h3.2z"/><path d="M16.6 3.5v10.4l-4.5 7.6c-1.5-.2-2.4-1.2-2.2-2.7l.6-3.6H5.7c-1.4 0-2.2-1-1.9-2.3l1.6-7.4c.2-1 1-1.9 2.2-1.9z"/></svg>',
-    remix: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5A7.5 7.5 0 0111 3h6"/><path d="M14 6.5l3-3-3-3" transform="translate(0 3)"/><path d="M20.5 13.5A7.5 7.5 0 0113 21H7"/><path d="M10 17.5l-3 3 3 3" transform="translate(0 -3)"/></svg>',
+    remix: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6A7.2 7.2 0 0111.2 3.4h6"/><path d="M14.4 6.6l3.2-3.2-3.2-3.2"/><path d="M20 14.4a7.2 7.2 0 01-7.2 7.2h-6"/><path d="M9.6 18.4L6.4 21.6l3.2 3.2"/></svg>',
     dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>',
+    dotsH: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+    more2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 9.5h15"/><path d="M8.5 15h11"/></svg>',
+    chevronL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.6L7.6 12 15 19.4"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.6 8.4a6 6 0 00-9.4-4.2"/><path d="M6.2 6.4A6 6 0 006 8.4c0 5.6-2 6.6-2 6.6h12.4"/><path d="M10 19.4a2.2 2.2 0 004 0"/><path d="M3.2 3.2l17.6 17.6"/></svg>',
+    signal: '<svg viewBox="0 0 20 13" fill="currentColor"><rect x="0" y="8.6" width="3.2" height="4.4" rx="1"/><rect x="4.6" y="6.2" width="3.2" height="6.8" rx="1"/><rect x="9.2" y="3.2" width="3.2" height="9.8" rx="1"/><rect x="13.8" y="0" width="3.2" height="13" rx="1"/></svg>',
     music: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.2V6.4l10-2v11.4a2.6 2.6 0 11-1.8-2.5V7.6L10.9 9v9.2a2.6 2.6 0 11-1.9-2.5z"/></svg>',
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7v9.5h-6v-6h-5v6h-6z"/></svg>',
-    friends: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.4-3.3 3-5.4 6.2-5.4s5.8 2.1 6.2 5.4"/><path d="M16 5.2a3.2 3.2 0 010 6"/><path d="M17.6 14.8c2 .7 3.3 2.4 3.6 5.2"/></svg>',
-    inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 12h4l1.6 3h5.8l1.6-3h4v7.5h-17z"/><path d="M3.5 12l3-7.5h11l3 7.5"/></svg>',
-    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 21c.5-3.7 3.6-6.2 7.4-6.2S19 17.3 19.4 21"/></svg>',
-    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>'
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.6 10.4L12 3.6l8.4 6.8v9.6h-5.8v-6h-5.2v6H3.6z"/></svg>',
+    homeFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l9.2 7.4v10.4a1 1 0 01-1 1h-5.4v-6.6H9.2v6.6H3.8a1 1 0 01-1-1V10.2z"/></svg>',
+    reelsOut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.4"/><path d="M3.4 8.4h17.2"/><path d="M8.6 3.4l3.2 5"/><path d="M14.6 3.4l3.2 5"/><path d="M10.6 11.4l5 3.2-5 3.2z" fill="currentColor" stroke="none"/></svg>',
+    reelsFill: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.6"/><path d="M9.6 8l6.8 4.3-6.8 4.3z" fill="#000"/></svg>',
+    inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.6 12.4h4.2l1.6 3h5.2l1.6-3h4.2v7.2H3.6z"/><path d="M3.6 12.4l3-7.2h10.8l3 7.2"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.4a6 6 0 10-12 0c0 5.4-2 6.4-2 6.4h16s-2-1-2-6.4"/><path d="M10 19a2.2 2.2 0 004 0"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 21c.5-3.7 3.6-6.2 7.4-6.2S19 17.3 19.4 21"/></svg>',
+    userFill: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.6" r="4.2"/><path d="M12 13.4c-4.3 0-7.6 2.8-8 6.4a1 1 0 001 1.1h14a1 1 0 001-1.1c-.4-3.6-3.7-6.4-8-6.4z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>',
+    plusC: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4"/><path d="M12 7.6v8.8"/><path d="M7.6 12h8.8"/></svg>',
+    coin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="#ffd400"/><circle cx="12" cy="12" r="7.4" fill="#ffb800"/><text x="12" y="16.4" text-anchor="middle" font-size="10.4" font-weight="800" fill="#7a4b00" font-family="Arial">P</text></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="#1ec7a4"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.6"/><circle cx="12" cy="11" r="2.6" fill="#06281f"/><path d="M12 13.4c-2 0-3.4 1.2-3.4 3.2h6.8c0-2-1.4-3.2-3.4-3.2z" fill="#06281f"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.9" ry="8.6"/><path d="M3.8 9h16.4M3.8 15h16.4"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.8"/><path d="M12 10.8v5.4" stroke-linecap="round"/><circle cx="12" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    shorts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8.4 3.4h7.2a5 5 0 014.3 7.6l-3.6 6.2a5 5 0 01-8.6 0l-3.6-6.2A5 5 0 018.4 3.4z"/><path d="M10.4 9.2l4.6 2.8-4.6 2.8z" fill="currentColor" stroke="none"/></svg>'
   };
 
   /* ============================================================
@@ -1060,7 +1103,7 @@ textarea.in{min-height:62px}
   var media = $('media');
   var zTop = $('zTop'), zRail = $('zRail'), zBottom = $('zBottom');
   var safeFrame = $('safeFrame'), gridGuides = $('gridGuides');
-  var chromeTop = $('chromeTop'), chromeRail = $('chromeRail'), chromeBottom = $('chromeBottom');
+  var chromeRoot = $('chromeRoot');
   var fxTitle = $('fxTitle'), fxCap = $('fxCap');
   var fxTitleInner = $('fxTitleInner'), fxCapInner = $('fxCapInner');
   var titleText = $('titleText'), capText = $('capText');
@@ -1104,88 +1147,127 @@ textarea.in{min-height:62px}
   /* ============================================================
      3. Chrome mock (per platform)
      ============================================================ */
-  function act(icon, label) {
-    return '<div class="c-act"><span class="c-ico">' + icon + '</span>' +
-      (label ? '<span class="c-num">' + label + '</span>' : '') + '</div>';
+  function statusBar() {
+    return '<div class="cr island"></div>' +
+      '<div class="cr sb">' +
+        '<span class="l">2:13<span class="ic" style="width:1.05em;height:1.05em">' + ICONS.mute + '</span></span>' +
+        '<span class="r"><span class="ic" style="width:1.25em;height:.8em">' + ICONS.signal + '</span><span>5G</span><span class="bat">66</span></span>' +
+      '</div>';
   }
+
+  /* one rail item, vertically centred on the measured y (% of frame height) */
+  function railItem(it) {
+    var inner;
+    if (it.ava) inner = '<span class="ava' + (it.plus ? ' plus' : '') + '" style="width:1.95em;height:1.95em"></span>';
+    else if (it.disc) inner = '<span class="disc"></span>';
+    else inner = '<span class="rl-ico" style="width:' + (it.s || 1.35) + 'em;height:' + (it.s || 1.35) + 'em">' + it.icon + '</span>';
+    if (it.num) inner += '<span class="rl-num">' + it.num + '</span>';
+    if (it.lab) inner += '<span class="rl-lab">' + it.lab + '</span>';
+    return '<div class="cr rl" style="top:' + it.y + '%">' + inner + '</div>';
+  }
+  function rail(items) { return items.map(railItem).join(''); }
 
   function renderChrome() {
     var p = state.platform;
+    var html = '<div class="scrim"></div>' + statusBar();
 
     if (p === 'youtube') {
-      chromeTop.innerHTML =
-        '<div class="c-row c-top">' +
-          '<span class="c-logo"><i>▶</i> Shorts</span>' +
-          '<span class="c-right">' +
-            '<span class="c-ico">' + ICONS.search + '</span>' +
-            '<span class="c-ico">' + ICONS.camera + '</span>' +
-            '<span class="c-ico">' + ICONS.cast + '</span>' +
-          '</span>' +
+      html +=
+        '<div class="cr ic back" style="left:3%;top:7.1%">' + ICONS.chevronL + '</div>' +
+        '<div class="cr h-title" style="left:2.5%;right:2.5%;top:6.3%">WHAT IF YOU FELL INTO<em>THE BIGGEST BLACK HOLE?</em></div>' +
+        '<div class="cr ic" style="right:17%;top:7.3%;width:1.55em;height:1.55em">' + ICONS.search + '</div>' +
+        '<div class="cr ic" style="right:4.4%;top:8.6%;width:1.65em;height:.95em">' + ICONS.dotsH + '</div>' +
+        rail([
+          { y: 50.4, icon: ICONS.heartO, num: '1', s: 1.42 },
+          { y: 57.4, icon: ICONS.commentO, num: '1', s: 1.34 },
+          { y: 64.4, icon: ICONS.bookmarkO, lab: '저장', s: 1.34 },
+          { y: 71.2, icon: ICONS.shareArrow, lab: '공유', s: 1.4 },
+          { y: 78.1, icon: ICONS.remix, lab: '리믹스', s: 1.34 },
+          { y: 84.6, ava: true }
+        ]) +
+        /* bottom: channel row, title, AI chip, visibility, share bar, scrubber, nav bar */
+        '<div class="cr b-row" style="left:4%;top:64.5%">' +
+          '<span class="ava-s"></span><span class="b-name">@awakeuniverse_official</span><span class="b-sub">분석</span>' +
+        '</div>' +
+        '<div class="cr b-title" style="left:4%;width:82%;top:69.9%">What Happens If You Fall Into the Biggest Black ...</div>' +
+        '<div class="cr" style="left:4%;top:73.8%"><span class="b-chip"><span class="ic">' + ICONS.info + '</span>AI</span></div>' +
+        '<div class="cr b-meta" style="left:4%;top:77.9%"><span class="ic">' + ICONS.globe + '</span>공개 · 조회수 34회</div>' +
+        '<div class="cr b-share" style="left:4%;right:17.6%;top:81.1%"><span class="ic">' + ICONS.shareArrow + '</span>동영상 공유</div>' +
+        '<div class="cr scrub" style="left:0;width:26%;top:88.1%"><i></i></div>' +
+        '<div class="cr navc" style="left:3.8%;right:5.4%;top:89.1%;height:6.7%">' +
+          '<span class="nc-i" style="left:14.1%">' + ICONS.home + '</span>' +
+          '<span class="nc-i" style="left:37.9%">' + ICONS.shorts + '</span>' +
+          '<span class="nc-i" style="left:63.1%">' + ICONS.plusC + '</span>' +
+          '<span class="nc-prof" style="left:76.5%;width:21%"><span class="ava-s"></span></span>' +
         '</div>';
-      chromeRail.innerHTML =
-        '<div class="c-rail">' +
-          act(ICONS.thumbup, '12.4K') + act(ICONS.thumbdown) + act(ICONS.comment, '340') +
-          act(ICONS.share, 'Share') + act(ICONS.remix, 'Remix') + act(ICONS.dots) +
-          '<span class="disc"></span>' +
-        '</div>';
-      chromeBottom.innerHTML =
-        '<div class="c-bottom">' +
-          '<div class="c-row"><span class="ava c-ava"></span><span class="c-handle">@awakeuniverse</span>' +
-            '<span class="c-sub">Subscribe</span></div>' +
-          '<div class="c-desc">Watch the full breakdown \u2191</div>' +
-          '<div class="c-music"><span class="c-ico">' + ICONS.music + '</span><span class="tick">Original audio · Awake Universe</span></div>' +
-          '<div class="c-progress"><i></i></div>' +
-        '</div>';
+
     } else if (p === 'tiktok') {
-      chromeTop.innerHTML =
-        '<div class="c-row c-top"><span></span></div>' +
-        '<div class="c-tabs"><span>Following</span><span class="on">For You</span></div>' +
-        '<span class="c-ico c-search">' + ICONS.search + '</span>';
-      chromeRail.innerHTML =
-        '<div class="c-rail">' +
-          '<span class="ava plus" style="margin-bottom:.35em"></span>' +
-          act(ICONS.heart, '128K') + act(ICONS.comment, '2,041') +
-          act(ICONS.bookmark, '8,912') + act(ICONS.share, '1,203') +
-          '<span class="disc"></span>' +
+      html +=
+        '<div class="cr" style="left:3%;top:7.4%"><span class="tt-live">LIVE</span></div>' +
+        '<div class="cr h-tabs" style="left:24.5%;top:7.8%;display:flex;align-items:baseline">' +
+          '<span style="opacity:.8">드라마</span>' +
+          '<span class="on">친구</span>' +
+          '<span>팔로잉<i class="dot-r"></i></span>' +
+          '<span>추천</span>' +
+        '</div>' +
+        '<div class="cr ic" style="right:3.6%;top:7.5%;width:1.6em;height:1.6em">' + ICONS.search + '</div>' +
+        rail([
+          { y: 45.2, ava: true, plus: true },
+          { y: 55.6, icon: ICONS.heart, num: '3,297', s: 1.5 },
+          { y: 63.1, icon: ICONS.commentF, num: '123', s: 1.5 },
+          { y: 70.6, icon: ICONS.bookmark, num: '495', s: 1.36 },
+          { y: 78.2, icon: ICONS.shareArrow, num: '285', s: 1.55 },
+          { y: 85.6, disc: true }
+        ]) +
+        /* bottom: place chip, account, 2-line caption, 5-tab bar */
+        '<div class="cr loc" style="left:3.4%;top:75.8%">' +
+          '<div class="l1"><span class="ic">' + ICONS.pin + '</span>박경순포탄갈비 벌내본점 · 남양주</div>' +
+          '<div class="l2">이 장소 살펴보기</div>' +
+        '</div>' +
+        '<div class="cr tt-name" style="left:3.4%;top:81.3%">감성큰</div>' +
+        '<div class="cr tt-desc" style="left:3.4%;width:80%;top:84.1%">생갈비 100g 5,000원?! 소주 100원?! #벌내역맛집 #남양주맛집 #포탄갈비 #갈비맛… <b>자세히</b></div>' +
+        '<div class="cr ttbar" style="left:0;right:0;bottom:0;height:9.6%">' +
+          '<span class="tt-tab" style="left:9.3%"><span class="ic">' + ICONS.homeFill + '</span>홈</span>' +
+          '<span class="tt-tab" style="left:29.2%"><span class="ic">' + ICONS.coin + '</span>포인트</span>' +
+          '<span class="tt-tab" style="left:49.9%"><span class="tt-plus"></span></span>' +
+          '<span class="tt-tab" style="left:69.5%"><span class="ic">' + ICONS.bell + '</span>알림<span class="badge">48</span></span>' +
+          '<span class="tt-tab" style="left:90.4%"><span class="ic">' + ICONS.user + '</span>프로필</span>' +
         '</div>';
-      chromeBottom.innerHTML =
-        '<div class="c-bottom">' +
-          '<div class="c-handle">@awake.universe <span style="font-weight:600;opacity:.75">· 2-14</span></div>' +
-          '<div class="c-desc">This planet shouldn\u2019t exist <span class="tag">#space #nasa #universe</span></div>' +
-          '<div class="c-music"><span class="c-ico">' + ICONS.music + '</span><span class="tick">original sound — Awake Universe</span></div>' +
-          '<div class="c-nav">' +
-            '<span class="c-item">' + ICONS.home + '</span>' +
-            '<span class="c-item">' + ICONS.friends + '</span>' +
-            '<span class="plus">+</span>' +
-            '<span class="c-item">' + ICONS.inbox + '</span>' +
-            '<span class="c-item">' + ICONS.user + '</span>' +
-          '</div>' +
-        '</div>';
+
     } else {
-      chromeTop.innerHTML =
-        '<div class="c-row c-top"><span class="c-title">Reels</span>' +
-          '<span class="c-right"><span class="c-ico">' + ICONS.camera + '</span></span></div>';
-      chromeRail.innerHTML =
-        '<div class="c-rail">' +
-          act(ICONS.heart, '45.2K') + act(ICONS.comment, '612') +
-          act(ICONS.share) + act(ICONS.dots) +
-          '<span class="disc"></span>' +
-        '</div>';
-      chromeBottom.innerHTML =
-        '<div class="c-bottom">' +
-          '<div class="c-row"><span class="ava c-ava"></span><span class="c-handle">awakeuniverse</span>' +
-            '<span class="c-sub">Follow</span></div>' +
-          '<div class="c-desc">Full breakdown in the video \u2191</div>' +
-          '<div class="c-music"><span class="c-ico">' + ICONS.music + '</span><span class="tick">awakeuniverse · Original audio</span></div>' +
-          '<div class="c-nav" style="margin-top:.5em">' +
-            '<span class="c-item">' + ICONS.home + '</span>' +
-            '<span class="c-item">' + ICONS.search + '</span>' +
-            '<span class="c-item">' + ICONS.play + '</span>' +
-            '<span class="c-item">' + ICONS.heart + '</span>' +
-            '<span class="c-item">' + ICONS.user + '</span>' +
-          '</div>' +
+      html +=
+        '<div class="cr" style="left:11.2%;top:8.2%;width:10.6%;height:2.4%;border-radius:99px;background:rgba(255,255,255,.16)"></div>' +
+        '<div class="cr" style="left:30.8%;top:7.9%;font-size:1.08em;font-weight:800;letter-spacing:-.02em">릴스</div>' +
+        '<div class="cr" style="left:45.1%;top:8.0%;font-size:1em;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.5)">친구</div>' +
+        '<div class="cr" style="left:56.3%;top:8.3%;display:flex;align-items:center">' +
+          '<span class="ig-ava" style="width:1.05em;height:1.05em;margin-right:-.22em;background:radial-gradient(circle at 40% 30%,#9fd8ff,#3b6ea5 70%)"></span>' +
+          '<span class="ig-ava" style="width:1.05em;height:1.05em;margin-right:-.22em;background:radial-gradient(circle at 40% 30%,#ffd9a8,#c2472c 70%)"></span>' +
+          '<span class="ig-ava" style="width:1.05em;height:1.05em;background:radial-gradient(circle at 40% 30%,#e3d0ff,#6b3fbf 70%)"></span>' +
+        '</div>' +
+        rail([
+          { y: 49.8, icon: ICONS.heartO, lab: '좋아요', s: 1.42 },
+          { y: 56.9, icon: ICONS.commentO, num: '379', s: 1.38 },
+          { y: 64.7, icon: ICONS.remix, num: '922', s: 1.4 },
+          { y: 71.3, icon: ICONS.share, s: 1.4 },
+          { y: 76.7, icon: ICONS.bookmarkO, num: '4,580', s: 1.34 },
+          { y: 84.7, icon: ICONS.more2, s: 1.5 }
+        ]) +
+        /* bottom: profile + follow, hashtag caption, scrubber, floating pill nav */
+        '<div class="cr b-row" style="left:3.2%;top:77.2%">' +
+          '<span class="ava-s"></span><span class="ig-name">emma_queen_am</span><span class="ig-follow">팔로우</span>' +
+        '</div>' +
+        '<div class="cr ig-cap" style="left:3.2%;width:88%;top:84.3%">#オギーとゴキブリたち #オギー #ogg</div>' +
+        '<div class="cr scrub" style="left:3.2%;right:3.8%;top:88.4%;background:rgba(255,255,255,.3)"><i style="width:12%"></i></div>' +
+        '<div class="cr ig-nav" style="left:11.1%;width:75.2%;top:90.6%;height:5.7%">' +
+          '<span class="ig-i" style="left:15.2%">' + ICONS.home + '</span>' +
+          '<span class="ig-reel" style="left:21.9%;width:24%">' + ICONS.reelsFill + '</span>' +
+          '<span class="ig-i" style="left:52.3%">' + ICONS.share + '<span class="dot-dm"></span></span>' +
+          '<span class="ig-i" style="left:72.1%">' + ICONS.search + '</span>' +
+          '<span class="ig-i" style="left:89.6%"><span class="ig-ava" style="width:1.5em;height:1.5em"></span></span>' +
         '</div>';
     }
+
+    chromeRoot.innerHTML = html;
   }
 
   function updateMargins() {
@@ -1733,6 +1815,7 @@ textarea.in{min-height:62px}
     state.showUI = !state.showUI;
     this.setAttribute('aria-pressed', String(state.showUI));
     [zTop, zRail, zBottom].forEach(function (z) { z.classList.toggle('hide', !state.showUI); });
+    chromeRoot.classList.toggle('off', !state.showUI);
     // keep zones measurable; opacity only
     window.requestAnimationFrame(check);
   });

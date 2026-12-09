@@ -190,8 +190,9 @@
   }
   .total-block:after{content:"";position:absolute;width:170px;height:170px;right:-70px;bottom:-95px;border-radius:50%;background:radial-gradient(circle,rgba(8,199,155,.5),rgba(8,199,155,0) 70%)}
   .total-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .total-top .t{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:-.01em}
+  .total-top .t{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:-.01em}
   .reset{
+    flex:none;
     appearance:none;font-family:inherit;cursor:pointer;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.92);
     background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;
   }
@@ -353,7 +354,7 @@
   <section class="card" aria-label="내 조건 입력">
     <div class="card-head">
       <h2><span class="num">1</span>내 조건 입력</h2>
-      <span class="side">예시 값으로 시작</span>
+      <span class="side">예시 값 · 내 조건으로</span>
     </div>
 
     <div class="group-label jeonse">전세로 갈 때</div>
@@ -856,11 +857,11 @@
       $("diffNum").textContent = won(Math.abs(c.diff) * W);
       $("diffSub").innerHTML = "월 차이가 <b>1만원 미만</b>이에요. 전세 월 <b>" + shortWon(c.jeonseMonth) + "</b> · 월세 월 <b>" + shortWon(c.wolseMonth) + "</b>";
     } else if (winner === "wolse"){
-      $("verdictLabel").textContent = "월세가 이만큼 저렴해요 (월)";
+      $("verdictLabel").textContent = "월세가 더 저렴해요";
       $("diffNum").textContent = won(c.diff * W);
       $("diffSub").innerHTML = "전세 <b>" + shortWon(c.jeonseMonth) + "</b> vs 월세 <b>" + shortWon(c.wolseMonth) + "</b> · 연간 <b>" + shortWon(c.annualDiff) + "</b> 차이";
     } else {
-      $("verdictLabel").textContent = "전세가 이만큼 저렴해요 (월)";
+      $("verdictLabel").textContent = "전세가 더 저렴해요";
       $("diffNum").textContent = won(Math.abs(c.diff) * W);
       $("diffSub").innerHTML = "전세 <b>" + shortWon(c.jeonseMonth) + "</b> vs 월세 <b>" + shortWon(c.wolseMonth) + "</b> · 연간 <b>" + shortWon(Math.abs(c.annualDiff)) + "</b> 차이";
     }
@@ -962,7 +963,7 @@
       bdRow({
         name: "돌려받는 세금",
         minus: true,
-        amount: shortWon(cr.annual) + " / 년",
+        amount: "연 " + shortWon(cr.annual),
         desc: "월 환산 " + won(cr.monthly * W) + "원 · 지방소득세 포함 시 약 " + shortWon(cr.annual * 1.1) + " (월 " + won(cr.monthly * 1.1 * W) + "원)"
       });
     } else {

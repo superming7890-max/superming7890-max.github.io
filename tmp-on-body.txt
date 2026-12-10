@@ -1,0 +1,38 @@
+<p>오늘 12월 10일 오전 0시 30분부터 12월 31일까지 디지털 온누리상품권 10% 특별 할인이 시작됐습니다. 기존 12월 일반 할인(7%)과 별도로 1인당 최대 100만 원을 추가로 살 수 있어, 두 한도를 모두 채우면 200만 원어치를 183만 원에 구매해 총 17만 원을 아낄 수 있습니다. 다만 특별 할인 예산이 소진되면 조기 종료되므로 연말 장보기나 전통시장·골목상권 지출이 예정돼 있다면 서두르는 편이 좋습니다.</p>
+
+<div style="max-width:100%; box-sizing:border-box; border:1px solid #dbeafe; border-radius:12px; padding:18px 20px; margin:20px 0; background:#f0f7ff;">
+<p style="margin:0 0 8px; font-size:15px; font-weight:700; color:#1e3a8a;">📌 12월 디지털 온누리상품권 특별 할인 핵심 요약</p>
+<ul style="margin:0; padding-left:18px; font-size:14px; color:#1f2937; line-height:1.75;">
+<li><b>기간</b> — 2026년 12월 10일 00:30 ~ 12월 31일 23:30 (예산 소진 시 조기 종료)</li>
+<li><b>할인율·한도</b> — 특별 할인 10%(1인당 최대 100만 원) + 일반 할인 7%(최대 100만 원) 별도 적용</li>
+<li><b>최대 절약액</b> — 200만 원 구매 시 183만 원 결제 → 17만 원 즉시 할인</li>
+<li><b>최대 보유 한도</b> — 200만 원 (이미 200만 원 보유 중이라면 일부 사용 후 추가 구매 가능)</li>
+</ul>
+</div>
+
+<h2>1. 7% 일반 할인과 10% 특별 할인, 한도는 따로 계산됩니다</h2>
+<p>이번 행사는 평시 7% 할인과 별도 한도로 운영됩니다. 이미 12월 초에 일반 할인 7%로 100만 원을 다 채우셨더라도, 오늘부터 열리는 10% 특별 할인 한도 100만 원을 그대로 추가로 구매할 수 있습니다.</p>
+<p>반대로 아직 이번 달에 한 번도 사지 않으셨다면 10% 특별 할인이 먼저 적용되고, 특별 할인 100만 원을 모두 채운 뒤 남은 기간에는 기존 7% 일반 할인이 적용됩니다.</p>
+
+<h2>2. 디지털온누리 앱 구매 방법과 자동충전 주의사항</h2>
+<p>별도 신청 절차는 없고, 행사 기간에 디지털온누리 앱에 들어가 상품권을 충전하면 자동으로 10% 할인이 반영됩니다. 다만 두 가지를 꼭 확인해야 합니다.</p>
+<p>첫째, 최대 보유 한도가 200만 원이므로 기존 잔액과 합쳐 200만 원을 넘기지 않도록 잔액을 먼저 확인해야 합니다. 둘째, 자동충전을 켜 두신 분은 설정 금액이 특별 할인 잔여 한도를 넘으면 자동충전이 제한될 수 있으니 앱에서 자동충전 설정을 한 번 점검해 두시는 것이 안전합니다.</p>
+
+<h2>3. 연말정산 전통시장 40% 소득공제까지 챙기는 12월 막차 전략</h2>
+<p>디지털 온누리상품권은 즉시 10% 할인에 더해 전통시장·골목상권 가맹점 결제 시 연말정산 전통시장 사용분 40% 소득공제 혜택까지 이어집니다. 신용카드(15%)나 체크카드(30%)보다 공제율이 높고 기본 한도를 채운 뒤에도 전통시장·대중교통 추가 한도를 활용할 수 있어, 12월 말 생활비 지출을 온누리상품권으로 돌리면 체감 절세 효과가 커집니다.</p>
+
+<div style="max-width:100%; box-sizing:border-box; border:1px solid #e5e7eb; border-radius:12px; padding:20px; margin:22px 0; background:#f9fafb; text-align:center;">
+<p style="margin:0 0 14px; font-size:15px; color:#1f2937; line-height:1.7;">💳 내 카드·현금영수증·전통시장 지출로 올해 얼마를 공제받는지 궁금하다면, 아래 무료 계산기로 1분 만에 확인해 보세요.</p>
+<p style="margin:0;"><a href="https://superming7890-max.github.io/card-calc/" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#1a4ed8; color:#ffffff !important; font-weight:700; text-decoration:none; padding:14px 26px; border-radius:8px; font-size:15px; line-height:1.4;">내 2026 연말정산 카드 공제액 계산해 보기 →</a></p>
+</div>
+
+<div style="max-width:100%; box-sizing:border-box; border:1px solid #e5e7eb; border-radius:12px; padding:18px 20px; margin:20px 0; background:#f9fafb;">
+<p style="margin:0 0 10px; font-size:15px; font-weight:700; color:#111827;">📌 함께 보면 좋은 연말정산·절약 총정리</p>
+<ol style="margin:0; padding-left:20px; font-size:14px; color:#1f2937; line-height:1.9;">
+<li><a href="https://gangple.tistory.com/entry/2026-연말정산-신용카드-체크카드-소득공제-황금비율-총정리-총급여-25-문턱부터-자녀-추가한도-헬스장-30-12월-막차-전략까지" style="color:#1a4ed8; text-decoration:underline;">2026 연말정산 신용카드·체크카드 소득공제 황금비율 총정리</a></li>
+<li><a href="https://gangple.tistory.com/entry/2026-고향사랑기부제-연말정산-세액공제-총정리-—-20만원-44-상향·답례품·12월-추가-이벤트까지" style="color:#1a4ed8; text-decoration:underline;">2026 고향사랑기부제 연말정산 세액공제 총정리</a></li>
+</ol>
+</div>
+
+<h2>4. 사용 전 꼭 확인할 점</h2>
+<p>예산 소진 시 12월 31일 전이라도 특별 할인이 조기 종료될 수 있으며, 종료 이후에는 남은 12월 일반 할인 한도 내에서 7% 할인이 적용됩니다. 가족 외식, 연말 선물, 동네 식자재 구입처럼 이미 쓸 계획이 있는 소비 범위 안에서만 한도를 채우시는 편을 권해 드립니다.</p>

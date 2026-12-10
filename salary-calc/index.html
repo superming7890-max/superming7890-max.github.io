@@ -439,17 +439,17 @@
       <div class="field">
         <div class="field-label">
           <span class="lbl"><i>④</i>연봉</span>
-          <span class="hint" id="salaryHint">월 400만원</span>
+          <span class="hint" id="salaryHint">월 416.7만원</span>
         </div>
         <div class="input-row">
-          <input id="salary" type="number" inputmode="numeric" min="0" max="2000000000" step="1" placeholder="4800" aria-label="연봉">
+          <input id="salary" type="number" inputmode="numeric" min="0" max="2000000000" step="1" placeholder="5000" aria-label="연봉">
           <button type="button" class="unit-toggle" id="unitBtn" aria-label="입력 단위 만원과 원 바꾸기" title="눌러서 만원 ↔ 원">⇄</button>
           <span class="unit" id="unitLabel">만원</span>
         </div>
         <div class="chips" data-chips="salary">
           <button type="button" data-val="3000">3,000만</button>
           <button type="button" data-val="4000">4,000만</button>
-          <button type="button" data-val="4800">4,800만</button>
+          <button type="button" data-val="5000">5,000만</button>
           <button type="button" data-val="6000">6,000만</button>
           <button type="button" data-val="8000">8,000만</button>
           <button type="button" data-val="10000">1억</button>
@@ -711,7 +711,7 @@
 
   var state = {
     meal: 200000, family: 3, child: 1,
-    salaryWon: 48000000, unit: "man",
+    salaryWon: 50000000, unit: "man",
     base: 400, bonus: 500
   };
 
@@ -1027,7 +1027,7 @@
 
   // 연봉
   var salaryEl = $("salary");
-  salaryEl.value = "4800";
+  salaryEl.value = "5000";
   salaryEl.addEventListener("input", function(){
     var v = parseFloat(String(salaryEl.value).replace(/,/g, ""));
     if (isNaN(v) || v < 0) v = 0;
@@ -1043,14 +1043,14 @@
       state.unit = "won";
       $("unitLabel").textContent = "원";
       salaryEl.value = state.salaryWon > 0 ? String(state.salaryWon) : "";
-      salaryEl.placeholder = "48000000";
+      salaryEl.placeholder = "50000000";
       salaryEl.step = "1";
       $("salaryHint").textContent = state.salaryWon > 0 ? ("월 " + man(state.salaryWon / 12) + "만원") : "월 급여 자동";
     } else {
       state.unit = "man";
       $("unitLabel").textContent = "만원";
       salaryEl.value = state.salaryWon > 0 ? String(Math.round(state.salaryWon / UNIT)) : "";
-      salaryEl.placeholder = "4800";
+      salaryEl.placeholder = "5000";
       salaryEl.step = "1";
       $("salaryHint").textContent = state.salaryWon > 0 ? ("월 " + man(state.salaryWon / 12) + "만원") : "월 급여 자동";
     }

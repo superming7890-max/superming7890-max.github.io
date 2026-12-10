@@ -75,7 +75,7 @@
 <p>2026년 12월 10일 쿠팡 판매 순위와 상품평 기준으로 두 제품을 골랐습니다. 가격은 수시로 바뀌니 버튼에서 최저가를 확인하세요.</p>
 
 <div style="max-width:100%; box-sizing:border-box; border:1px solid #e5e7eb; border-radius:12px; padding:18px 20px; margin:18px 0; background:#f9fafb;">
-<p style="margin:0 0 12px; text-align:center;"><img src="__DUOPLEX_IMG__" alt="듀플렉스 접이식 워머박스 파티션 히터 DP-PH70X 실제 제품 사진" width="240" style="width:240px; max-width:100%; border-radius:8px;"></p>
+<p style="margin:0 0 12px; text-align:center;">사진 위치 — 듀플렉스 접이식 워머박스 파티션 히터 DP-PH70X 실제 제품 사진</p>
 <span style="display:inline-block; background:#fee2e2; color:#b91c1c; font-size:12px; font-weight:700; letter-spacing:-0.2px; padding:4px 10px; border-radius:999px; margin-bottom:10px;">올라운더 · 165W</span>
 <p style="margin:0 0 6px; font-size:17px; font-weight:700; color:#111827; line-height:1.45;">듀플렉스 접이식 워머박스 파티션히터 (DP-PH70X)</p>
 <p style="margin:0; font-size:14px; color:#4b5563; line-height:1.6;">36,900원 · 165W · 3단계 온도조절 · 펼침 100×52cm · 상품평 1,400개+</p>
@@ -83,7 +83,7 @@
 </div>
 
 <div style="max-width:100%; box-sizing:border-box; border:1px solid #e5e7eb; border-radius:12px; padding:18px 20px; margin:18px 0; background:#f9fafb;">
-<p style="margin:0 0 12px; text-align:center;"><img src="__HOMEPLANET_IMG__" alt="홈플래닛 접이식 파티션 히터 D2401 실제 제품 사진" width="240" style="width:240px; max-width:100%; border-radius:8px;"></p>
+<p style="margin:0 0 12px; text-align:center;">사진 위치 — 홈플래닛 접이식 파티션 히터 D2401 실제 제품 사진</p>
 <span style="display:inline-block; background:#dbeafe; color:#1d4ed8; font-size:12px; font-weight:700; letter-spacing:-0.2px; padding:4px 10px; border-radius:999px; margin-bottom:10px;">가성비 · 담요 포함</span>
 <p style="margin:0 0 6px; font-size:17px; font-weight:700; color:#111827; line-height:1.45;">홈플래닛 접이식 파티션 히터 (D2401)</p>
 <p style="margin:0; font-size:14px; color:#4b5563; line-height:1.6;">32,990원 · 195W · 3면 구성 + 담요·고정 클립 · 펼침 100×51cm</p>

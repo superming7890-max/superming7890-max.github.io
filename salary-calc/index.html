@@ -443,7 +443,7 @@
         </div>
         <div class="input-row">
           <input id="salary" type="number" inputmode="numeric" min="0" max="2000000000" step="1" placeholder="4800" aria-label="연봉">
-          <button type="button" class="unit-toggle" id="unitBtn" aria-label="입력 단위 바꾸기">만원</button>
+          <button type="button" class="unit-toggle" id="unitBtn" aria-label="입력 단위 만원과 원 바꾸기" title="눌러서 만원 ↔ 원">⇄</button>
           <span class="unit" id="unitLabel">만원</span>
         </div>
         <div class="chips" data-chips="salary">
@@ -1041,7 +1041,6 @@
   $("unitBtn").addEventListener("click", function(){
     if (state.unit === "man"){
       state.unit = "won";
-      this.textContent = "원";
       $("unitLabel").textContent = "원";
       salaryEl.value = state.salaryWon > 0 ? String(state.salaryWon) : "";
       salaryEl.placeholder = "48000000";
@@ -1049,7 +1048,6 @@
       $("salaryHint").textContent = state.salaryWon > 0 ? ("월 " + man(state.salaryWon / 12) + "만원") : "월 급여 자동";
     } else {
       state.unit = "man";
-      this.textContent = "만원";
       $("unitLabel").textContent = "만원";
       salaryEl.value = state.salaryWon > 0 ? String(Math.round(state.salaryWon / UNIT)) : "";
       salaryEl.placeholder = "4800";

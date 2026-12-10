@@ -389,9 +389,9 @@
         <span class="hint">본인 포함</span>
       </div>
       <div class="numgrid" role="radiogroup" aria-label="부양가족 수(본인 포함)">
-        <button type="button" data-family="1" role="radio" aria-checked="true">1</button>
+        <button type="button" data-family="1" role="radio" aria-checked="false">1</button>
         <button type="button" data-family="2" role="radio" aria-checked="false">2</button>
-        <button type="button" data-family="3" role="radio" aria-checked="false">3</button>
+        <button type="button" data-family="3" role="radio" aria-checked="true">3</button>
         <button type="button" data-family="4" role="radio" aria-checked="false">4</button>
         <button type="button" data-family="5" role="radio" aria-checked="false">5</button>
         <button type="button" data-family="6" role="radio" aria-checked="false">6</button>
@@ -409,8 +409,8 @@
         <span class="hint">자녀세액공제</span>
       </div>
       <div class="numgrid" role="radiogroup" aria-label="20세 이하 자녀 수">
-        <button type="button" data-child="0" role="radio" aria-checked="true">0</button>
-        <button type="button" data-child="1" role="radio" aria-checked="false">1</button>
+        <button type="button" data-child="0" role="radio" aria-checked="false">0</button>
+        <button type="button" data-child="1" role="radio" aria-checked="true">1</button>
         <button type="button" data-child="2" role="radio" aria-checked="false">2</button>
         <button type="button" data-child="3" role="radio" aria-checked="false">3</button>
         <button type="button" data-child="4" role="radio" aria-checked="false">4+</button>
@@ -1130,6 +1130,16 @@
   });
 
   syncBonusChips("bBase"); syncBonusChips("bAmt");
+  // 화면 상태를 기본값과 맞춤
+  document.querySelectorAll("[data-family]").forEach(function(el){
+    el.setAttribute("aria-checked", Number(el.dataset.family) === state.family ? "true" : "false");
+  });
+  document.querySelectorAll("[data-child]").forEach(function(el){
+    el.setAttribute("aria-checked", Number(el.dataset.child) === state.child ? "true" : "false");
+  });
+  document.querySelectorAll("[data-meal]").forEach(function(el){
+    el.setAttribute("aria-checked", Number(el.dataset.meal) === state.meal ? "true" : "false");
+  });
   renderPay();
   renderBonus();
 })();

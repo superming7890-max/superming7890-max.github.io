@@ -765,19 +765,20 @@
       var desc;
       if (state[k] <= 0){
         desc = "입력 없음 · " + limitText;
-      } else if (raw_cut(k, c) > 0){
-        desc = "지출 " + won(c.raw[k]) + "원 중 한도 초과 " + won(raw_cut(k, c)) + "원 제외";
-      } else if (c.afterIns[k] < c.capped[k]){
-        desc = "실손보험금 " + won(c.capped[k] - c.afterIns[k]) + "원 차감";
-      } else if (c.eff[k] < c.afterIns[k]){
-        desc = "문턱 " + won(c.afterIns[k] - c.eff[k]) + "원 차감";
       } else {
-        desc = "지출 " + won(c.raw[k]) + "원 전액 반영";
+        var parts = [];
+        var cut = raw_cut(k, c);
+        var insCut = c.capped[k] - c.afterIns[k];
+        var thCut = c.afterIns[k] - c.eff[k];
+        if (cut > 0) parts.push("한도 초과 " + man(cut) + "만원 제외");
+        if (insCut > 0) parts.push("실손보험금 " + man(insCut) + "만원 차감");
+        if (thCut > 0) parts.push("문턱 " + man(thCut) + "만원 차감");
+        desc = "지출 " + man(c.raw[k]) + "만원" + (parts.length ? " → " + parts.join(" · ") : " 전액 반영") + " · " + m.tag;
       }
       rows += bdRow({
         name: m.name, tag: m.tag, hi: m.rate > 0.15,
         amount: won(c.eff[k] * m.rate) + "원",
-        desc: desc + " · " + m.tag,
+        desc: desc,
         muted: c.eff[k] === 0
       });
     });

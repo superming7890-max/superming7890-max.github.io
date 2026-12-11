@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google AdSense: 사이트 소유권 확인 + 광고 스크립트 (2026-12-08) -->
+<meta name="google-adsense-account" content="ca-pub-1515682808208222">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1515682808208222" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E6BFF">
+<title>2026 연말정산 의료비 세액공제 계산기 | 총급여 3% 문턱·난임 30%·안경·산후조리원</title>
+<meta name="description" content="총급여의 3% 문턱부터 일반 의료비 15%·난임시술비 30%·미숙아·선천성이상아 20%, 산후조리원 200만원·안경 1인 50만원 한도, 실손보험금 차감까지 반영해 예상 세액공제(환급)액과 절세 팁을 바로 계산합니다. 2026년 귀속 기준.">
+<link rel="canonical" href="https://superming7890-max.github.io/medical-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Awake Story Tools">
+<meta property="og:title" content="2026 연말정산 의료비 세액공제 계산기 | 총급여 3% 문턱·난임 30%·안경·산후조리원">
+<meta property="og:description" content="총급여 3% 문턱, 난임 30%·미숙아 20%, 산후조리원·안경 한도, 실손보험금 차감까지 반영해 예상 세액공제액과 절세 팁을 계산합니다.">
+<meta property="og:url" content="https://superming7890-max.github.io/medical-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%A9%BA</text></svg>">
+<style>
+  :root{
+    --blue:#2E6BFF; --blue-d:#1B4FD8; --blue-soft:#EDF3FF;
+    --mint:#08C79B; --mint-soft:#E6FBF5; --mint-d:#079E7B;
+    --amber:#FF9F1C; --amber-soft:#FFF6E8;
+    --ink:#0F1724; --ink-2:#333D4B; --sub:#6B7684; --sub-2:#98A2B3;
+    --line:#EAEDF2; --bg:#F3F6FA; --white:#fff;
+    --radius:22px;
+    --shadow:0 6px 24px rgba(15,23,36,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, #E7EEFF 0%, rgba(231,238,255,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  .app{max-width:390px;margin:0 auto;padding:0 0 40px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#1B4FD8 0%,#2E6BFF 42%,#08C79B 128%);
+    color:#fff;padding:22px 20px 26px;border-radius:0 0 30px 30px;
+    box-shadow:0 12px 30px rgba(46,107,255,.22);
+  }
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero:before{width:220px;height:220px;right:-90px;top:-110px;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 70%)}
+  .hero:after{width:180px;height:180px;left:-70px;bottom:-110px;background:radial-gradient(circle,rgba(0,255,209,.32),rgba(0,255,209,0) 70%)}
+  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;opacity:.95;color:#fff;text-decoration:none}
+  .brand-dot{width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px}
+  .year-badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(4px)}
+  .hero h1{position:relative;margin:14px 0 0;font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.035em}
+  .hero h1 em{font-style:normal;color:#C9FFEE}
+  .hero p{position:relative;margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.9);max-width:315px}
+  .hero-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .hero-meta span{font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+
+  /* ---------- CROSS LINK ---------- */
+  .crosslink{
+    display:flex;align-items:center;gap:11px;margin:14px 16px 0;padding:13px 14px;
+    border-radius:18px;background:linear-gradient(135deg,#EDF3FF 0%,#E6FBF5 100%);
+    border:1px solid #D8E4FF;text-decoration:none;color:inherit;
+  }
+  .crosslink:active{opacity:.85}
+  .crosslink-ico{flex:none;width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 8px rgba(46,107,255,.12)}
+  .crosslink-body{flex:1;min-width:0}
+  .crosslink-t{display:block;font-size:12.8px;font-weight:800;color:var(--blue-d);letter-spacing:-.02em}
+  .crosslink-s{display:block;font-size:10.8px;color:#5B7391;margin-top:2px;line-height:1.4}
+  .crosslink-go{flex:none;font-size:16px;color:#8FA9D6}
+
+  /* ---------- CARD ---------- */
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 16px 14px;padding:20px 18px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .card-head h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:7px}
+  .card-head h2 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:800}
+  .card-head .side{font-size:11.5px;font-weight:600;color:var(--sub-2)}
+
+  /* ---------- FIELDS ---------- */
+  .field{padding:14px 0;border-top:1px solid var(--line)}
+  .field:first-of-type{border-top:0;padding-top:0}
+  .field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .field-label .lbl{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  .field-label .lbl i{font-style:normal;color:var(--blue);font-weight:800;margin-right:4px;font-size:12px}
+  .field-label .hint{font-size:11px;color:var(--sub-2);font-weight:600;white-space:nowrap}
+  .field-note{margin:8px 0 0;font-size:11px;line-height:1.45;color:var(--sub-2)}
+  .field-note b{color:#5A6472;font-weight:700}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .seg.two{grid-template-columns:1fr 1fr}
+  .seg.four{grid-template-columns:repeat(4,1fr)}
+  .seg button{
+    appearance:none;font-family:inherit;cursor:pointer;
+    padding:11px 6px;border-radius:14px;border:1.5px solid var(--line);background:#FBFCFE;
+    font-size:12.3px;font-weight:700;color:#5A6472;letter-spacing:-.02em;line-height:1.35;
+    transition:border-color .15s,background .15s,color .15s,transform .06s;
+  }
+  .seg button:active{transform:scale(.985)}
+  .seg button[aria-checked="true"]{
+    border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d);
+    box-shadow:inset 0 0 0 1px rgba(46,107,255,.14);
+  }
+  .seg button[aria-checked="true"]:after{content:" ✓";font-size:10.5px}
+
+  .input-row{display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;transition:border-color .15s,background .15s}
+  .input-row:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(46,107,255,.1)}
+  .input-row input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:inherit;
+    font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em;text-align:right;padding:0;
+    -moz-appearance:textfield;
+  }
+  .input-row input::-webkit-outer-spin-button,
+  .input-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .input-row input::placeholder{color:#C0C8D4;font-weight:700}
+  .input-row .unit{font-size:12.5px;font-weight:700;color:var(--sub);flex:none}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{
+    appearance:none;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#6A7484;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;line-height:1;
+    transition:all .13s;
+  }
+  .chips button:hover{border-color:#CBD5E4;color:#3B4B60}
+  .chips button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d)}
+
+  .privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:11px;color:var(--sub-2);font-weight:600}
+
+  /* ---------- THRESHOLD BLOCK ---------- */
+  .result-card{padding:16px 16px 14px}
+  .total-block{
+    position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;
+    background:linear-gradient(140deg,#1B2B55 0%,#2350C8 55%,#2E6BFF 100%);
+    color:#fff;box-shadow:0 10px 24px rgba(27,43,85,.22);
+  }
+  .total-block:after{content:"";position:absolute;width:170px;height:170px;right:-70px;bottom:-95px;border-radius:50%;background:radial-gradient(circle,rgba(8,199,155,.5),rgba(8,199,155,0) 70%)}
+  .total-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .total-top .t{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:-.01em}
+  .reset{
+    appearance:none;font-family:inherit;cursor:pointer;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.92);
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;
+  }
+  .reset:hover{background:rgba(255,255,255,.22)}
+  .total-num{position:relative;display:flex;align-items:baseline;gap:4px;margin-top:6px}
+  .total-num strong{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .total-num .won{font-size:15px;font-weight:700;color:rgba(255,255,255,.9)}
+  .total-sub{position:relative;margin:7px 0 0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.74)}
+  .total-sub b{color:#fff;font-weight:700}
+  .meter{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+  .meter span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7FFFE4,#08C79B);transition:width .35s ease}
+  .meter-meta{position:relative;display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10.5px;color:rgba(255,255,255,.68);font-weight:600;font-variant-numeric:tabular-nums}
+
+  .msg{position:relative;margin:14px 0 0;padding:12px 13px 12px 37px;border-radius:14px;font-size:12px;line-height:1.55;background:#F4F6FA;color:var(--ink-2)}
+  .msg b{font-weight:800}
+  .msg:before{content:"💡";position:absolute;left:13px;top:11px;font-size:13px;line-height:1.4}
+  .msg.good{background:var(--mint-soft);color:#0A6B58}
+  .msg.good:before{content:"✅"}
+  .msg.warn{background:var(--amber-soft);color:#8A5512}
+  .msg.warn:before{content:"⏳"}
+
+  /* ---------- DEDUCTION ---------- */
+  .deduct-head{padding:2px 2px 14px;border-bottom:1px solid var(--line)}
+  .deduct-label{font-size:12px;font-weight:700;color:var(--sub)}
+  .deduct-num{display:flex;align-items:baseline;gap:3px;margin-top:4px}
+  .deduct-num strong{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.045em;color:var(--blue-d);font-variant-numeric:tabular-nums}
+  .deduct-num span{font-size:14px;font-weight:700;color:var(--blue-d)}
+  .deduct-sub{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:var(--sub)}
+  .deduct-sub b{color:var(--ink-2);font-weight:800}
+
+  .bd-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 4px}
+  .bd-title span{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  .bd-title em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub-2)}
+  .bd{list-style:none;margin:0;padding:0}
+  .bd-row{padding:12px 2px 11px;border-top:1px solid var(--line)}
+  .bd-row:first-child{border-top:0}
+  .bd-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .bd-name{font-size:12.8px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+  .bd-name .tag{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;background:var(--mint-soft);color:var(--mint-d);letter-spacing:.01em}
+  .bd-name .tag.hi{background:#FFF1E3;color:#B26A10}
+  .bd-amt{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bd-desc{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--sub)}
+  .bar{height:5px;border-radius:999px;background:#EEF1F6;margin-top:8px;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2E6BFF,#08C79B);transition:width .35s ease}
+  .bd-meta{margin:5px 0 0;font-size:10.5px;color:var(--sub-2);display:flex;justify-content:space-between;gap:8px}
+  .bd-row.off .bd-name{color:var(--sub-2)}
+  .bd-row.off .bd-amt{font-size:12px;font-weight:700;color:var(--sub-2);background:#F3F5F9;padding:3px 7px;border-radius:7px}
+  .bd-row.off .bd-desc{color:#A9B2C0}
+
+  /* ---------- RATE TABLE ---------- */
+  .rate-block{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .rate-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:6px}
+  .rate-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:#F7F9FC;border:1px solid var(--line)}
+  .rate-k{font-size:11.5px;font-weight:800;color:#5A6472;display:flex;align-items:baseline;gap:6px;line-height:1.25;min-width:0}
+  .rate-k em{font-style:normal;font-size:9px;font-weight:700;color:var(--blue);white-space:nowrap;background:#fff;border-radius:999px;padding:1px 5px}
+  .rate-v{font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rate-row.on{background:var(--blue-soft);border-color:#C9DBFF}
+  .rate-row.on .rate-v{color:var(--blue-d)}
+  .rate-note{margin:10px 0 0;font-size:10.5px;line-height:1.55;color:var(--sub-2)}
+
+  /* ---------- STRATEGY ---------- */
+  .strategy-card{background:linear-gradient(180deg,#F3FFFB 0%,#FFFFFF 72%);border:1px solid #D9F5EC}
+  .strategy{margin:0;padding:14px 15px;border-radius:16px;background:#fff;border:1px solid #CFF0E6;font-size:13px;line-height:1.6;color:#174A3F;font-weight:700;letter-spacing:-.02em}
+  .strategy b{color:#07836A;font-weight:800;background:linear-gradient(transparent 62%,#C9F7EA 62%)}
+  .room-list{list-style:none;margin:14px 0 0;padding:0}
+  .room-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #E4F5EF}
+  .room-list li:first-child{border-top:0}
+  .room-ico{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#E7FAF4;font-size:14px}
+  .room-body{flex:1;min-width:0}
+  .room-name{display:block;font-size:12px;font-weight:800;color:#223F38}
+  .room-text{display:block;font-size:10.8px;color:#6C8B83;margin-top:1px;line-height:1.4}
+  .room-plus{flex:none;font-size:12.5px;font-weight:800;color:#089D7D;font-variant-numeric:tabular-nums;text-align:right;max-width:40%}
+  .room-plus.muted{color:#A6B6B1;font-weight:700;font-size:11px}
+  .room-note{margin:12px 0 0;padding-top:10px;border-top:1px dashed #D9F5EC;font-size:10.5px;color:#7C968F;line-height:1.5}
+
+  /* ---------- GUIDES ---------- */
+  .guide-list{list-style:none;margin:0;padding:0}
+  .guide-list li+li{border-top:1px solid var(--line)}
+  .guide-list a{display:flex;align-items:center;gap:11px;padding:13px 0;text-decoration:none;color:inherit}
+  .guide-list a:active{opacity:.7}
+  .g-ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:#F2F6FF}
+  .g-ico.m{background:#EDFBF6}
+  .g-ico.y{background:#FFF7E8}
+  .g-body{flex:1;min-width:0}
+  .g-name{display:block;font-size:12.8px;font-weight:700;color:var(--ink-2);line-height:1.35}
+  .g-desc{display:block;font-size:10.8px;color:var(--sub-2);margin-top:2px;line-height:1.4}
+  .g-arrow{flex:none;color:#C0C8D4;font-size:15px}
+
+  /* ---------- DETAILS / FOOTER ---------- */
+  details.card{padding:16px 18px}
+  details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary:after{content:"▾";color:var(--sub-2);font-size:12px;transition:transform .2s}
+  details[open].card summary:after{transform:rotate(180deg)}
+  .basis{margin:12px 0 0;padding:0;list-style:none;font-size:11px;line-height:1.65;color:var(--sub)}
+  .basis li{padding:7px 0;border-top:1px solid var(--line)}
+  .basis li:first-child{border-top:0;padding-top:0}
+  .basis b{color:var(--ink-2);font-weight:800}
+  footer{margin:20px 20px 0;font-size:10.5px;line-height:1.75;color:#9AA4B2}
+  footer strong{color:#7C8695;font-weight:700}
+  footer .foot-brand{margin-top:10px;font-size:11px;font-weight:800;color:#8A94A6}
+  .ad-slot{
+    margin:14px 16px;border:1.5px dashed #C7CFDB;border-radius:16px;background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.65,rgba(255,255,255,.65)) 8px,rgba(246,248,251,.65) 8px,rgba(246,248,251,.65) 16px);
+    padding:14px;text-align:center;color:var(--sub-2);
+  }
+  .ad-slot .ad-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#8A94A6;border:1px solid #C7CFDB;border-radius:4px;padding:1px 5px;margin-bottom:6px}
+  .ad-slot .ad-title{font-size:11.5px;font-weight:600;color:#7A8598}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <a class="brand" href="https://gangple.tistory.com/" target="_blank" rel="noopener">
+        <span class="brand-dot">✦</span> Awake Story
+      </a>
+      <span class="year-badge">2026년 귀속</span>
+    </div>
+    <h1>병원비, 얼마나<br><em>돌려받을 수 있을까</em></h1>
+    <p>총급여 3% 문턱부터 난임 30%·안경 50만원 한도·실손보험금 차감까지, 1분이면 예상 세액공제가 나와요.</p>
+    <div class="hero-meta">
+      <span>✔ 2026년 기준</span>
+      <span>✔ 실손보험 차감</span>
+      <span>✔ 입력값 저장 없음</span>
+    </div>
+  </header>
+
+  <!-- 상호 연결 (상단) -->
+  <a class="crosslink" href="/tax-calc/">
+    <span class="crosslink-ico">🧾</span>
+    <span class="crosslink-body">
+      <span class="crosslink-t">연말정산 1분 환급 계산기</span>
+      <span class="crosslink-s">월세·청약·연금·고향사랑 공제까지 합쳐 총 환급액 확인</span>
+    </span>
+    <span class="crosslink-go">›</span>
+  </a>
+
+  <!-- AD SLOT : TOP — 임시 숨김(2026-12-08). 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 상단 반응형 광고 슬롯</div>
+  </div>
+
+  <!-- INPUT CARD 1 : 기본 정보 -->
+  <section class="card" aria-label="총급여와 실손보험금 입력">
+    <div class="card-head">
+      <h2><span class="num">1</span>기본 정보</h2>
+      <span class="side">만원 단위로 입력</span>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>①</i>총급여</span>
+        <span class="hint" id="thresholdHint">문턱 자동 계산</span>
+      </div>
+      <div class="input-row">
+        <input id="salary" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="5000" aria-label="총급여(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="salary">
+        <button type="button" data-val="3000">3,000만</button>
+        <button type="button" data-val="4000">4,000만</button>
+        <button type="button" data-val="5000">5,000만</button>
+        <button type="button" data-val="7000">7,000만</button>
+        <button type="button" data-val="9000">9,000만</button>
+      </div>
+      <p class="field-note">비과세 소득을 뺀 <b>세전 연봉</b> 기준이에요. 문턱 = 총급여의 3%</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>②</i>실손보험금 수령액</span>
+        <span class="hint">공제 대상에서 차감</span>
+      </div>
+      <div class="input-row">
+        <input id="insurance" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" aria-label="실손보험금 수령액(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="insurance">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="50">50만</button>
+        <button type="button" data-val="100">100만</button>
+        <button type="button" data-val="300">300만</button>
+      </div>
+      <p class="field-note">보험사에서 <b>실제로 돌려받은 금액</b>만큼은 공제 대상에서 빠져요. 빼지 않으면 나중에 추징될 수 있어요.</p>
+    </div>
+
+    <p class="privacy">🔒 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산돼요</p>
+  </section>
+
+  <!-- INPUT CARD 2 : 의료비 내역 -->
+  <section class="card" aria-label="의료비 지출 내역 입력">
+    <div class="card-head">
+      <h2><span class="num">2</span>의료비 지출 내역</h2>
+      <span class="side">1년 합계</span>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>③</i>일반 의료비</span>
+        <span class="hint">15% · 700만원 한도</span>
+      </div>
+      <div class="input-row">
+        <input id="general" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" aria-label="일반 부양가족 의료비(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="general">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="100">100만</button>
+        <button type="button" data-val="300">300만</button>
+        <button type="button" data-val="500">500만</button>
+        <button type="button" data-val="800">800만</button>
+      </div>
+      <p class="field-note">배우자·자녀·부모님 등 <b>일반 부양가족</b> 몫. 연 700만원까지만 인정돼요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>④</i>한도 없는 의료비</span>
+        <span class="hint">15% · 한도 없음</span>
+      </div>
+      <div class="input-row">
+        <input id="special" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" aria-label="본인·6세 이하·65세 이상·장애인 의료비(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="special">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="100">100만</button>
+        <button type="button" data-val="300">300만</button>
+        <button type="button" data-val="500">500만</button>
+      </div>
+      <p class="field-note"><b>본인·6세 이하·65세 이상·장애인·중증질환자</b> 몫은 700만원 한도가 없어요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑤</i>난임 시술비</span>
+        <span class="hint">30% · 한도 없음</span>
+      </div>
+      <div class="input-row">
+        <input id="infertility" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" aria-label="난임 시술비(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="infertility">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="100">100만</button>
+        <button type="button" data-val="300">300만</button>
+        <button type="button" data-val="500">500만</button>
+      </div>
+      <p class="field-note">보조생식술과 <b>관련 처방 의약품</b> 포함. 공제율이 가장 높아요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑥</i>미숙아·선천성 이상아</span>
+        <span class="hint">20% · 한도 없음</span>
+      </div>
+      <div class="input-row">
+        <input id="preemie" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" aria-label="미숙아·선천성 이상아 의료비(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="preemie">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="200">200만</button>
+        <button type="button" data-val="500">500만</button>
+      </div>
+      <p class="field-note">법령이 정한 <b>미숙아 특별치료·선천성이상 질환 치료비</b>가 대상이에요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑦</i>산후조리원 비용</span>
+        <span class="hint">출산당 200만원</span>
+      </div>
+      <div class="input-row">
+        <input id="postpartum" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" aria-label="산후조리원 비용(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="postpartum">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="150">150만</button>
+        <button type="button" data-val="200">200만</button>
+        <button type="button" data-val="300">300만</button>
+      </div>
+      <div class="seg two" role="radiogroup" aria-label="출산 횟수" style="margin-top:8px">
+        <button type="button" class="seg-btn" data-births="1" role="radio" aria-checked="true">출산 1회</button>
+        <button type="button" class="seg-btn" data-births="2" role="radio" aria-checked="false">출산 2회</button>
+      </div>
+      <p class="field-note">쌍둥이도 <b>출산 1회</b>로 계산해요. 소득 제한은 2024년 지출분부터 없어졌어요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑧</i>안경·콘택트렌즈</span>
+        <span class="hint">1인당 50만원</span>
+      </div>
+      <div class="input-row">
+        <input id="glasses" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" aria-label="안경·콘택트렌즈 구입비(만원)">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" data-chips="glasses">
+        <button type="button" data-val="0">없음</button>
+        <button type="button" data-val="50">50만</button>
+        <button type="button" data-val="100">100만</button>
+        <button type="button" data-val="200">200만</button>
+      </div>
+      <div class="seg four" role="radiogroup" aria-label="안경 구입 인원" style="margin-top:8px">
+        <button type="button" class="seg-btn" data-people="1" role="radio" aria-checked="true">1명</button>
+        <button type="button" class="seg-btn" data-people="2" role="radio" aria-checked="false">2명</button>
+        <button type="button" class="seg-btn" data-people="3" role="radio" aria-checked="false">3명</button>
+        <button type="button" class="seg-btn" data-people="4" role="radio" aria-checked="false">4명</button>
+      </div>
+      <p class="field-note">시력보정용만 해당해요. <b>선글라스·도수 없는 렌즈</b>는 공제되지 않아요.</p>
+    </div>
+  </section>
+
+  <!-- RESULT 1 : THRESHOLD -->
+  <section class="card result-card" aria-live="polite">
+    <div class="total-block">
+      <div class="total-top">
+        <span class="t" id="thLabel">총급여 3% 문턱까지 남은 금액</span>
+        <button type="button" class="reset" id="reset">초기화</button>
+      </div>
+      <div class="total-num">
+        <strong id="thNum">0</strong>
+        <span class="won">원</span>
+      </div>
+      <p class="total-sub" id="thSub">총급여를 입력하면 문턱(총급여 3%)이 자동으로 계산돼요.</p>
+      <div class="meter"><span id="thBar" style="width:0%"></span></div>
+      <div class="meter-meta">
+        <span id="thUsed">공제대상 0만원</span>
+        <span id="thGoal">문턱 0만원</span>
+      </div>
+    </div>
+    <p class="msg" id="thMsg">먼저 총급여를 입력해 주세요.</p>
+  </section>
+
+  <!-- RESULT 2 : CREDIT -->
+  <section class="card" aria-live="polite">
+    <div class="card-head">
+      <h2><span class="num">3</span>예상 세액공제</h2>
+      <span class="side">지방소득세 별도</span>
+    </div>
+
+    <div class="deduct-head">
+      <span class="deduct-label">올해 예상 세액공제액</span>
+      <div class="deduct-num">
+        <strong id="dedNum">0</strong><span>원</span>
+      </div>
+      <p class="deduct-sub" id="dedSub">총급여와 의료비를 입력하면 바로 계산돼요.</p>
+    </div>
+
+    <div class="bd-title">
+      <span>계산 내역</span>
+      <em>문턱은 낮은 공제율부터 차감</em>
+    </div>
+    <ul class="bd" id="breakdown"></ul>
+
+    <div class="rate-block">
+      <div class="bd-title" style="margin-top:0">
+        <span>공제율별 공제액</span>
+        <em>지방소득세 포함 시 +10%</em>
+      </div>
+      <ul class="rate-list" id="rateList"></ul>
+      <p class="rate-note">세액공제는 <b>내야 할 세금에서 바로 빼 주는</b> 방식이에요. 결정세액이 공제액보다 적으면 남는 금액은 받을 수 없어요.</p>
+    </div>
+  </section>
+
+  <!-- RESULT 3 : STRATEGY -->
+  <section class="card strategy-card" aria-live="polite">
+    <div class="card-head">
+      <h2><span class="num">4</span>12월 절세 전략</h2>
+      <span class="side">한 줄 결론</span>
+    </div>
+    <p class="strategy" id="strategy">총급여를 입력하면 12월에 무엇을 더 챙겨야 하는지 한 줄로 정리해 드려요.</p>
+    <ul class="room-list" id="tipList"></ul>
+    <p class="room-note">※ 2026년 12월 31일까지 지출한 의료비가 2026년 귀속에 반영돼요. 간소화 자료에 안 잡히는 안경·산후조리원은 영수증을 따로 챙기세요.</p>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="card">
+    <div class="card-head">
+      <h2>함께 보면 좋은 글</h2>
+      <span class="side">Awake Story</span>
+    </div>
+    <ul class="guide-list">
+      <li>
+        <a href="https://gangple.tistory.com/entry/2026-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EC%9D%98%EB%A3%8C%EB%B9%84-%EC%84%B8%EC%95%A1%EA%B3%B5%EC%A0%9C-%EC%B4%9D%EC%A0%95%EB%A6%AC-%EC%B4%9D%EA%B8%89%EC%97%AC-3-%EA%B8%B0%EC%A4%80%EB%B6%80%ED%84%B0-%EC%95%88%EA%B2%BD-%EC%82%B0%ED%9B%84%EC%A1%B0%EB%A6%AC%EC%9B%90-%EC%8B%A4%EC%86%90%EB%B3%B4%ED%97%98-%EC%B0%A8%EA%B0%90-%EB%A7%9E%EB%B2%8C%EC%9D%B4-%EB%AA%B0%EC%95%84%EC%A3%BC%EA%B8%B0%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener">
+          <span class="g-ico m">🩺</span>
+          <span class="g-body">
+            <span class="g-name">의료비 세액공제 총정리 (Awake Story)</span>
+            <span class="g-desc">총급여 3% 기준부터 안경·산후조리원·실손보험 차감·맞벌이 몰아주기까지</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/tax-calc/">
+          <span class="g-ico">🧾</span>
+          <span class="g-body">
+            <span class="g-name">연말정산 1분 환급 계산기</span>
+            <span class="g-desc">월세·청약·연금·고향사랑 세액공제까지 합산</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/card-calc/">
+          <span class="g-ico">💳</span>
+          <span class="g-body">
+            <span class="g-name">카드 황금비율 계산기</span>
+            <span class="g-desc">신용 15%·체크 30%·전통시장 40%, 25% 문턱과 한도까지</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT : MID — 임시 숨김(2026-12-08). 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 본문 중간 광고 슬롯</div>
+  </div>
+
+  <!-- BASIS -->
+  <details class="card">
+    <summary>계산 기준과 주의사항 보기</summary>
+    <ul class="basis">
+      <li><b>최저사용금액(문턱)</b> — 의료비 합계가 총급여의 3%를 넘어야 공제가 시작돼요. 모자란 문턱은 일반 의료비 → 한도 없는 의료비 → 산후조리원·안경 → 미숙아·선천성이상아 → 난임시술비 순서로 차감합니다(소득세법 제59조의4).</li>
+      <li><b>공제율·한도</b> — 일반 부양가족 의료비 15%(연 700만원 한도), 본인·6세 이하·65세 이상·장애인·중증질환자 15%(한도 없음), 미숙아·선천성이상아 20%(한도 없음), 난임시술비 30%(한도 없음).</li>
+      <li><b>산후조리원·안경</b> — 산후조리원은 출산 1회당 200만원, 시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만원까지 의료비에 넣을 수 있어요. 두 항목은 각자의 한도를 따로 적용해 계산했으므로, 같은 사람의 일반 의료비가 700만원을 넘는 경우 실제 공제액은 조금 달라질 수 있어요.</li>
+      <li><b>실손보험금</b> — 보험사에서 보전받은 금액과 국민건강보험공단 본인부담상한제 사후환급금은 의료비에서 빼야 해요. 이 계산기는 입력한 실손보험금을 공제율이 낮은 일반 의료비부터 차감합니다.</li>
+      <li><b>6세 이하·65세 이상</b> — 6세 이하는 2026년 1월 1일 기준, 65세 이상은 2026년 12월 31일 기준 나이로 판단해요.</li>
+      <li>지방소득세(세액공제액의 10%)는 별도 표기했어요. 실제 환급액은 기납부세액·결정세액과 다른 공제에 따라 달라지고, 공제액이 결정세액보다 크면 남는 금액은 사라집니다.</li>
+      <li>본 계산기는 참고용이며 세무 신고·상담을 대체하지 않습니다. 정확한 금액은 홈택스 '편리한 연말정산'과 국세청 안내로 확인해 주세요.</li>
+    </ul>
+  </details>
+
+  <!-- AD SLOT : BOTTOM — 임시 숨김(2026-12-08). 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 하단 광고 슬롯</div>
+  </div>
+
+  <!-- 상호 연결 (하단) -->
+  <a class="crosslink" href="/card-calc/">
+    <span class="crosslink-ico">💳</span>
+    <span class="crosslink-body">
+      <span class="crosslink-t">카드, 어디에 얼마나 써야 이득일까?</span>
+      <span class="crosslink-s">신용카드·체크카드 황금비율 계산기로 12월 사용 전략 확인</span>
+    </span>
+    <span class="crosslink-go">›</span>
+  </a>
+
+  <footer>
+    <strong>2026년 귀속 의료비 세액공제 참고용 계산기.</strong> 공제 요건과 한도는 지출 대상·부양가족 상황에 따라 달라질 수 있으니, 실제 신고 전 홈택스 모의계산과 국세청 안내를 함께 확인해 주세요.
+    <div class="foot-brand">Awake Story · gangple.tistory.com</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var W = 10000; // 만원 → 원
+  var $ = function(id){ return document.getElementById(id); };
+
+  var CAP_GENERAL = 700;   // 만원
+  var CAP_POST    = 200;   // 만원 (출산 1회당)
+  var CAP_GLASS   = 50;    // 만원 (1인당)
+
+  var state = {
+    salary: 0, insurance: 0,
+    general: 0, special: 0, infertility: 0, preemie: 0, postpartum: 0, glasses: 0,
+    births: 1, people: 1
+  };
+
+  // 문턱·실손보험금 차감 순서: 공제율이 낮은 항목부터
+  var ORDER = ["general", "special", "postpartum", "glasses", "preemie", "infertility"];
+
+  var META = {
+    general:     { name: "일반 의료비", tag: "15%", rate: 0.15, cap: function(){ return CAP_GENERAL * W; } },
+    special:     { name: "본인·65세·장애인 등", tag: "15%", rate: 0.15, cap: null },
+    postpartum:  { name: "산후조리원", tag: "15%", rate: 0.15, cap: function(){ return CAP_POST * W * state.births; } },
+    glasses:     { name: "안경·콘택트렌즈", tag: "15%", rate: 0.15, cap: function(){ return CAP_GLASS * W * state.people; } },
+    preemie:     { name: "미숙아·선천성 이상아", tag: "20%", rate: 0.20, cap: null },
+    infertility: { name: "난임 시술비", tag: "30%", rate: 0.30, cap: null }
+  };
+
+  var FIELDS = ["salary", "insurance", "general", "special", "infertility", "preemie", "postpartum", "glasses"];
+
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function man(n){ return (n / W).toLocaleString("ko-KR", { maximumFractionDigits: 1 }); }
+  function clampPct(v){ return Math.max(0, Math.min(100, v)); }
+
+  function compute(){
+    var salary = state.salary * W;
+    var insurance = state.insurance * W;
+
+    var raw = {}, capped = {}, afterIns = {}, eff = {};
+    var totalRaw = 0, totalCapCut = 0, totalCapped = 0;
+
+    ORDER.forEach(function(k){
+      var m = META[k];
+      var limit = m.cap ? m.cap() : Infinity;
+      raw[k] = state[k] * W;
+      capped[k] = Math.min(raw[k], limit);
+      totalRaw += raw[k];
+      totalCapCut += (raw[k] - capped[k]);
+      totalCapped += capped[k];
+    });
+
+    // 실손보험금 차감 (공제율 낮은 순)
+    var left = insurance;
+    ORDER.forEach(function(k){
+      var take = Math.min(capped[k], left);
+      afterIns[k] = capped[k] - take;
+      left -= take;
+    });
+
+    var eligible = 0;
+    ORDER.forEach(function(k){ eligible += afterIns[k]; });
+
+    // 문턱(총급여 3%) 차감
+    var threshold = salary * 0.03;
+    var rem = threshold;
+    var credit = 0;
+    var byRate = { "15": 0, "20": 0, "30": 0 };
+
+    ORDER.forEach(function(k){
+      var take = Math.min(afterIns[k], rem);
+      eff[k] = afterIns[k] - take;
+      rem -= take;
+      var c = eff[k] * META[k].rate;
+      credit += c;
+      byRate[String(Math.round(META[k].rate * 100))] += c;
+    });
+
+    return {
+      salary: salary, insurance: insurance, threshold: threshold,
+      remaining: Math.max(0, threshold - eligible),
+      raw: raw, capped: capped, afterIns: afterIns, eff: eff,
+      totalRaw: totalRaw, totalCapCut: totalCapCut, totalCapped: totalCapped,
+      eligible: eligible, deductedByThreshold: Math.min(threshold, eligible),
+      credit: credit, byRate: byRate
+    };
+  }
+
+  function bdRow(o){
+    var cls = "bd-row" + (o.muted ? " off" : "");
+    return '<li class="' + cls + '">' +
+      '<div class="bd-top">' +
+        '<span class="bd-name">' + o.name + (o.tag ? ' <span class="tag' + (o.hi ? " hi" : "") + '">' + o.tag + '</span>' : '') + '</span>' +
+        '<span class="bd-amt">' + o.amount + '</span>' +
+      '</div>' +
+      '<p class="bd-desc">' + o.desc + '</p>' +
+      (typeof o.bar === "number" ? '<div class="bar"><span style="width:' + o.bar.toFixed(1) + '%"></span></div>' : '') +
+      (o.meta ? '<p class="bd-meta"><span>' + o.meta + '</span><span>' + (o.metaRight || '') + '</span></p>' : '') +
+    '</li>';
+  }
+
+  function render(){
+    var c = compute();
+    var hasSalary = state.salary > 0;
+    var anyInput = false;
+    ORDER.forEach(function(k){ if (state[k] > 0) anyInput = true; });
+
+    // ---- field hint ----
+    $("thresholdHint").textContent = hasSalary ? ("문턱 " + man(c.threshold) + "만원") : "문턱 자동 계산";
+
+    // ---- 1. 문턱 ----
+    var passed = hasSalary && c.remaining <= 0 && c.eligible > 0;
+    $("thLabel").textContent = passed ? "3% 문턱을 넘긴 금액" : "3% 문턱까지 남은 금액";
+    $("thNum").textContent = hasSalary ? won(passed ? (c.eligible - c.threshold) : c.remaining) : "0";
+    $("thSub").innerHTML = hasSalary
+      ? (passed
+          ? "문턱 <b>" + won(c.threshold) + "원</b> · 공제대상 의료비 <b>" + won(c.eligible) + "원</b> — 넘긴 금액부터 공제율이 붙어요."
+          : "문턱 <b>" + won(c.threshold) + "원</b> · 공제대상 의료비 <b>" + won(c.eligible) + "원</b>")
+      : "총급여를 입력하면 문턱(총급여 3%)이 자동으로 계산돼요.";
+    $("thBar").style.width = (hasSalary && c.threshold > 0 ? clampPct(c.eligible / c.threshold * 100) : 0).toFixed(1) + "%";
+    $("thUsed").textContent = "공제대상 " + man(c.eligible) + "만원";
+    $("thGoal").textContent = "문턱 " + man(c.threshold) + "만원";
+
+    var msgEl = $("thMsg");
+    if (!hasSalary){
+      msgEl.className = "msg";
+      msgEl.innerHTML = "먼저 총급여(세전 연봉)를 입력해 주세요.";
+    } else if (!anyInput){
+      msgEl.className = "msg";
+      msgEl.innerHTML = "아래에 <b>의료비 지출</b>을 입력하면 문턱을 넘었는지 바로 알려 드려요.";
+    } else if (c.remaining > 0){
+      msgEl.className = "msg warn";
+      msgEl.innerHTML = "문턱까지 <b>" + won(c.remaining) + "원</b> 남았어요. 12월 31일 전에 안경·치과·한방 진료비로 이 금액을 채우면 그때부터 15%가 붙어요.";
+    } else {
+      msgEl.className = "msg good";
+      msgEl.innerHTML = "3% 문턱을 넘겼어요! 넘긴 <b>" + won(c.eligible - c.threshold) + "원</b>에 공제율을 곱해 세금을 깎아 드려요.";
+    }
+
+    // ---- 2. 세액공제 ----
+    $("dedNum").textContent = won(c.credit);
+    var dedSub = $("dedSub");
+    if (!hasSalary){
+      dedSub.textContent = "총급여와 의료비를 입력하면 바로 계산돼요.";
+    } else if (c.credit <= 0){
+      dedSub.innerHTML = "문턱을 넘지 않아 <b>0원</b>이에요. 조금만 더 쓰면 공제가 시작돼요.";
+    } else {
+      dedSub.innerHTML = "지방소득세 10%까지 함께 줄면 실제 환급은 약 <b>" + won(c.credit * 1.1) + "원</b> 늘어나요.";
+    }
+
+    var rows = "";
+    ORDER.forEach(function(k){
+      var m = META[k];
+      var limitText = m.cap ? ("한도 " + man(m.cap()) + "만원") : "한도 없음";
+      var desc;
+      if (state[k] <= 0){
+        desc = "입력 없음 · " + limitText;
+      } else if (raw_cut(k, c) > 0){
+        desc = "지출 " + won(c.raw[k]) + "원 중 한도 초과 " + won(raw_cut(k, c)) + "원 제외";
+      } else if (c.afterIns[k] < c.capped[k]){
+        desc = "실손보험금 " + won(c.capped[k] - c.afterIns[k]) + "원 차감";
+      } else if (c.eff[k] < c.afterIns[k]){
+        desc = "문턱 " + won(c.afterIns[k] - c.eff[k]) + "원 차감";
+      } else {
+        desc = "지출 " + won(c.raw[k]) + "원 전액 반영";
+      }
+      rows += bdRow({
+        name: m.name, tag: m.tag, hi: m.rate > 0.15,
+        amount: won(c.eff[k] * m.rate) + "원",
+        desc: desc + " · " + m.tag,
+        muted: c.eff[k] === 0
+      });
+    });
+    rows += bdRow({
+      name: "3% 문턱 차감",
+      amount: "-" + won(c.deductedByThreshold) + "원",
+      desc: "총급여 " + won(c.salary) + "원 × 3% = " + won(c.threshold) + "원",
+      muted: true
+    });
+    $("breakdown").innerHTML = rows;
+
+    var rateDefs = [
+      { key: "15", label: "15%", note: "일반·본인·산후조리원·안경" },
+      { key: "20", label: "20%", note: "미숙아·선천성 이상아" },
+      { key: "30", label: "30%", note: "난임 시술비" }
+    ];
+    $("rateList").innerHTML = rateDefs.map(function(d){
+      var amt = c.byRate[d.key] || 0;
+      var on = amt > 0;
+      return '<li class="rate-row' + (on ? " on" : "") + '">' +
+        '<span class="rate-k">' + d.label + '<em>' + d.note + '</em></span>' +
+        '<span class="rate-v">' + won(amt) + '원</span>' +
+      '</li>';
+    }).join("");
+
+    // ---- 3. 전략 ----
+    var strategy = $("strategy");
+    var tips = [];
+
+    if (!hasSalary){
+      strategy.innerHTML = "총급여를 입력하면 12월에 무엇을 더 챙겨야 하는지 정리해 드려요.";
+      $("tipList").innerHTML = "";
+      return;
+    }
+
+    if (c.remaining > 0){
+      strategy.innerHTML = "12월 31일까지 <b>" + won(c.remaining) + "원</b>만 더 쓰면 문턱을 넘어요. 안경·치과·한방 진료비처럼 공제되는 지출로 채우면 그때부터 15%가 붙어요.";
+    } else if (c.credit > 0){
+      strategy.innerHTML = "문턱은 넘겼어요. 남은 12월 지출은 <b>공제되는 항목</b>으로만 쓰면 " + won(c.credit) + "원을 세금에서 그대로 깎을 수 있어요.";
+    } else {
+      strategy.innerHTML = "의료비 지출을 입력하면 문턱을 넘었는지, 얼마를 더 써야 하는지 알려 드려요.";
+    }
+
+    // 팁 1: 문턱
+    if (c.remaining > 0 && anyInput){
+      tips.push({ i: "🎯", n: "문턱", t: "3% 문턱까지 " + man(c.remaining) + "만원 남음", p: man(c.remaining) + "만원", muted: true });
+    } else if (passed){
+      tips.push({ i: "🎯", n: "문턱", t: "통과 · 넘긴 " + man(c.eligible - c.threshold) + "만원부터 공제", p: "완료", muted: true });
+    }
+
+    // 팁 2: 700만원 한도
+    if (c.raw.general > CAP_GENERAL * W){
+      tips.push({
+        i: "📉", n: "일반 의료비 한도",
+        t: "700만원 초과분 " + man(c.raw.general - CAP_GENERAL * W) + "만원은 공제 안 됨",
+        p: "손실 " + won((c.raw.general - CAP_GENERAL * W) * 0.15) + "원", muted: true
+      });
+    } else if (state.general > 0){
+      tips.push({ i: "📈", n: "일반 의료비 한도", t: "700만원 중 " + man(state.general * W) + "만원 사용", p: man(CAP_GENERAL - Math.min(state.general, CAP_GENERAL)) + "만원 남음", muted: true });
+    }
+
+    // 팁 3: 맞벌이 몰아주기 (총급여 1,000만원 낮을 때)
+    if (passed && c.credit > 0){
+      var save = Math.min(1000 * W * 0.03, c.eligible) * 0.15;
+      tips.push({
+        i: "👫", n: "맞벌이 몰아주기",
+        t: "배우자 총급여가 1,000만원 낮으면 문턱이 30만원 줄어 약 " + won(save) + "원 더 공제",
+        p: "+" + won(save) + "원"
+      });
+    }
+
+    // 팁 4: 산후조리원 / 안경 한도
+    if (c.raw.postpartum > c.capped.postpartum){
+      tips.push({ i: "🍼", n: "산후조리원", t: "출산당 200만원까지만 인정 — 초과분 " + man(c.raw.postpartum - c.capped.postpartum) + "만원 제외", p: "한도 적용", muted: true });
+    }
+    if (c.raw.glasses > c.capped.glasses){
+      tips.push({ i: "👓", n: "안경 한도", t: "1인 50만원 · 인원수를 늘리면 한도도 늘어요", p: "한도 적용", muted: true });
+    }
+
+    // 팁 5: 실손보험금
+    if (state.insurance > 0){
+      tips.push({ i: "🧾", n: "실손보험금", t: "받은 " + man(state.insurance * W) + "만원은 공제 대상에서 뺐어요", p: "차감", muted: true });
+    }
+
+    // 팁 6: 고공제율 항목
+    if (state.infertility > 0 || state.preemie > 0){
+      tips.push({ i: "💡", n: "고공제율", t: "난임 30%·미숙아 20%는 시술·치료 증빙이 필요해요", p: "증빙", muted: true });
+    }
+
+    // 팁 7: 한도 없는 의료비 안내
+    if (state.special === 0 && c.raw.general >= CAP_GENERAL * W){
+      tips.push({ i: "🔁", n: "칸 나누기", t: "본인·65세 이상·6세 이하 몫은 '한도 없는 의료비'로 옮기면 살릴 수 있어요", p: "확인" });
+    }
+
+    $("tipList").innerHTML = tips.map(function(it){
+      return '<li><span class="room-ico">' + it.i + '</span>' +
+        '<span class="room-body"><span class="room-name">' + it.n + '</span><span class="room-text">' + it.t + '</span></span>' +
+        '<span class="room-plus' + (it.muted ? " muted" : "") + '">' + it.p + '</span></li>';
+    }).join("");
+  }
+
+  function raw_cut(k, c){
+    return Math.max(0, (c.raw[k] || 0) - (c.capped[k] || 0));
+  }
+
+  // ---------- events ----------
+  document.querySelectorAll("[data-births]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.births = Number(btn.dataset.births);
+      document.querySelectorAll("[data-births]").forEach(function(el){
+        el.setAttribute("aria-checked", el === btn ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-people]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.people = Number(btn.dataset.people);
+      document.querySelectorAll("[data-people]").forEach(function(el){
+        el.setAttribute("aria-checked", el === btn ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  FIELDS.forEach(function(key){
+    var input = $(key);
+    input.addEventListener("input", function(){
+      var v = parseInt(input.value, 10);
+      if (isNaN(v) || v < 0) v = 0;
+      if (v > 100000){ v = 100000; input.value = String(v); }
+      state[key] = v;
+      syncChips(key);
+      render();
+    });
+  });
+
+  function syncChips(key){
+    var box = document.querySelector('[data-chips="' + key + '"]');
+    if (!box) return;
+    box.querySelectorAll("button").forEach(function(ch){
+      ch.classList.toggle("on", Number(ch.dataset.val) === state[key]);
+    });
+  }
+
+  document.querySelectorAll(".chips button").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var key = ch.parentElement.dataset.chips;
+      state[key] = Number(ch.dataset.val);
+      $(key).value = state[key];
+      syncChips(key);
+      render();
+    });
+  });
+
+  $("reset").addEventListener("click", function(){
+    state = {
+      salary: 0, insurance: 0,
+      general: 0, special: 0, infertility: 0, preemie: 0, postpartum: 0, glasses: 0,
+      births: 1, people: 1
+    };
+    FIELDS.forEach(function(k){ $(k).value = ""; syncChips(k); });
+    document.querySelectorAll("[data-births]").forEach(function(el){
+      el.setAttribute("aria-checked", el.dataset.births === "1" ? "true" : "false");
+    });
+    document.querySelectorAll("[data-people]").forEach(function(el){
+      el.setAttribute("aria-checked", el.dataset.people === "1" ? "true" : "false");
+    });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

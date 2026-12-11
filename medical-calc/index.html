@@ -836,7 +836,8 @@
         p: "손실 " + won((c.raw.general - CAP_GENERAL * W) * 0.15) + "원", muted: true
       });
     } else if (state.general > 0){
-      tips.push({ i: "📈", n: "일반 의료비 한도", t: "700만원 중 " + man(state.general * W) + "만원 사용", p: man(CAP_GENERAL - Math.min(state.general, CAP_GENERAL)) + "만원 남음", muted: true });
+      var usedGeneral = Math.min(state.general, CAP_GENERAL);
+      tips.push({ i: "📈", n: "일반 의료비 한도", t: "700만원 중 " + usedGeneral + "만원 사용", p: (CAP_GENERAL - usedGeneral) + "만원 남음", muted: true });
     }
 
     // 팁 3: 맞벌이 몰아주기 (총급여 1,000만원 낮을 때)

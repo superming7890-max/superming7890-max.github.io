@@ -691,9 +691,7 @@
     $("pensionHint").textContent = state.pension > CAP_PENSION
       ? ("한도 600만 · " + (state.pension - CAP_PENSION) + "만 초과")
       : (state.pension > 0 ? ("한도까지 " + (CAP_PENSION - state.pension) + "만 남음") : "한도 600만원");
-    $("irpHint").textContent = state.irp > 0
-      ? ("합산 " + man(c.deductible) + "만 / 900만")
-      : "합산 900만원";
+    $("irpHint").textContent = "합산 " + man(c.deductible) + "만 / 900만";
 
     // ---- 1. 예상 환급액 ----
     $("creditNum").textContent = won(c.credit);
@@ -774,7 +772,7 @@
     if (c.remainRoom <= 0){
       strategy.innerHTML = "올해 세액공제 한도는 <b>이미 다 채웠어요</b>. " + won(c.credit) + "원을 돌려받는 것으로 마무리하면 돼요.";
     } else if (c.pensionCut > 0){
-      strategy.innerHTML = "연금저축 초과분 " + man(c.pensionCut) + "만원은 <b>IRP로</b> 넣었어야 인정돼요. 남은 한도 " + man(c.remainRoom) + "만원을 IRP로 채우면 " + won(c.extraCredit) + "원이 더 돌아와요.";
+      strategy.innerHTML = "연금저축 초과분 " + man(c.pensionCut) + "만원은 공제되지 않아요. 남은 한도 " + man(c.remainRoom) + "만원을 <b>IRP로</b> 채우면 " + won(c.extraCredit) + "원이 더 돌아와요.";
     } else {
       strategy.innerHTML = "12월 31일까지 <b>" + man(c.remainRoom) + "만원</b>만 더 넣으면 " + won(c.extraCredit) + "원을 더 돌려받아요. 하루 1만원씩 30일이면 30만원이에요.";
     }
@@ -866,7 +864,7 @@
       muted: c.irpOk === 0,
       bar: clampPct(c.irpRoom > 0 ? c.irpOk / c.irpRoom * 100 : 0),
       meta: "사용 " + man(c.irpOk) + "만원",
-      metaRight: "남은 한도 " + man(c.irpRoom) + "만원"
+      metaRight: "IRP 가능 " + man(c.irpRoom) + "만원"
     });
     rows += bdRow({
       name: "공제대상 납입액",

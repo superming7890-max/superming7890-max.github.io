@@ -729,9 +729,7 @@
     // ---- 2. 남은 한도 ----
     $("roomNum").textContent = man(c.remainRoom);
     $("roomSub").textContent = c.remainRoom > 0
-      ? (c.pensionRoom > 0
-          ? "연금저축 " + man(c.pensionRoom) + "만 + IRP " + man(c.irpRoom) + "만"
-          : "연금저축 600만 채움 · IRP로만 가능")
+      ? ("IRP에 " + man(c.remainRoom) + "만원까지 추가 납입")
       : "900만원 한도 소진";
     $("extraNum").textContent = won(c.extraCredit);
     $("extraSub").textContent = c.remainRoom > 0
@@ -795,9 +793,13 @@
       tips.push({ i: "🏦", n: "연금저축", t: "600만원 한도를 채웠어요. 더 넣으려면 IRP로", p: "600만 완료", muted: true });
     }
 
-    // 팁 3: IRP 몫
-    if (c.irpRoom > 0 && c.remainRoom > 0){
-      tips.push({ i: "📥", n: "IRP로 채우기", t: "IRP에 " + man(c.irpRoom) + "만원까지 넣으면 합산 900만원", p: "+" + won(c.irpRoom * c.baseRate * 1.1) + "원" });
+    // 팁 3: 어디에 넣을지
+    if (c.remainRoom > 0){
+      if (c.pensionRoom > 0){
+        tips.push({ i: "📥", n: "어디에 넣을까", t: "연금저축 " + man(Math.min(c.pensionRoom, c.remainRoom)) + "만원까지 더 넣고, 남으면 IRP로", p: "연금저축 먼저", muted: true });
+      } else {
+        tips.push({ i: "📥", n: "어디에 넣을까", t: "연금저축 600만원을 채웠으니 남은 " + man(c.remainRoom) + "만원은 IRP로", p: "IRP만 가능", muted: true });
+      }
     }
 
     // 팁 4: 소득 구간 경계
@@ -810,8 +812,9 @@
     // 팁 5: 남은 날짜 · 하루 환산 (2026년 12월 막차 기간에만 표시)
     var now = new Date();
     if (c.remainRoom > 0 && now.getFullYear() === 2026){
-      var end = new Date(2026, 11, 31, 23, 59, 0);
-      var daysLeft = Math.ceil((end - now) / 86400000);
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var end = new Date(2026, 11, 31);
+      var daysLeft = Math.round((end - today) / 86400000);
       if (daysLeft > 0 && daysLeft <= 62){
         tips.push({
           i: "📅", n: "남은 날짜",
@@ -861,7 +864,7 @@
         ? ("납입 " + man(c.irpIn) + "만원" + (c.irpCut > 0 ? " → 합산 한도 초과 " + man(c.irpCut) + "만원 제외" : " 전액 반영"))
         : ("입력 없음 · 남은 합산 한도 " + man(c.irpRoom) + "만원"),
       muted: c.irpOk === 0,
-      bar: clampPct(c.totalCap > 0 ? c.irpOk / c.totalCap * 100 : 0),
+      bar: clampPct(c.irpRoom > 0 ? c.irpOk / c.irpRoom * 100 : 0),
       meta: "사용 " + man(c.irpOk) + "만원",
       metaRight: "남은 한도 " + man(c.irpRoom) + "만원"
     });

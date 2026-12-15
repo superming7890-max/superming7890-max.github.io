@@ -537,6 +537,78 @@ textarea.in{min-height:62px}
 .tiny-safe{display:inline-flex;align-items:center;gap:5px}
 .tiny-safe svg{width:11px;height:11px}
 </style>
+<link rel="stylesheet" href="/assets/tool-article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SafeShorts — safe-zone previewer & hook scorer",
+      "url": "https://superming7890-max.github.io/shorts-checker/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "Preview the real keep-out areas of YouTube Shorts, TikTok and Instagram Reels and score your first-3-second hook. Everything runs locally in the browser.",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Awake Story Tools"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these margins official numbers from YouTube, TikTok or Instagram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They are measured from real app screens on an iPhone in December 2026 and then widened with a safety buffer. Platforms change their UI without notice, so treat the previewer as a conservative guide and always do a final check in the app’s own preview."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the safe area smaller than what other tools show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because it covers the worst case, not the best. A clip viewed by someone who is not your follower shows a follow/subscribe button, and that element sits where your text might be. We take the widest of those overlaps so one export works in both situations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the hook score measure my voice, pacing or editing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It scores text: your title and the first line you say or burn in. Delivery, cuts and music are not evaluated. Use the score as a writing check, not as a prediction of views."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my video uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. The file is read locally by the browser and stays on your device. There is no account, no upload, no analytics call and nothing stored after you close the page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Pro plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A planned paid tier (US$4.9/month) that would rewrite three hook options in your voice. It is a concept prototype today — no payment is taken, no email is sent, and the button only shows a demo notice."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -831,6 +903,107 @@ textarea.in{min-height:62px}
     <p class="aff-foot2" data-i18n="affDisclosure">As part of the Coupang Partners programme we may earn a small commission from qualifying purchases, at no extra cost to you.</p>
     <p class="aff-foot2" data-i18n="affNote">Prices and ratings are as of 8 Dec 2026 — check the current price and stock on Coupang.</p>
   </section>
+</div>
+
+<!-- ARTICLE : SafeShorts 기준·채점 방식 해설 (2026-12-16 보강) -->
+<div class="tart-wrap">
+<section class="tart tart-dark" id="guide">
+  <span class="tart-kicker">Measured December 2026 · checked 16 Dec 2026</span>
+  <h2>How SafeShorts judges your clip — the numbers behind the safe zones and the score</h2>
+  <p class="tart-lead">SafeShorts is not a guess. Every safe-zone margin comes from real screenshots of the three apps on an iPhone, widened by a buffer so one frame works on both iPhone and Galaxy. The hook score is a fixed five-part rubric, not a black box. Here is exactly what the tool measures, what it ignores, and the mistakes it catches most often.</p>
+
+  <h3>1. What each panel actually checks</h3>
+  <ul>
+    <li><b>Safe-zone simulator</b> — overlays the real keep-out areas of the platform UI on a 9:16 frame. Drop in an image or video, drag your title and caption, and it flags text that runs under the status bar, the action rail, or the caption/nav area.</li>
+    <li><b>Hook scorer</b> — scores your title and your first line (0–100) on five components: title length, curiosity, numbers &amp; specifics, emotion words, and how the hook opens. Each missing piece comes with a concrete fix.</li>
+    <li><b>Nothing is uploaded.</b> Files and text stay in the browser — there is no account, no server, and no stored history.</li>
+  </ul>
+
+  <h3>2. The safe-zone margins, in numbers</h3>
+  <table>
+    <caption>Keep-out area as a share of the 9:16 frame (px at 1080×1920)</caption>
+    <thead><tr><th>Platform</th><th>Top</th><th>Bottom</th><th>Right</th></tr></thead>
+    <tbody>
+      <tr><td>YouTube Shorts</td><td class="num">18.7%<br>359 px</td><td class="num">38.5%<br>740 px</td><td class="num">13.9%<br>150 px</td></tr>
+      <tr><td>TikTok</td><td class="num">13.3%<br>255 px</td><td class="num">27.0%<br>519 px</td><td class="num">15.4%<br>166 px</td></tr>
+      <tr><td>Instagram Reels</td><td class="num">13.6%<br>261 px</td><td class="num">25.6%<br>492 px</td><td class="num">13.9%<br>150 px</td></tr>
+    </tbody>
+  </table>
+  <p>We measured each app on iPhone, then added a buffer of <b>+40 top, +62 bottom, +20 right px</b> to cover the widest overlap you can meet: your own clip (share bar) or someone else’s (follow/subscribe button), on iPhone or Galaxy. That is why one common margin replaces three separate ones.</p>
+  <div class="tart-note">
+    <b>YouTube is the strictest by far.</b> Its bottom UI takes 38.5% of the frame — more than a third of the screen. A caption placed at “safe” height for TikTok (27.0%) will still be covered on Shorts. When you post the same clip to all three, design for <b>YouTube Shorts</b> and every other platform inherits the safety.
+  </div>
+
+  <h3>3. What the 0–100 score means</h3>
+  <table>
+    <caption>Five components, scored together</caption>
+    <thead><tr><th>Component</th><th>What earns points</th></tr></thead>
+    <tbody>
+      <tr><td>Title length</td><td>45–65 characters — long enough for the feed to rank, short enough to read in one glance</td></tr>
+      <tr><td>Curiosity</td><td>An open loop or a question the viewer needs answered</td></tr>
+      <tr><td>Numbers &amp; specifics</td><td>“3x bigger”, “in 8 seconds”, “₩1,200” — concrete beats vague</td></tr>
+      <tr><td>Emotion words</td><td>A word that carries feeling: shocking, ruined, finally, nobody</td></tr>
+      <tr><td>Hook opening</td><td>A first line built to stop the scroll, not to introduce yourself</td></tr>
+    </tbody>
+  </table>
+  <p>The grade bands are deliberately blunt: <b>Weak hook</b>-level openings give no reason to keep watching, one clear promise with one detail lifts most clips a full band, and “post-ready” means a clear promise + concrete detail + curiosity in the first line.</p>
+  <div class="tart-card">
+    <h4>Weak vs strong, side by side</h4>
+    <p><b>Weak:</b> “My new space video” / “This is a video about space that I made today.” — no promise, no detail, no tension. The viewer has no reason to stay past second one.</p>
+    <p><b>Strong:</b> “NASA found a planet that shouldn’t exist — 3x bigger than Earth” / “In 3 seconds this planet will break everything you know about space. Nobody can explain it.” — number, open loop, emotion, and a reason to keep watching.</p>
+  </div>
+
+  <h3>4. The five failures this tool catches most</h3>
+  <ol>
+    <li><b>Burned-in text placed for the wrong platform.</b> Copying TikTok margins to Shorts hides your caption behind the title and CTA overlay.</li>
+    <li><b>Text in the right rail.</b> The like/comment/share column covers up to 15.4% of the width on TikTok — right-aligned captions get eaten.</li>
+    <li><b>Titles that state the topic instead of the promise.</b> “My trip to Busan” tells the viewer what it is; “Busan in 2 days with ₩80,000” tells them why to watch.</li>
+    <li><b>Hooks that introduce the creator.</b> “Hi guys, today I…” spends the only 3 seconds you had on a greeting nobody came for.</li>
+    <li><b>Captions written after the edit.</b> If the caption is an afterthought, it will sit wherever it fits rather than where it reads — check placement before you export.</li>
+  </ol>
+
+  <h3>5. FAQ</h3>
+  <div class="tart-faq">
+    <div class="qa">
+      <q>Are these margins official numbers from YouTube, TikTok or Instagram?</q>
+      <p class="a">No. They are measured from real app screens on an iPhone in December 2026 and then widened with a safety buffer. Platforms change their UI without notice, so treat the previewer as a conservative guide and always do a final check in the app’s own preview.</p>
+    </div>
+    <div class="qa">
+      <q>Why is the safe area smaller than what other tools show?</q>
+      <p class="a">Because it covers the worst case, not the best. A clip viewed by someone who is not your follower shows a follow/subscribe button, and that element sits where your text might be. We take the widest of those overlaps so one export works in both situations.</p>
+    </div>
+    <div class="qa">
+      <q>Does the hook score measure my voice, pacing or editing?</q>
+      <p class="a">No. It scores text: your title and the first line you say or burn in. Delivery, cuts and music are not evaluated. Use the score as a writing check, not as a prediction of views.</p>
+    </div>
+    <div class="qa">
+      <q>Is my video uploaded anywhere?</q>
+      <p class="a">Never. The file is read locally by the browser and stays on your device. There is no account, no upload, no analytics call and nothing stored after you close the page.</p>
+    </div>
+    <div class="qa">
+      <q>What is the Pro plan?</q>
+      <p class="a">A planned paid tier (US$4.9/month) that would rewrite three hook options in your voice. It is a concept prototype today — no payment is taken, no email is sent, and the button only shows a demo notice.</p>
+    </div>
+  </div>
+
+  <h3>6. 한국어 요약</h3>
+  <ul>
+    <li><b>세이프존 기준</b> — 2026년 12월 아이폰 실측값에 여유분(위 +40·아래 +62·오른쪽 +20px)을 더한 공통 기준입니다. 유튜브 쇼츠 상단 18.7%·하단 38.5%·오른쪽 13.9%, 틱톡 13.3%·27.0%·15.4%, 릴스 13.6%·25.6%·13.9%.</li>
+    <li><b>가장 엄격한 곳은 쇼츠</b> — 하단 UI가 화면의 38.5%를 덮습니다. 틱톡 기준으로 만든 자막은 쇼츠에서 잘립니다.</li>
+    <li><b>훅 점수</b> — 제목 길이(45~65자), 호기심, 숫자·구체성, 감정 단어, 첫 문장 구성 5가지를 0~100점으로 채점하고 고칠 점을 알려 줍니다.</li>
+    <li><b>영상은 서버로 가지 않습니다</b> — 파일과 문장 모두 브라우저 안에서만 처리되고 저장되지 않습니다.</li>
+  </ul>
+
+  <h3>7. More from this site</h3>
+  <div class="tart-links">
+    <a href="/guides/shorts-safe-zone/"><span class="l-t">Shorts &amp; Reels safe-zone guide</span><span class="l-s">Measured pixels per platform and a pre-upload check order</span></a>
+    <a href="/guides/shorts-hook-formulas/"><span class="l-t">7 hook formulas for the first 3 seconds</span><span class="l-s">Question, number, reversal, loss aversion — with examples</span></a>
+    <a href="/guides/creator-workflow-guide/"><span class="l-t">Solo creator workflow</span><span class="l-s">Plan → check → publish → reuse, in a two-hour day</span></a>
+    <a href="/"><span class="l-t">All free tools</span><span class="l-s">Korean tax and salary calculators, no sign-up</span></a>
+  </div>
+
+  <p class="tart-src"><b>Basis</b> — safe-zone margins measured from iPhone screenshots of YouTube Shorts, TikTok and Instagram Reels in December 2026, with a safety buffer; hook rubric implemented in this page’s script. Reviewed 16 December 2026. Platforms change their UI without notice — the live preview and the app’s own preview are the final check.</p>
+</section>
 </div>
 
 <footer class="footer">

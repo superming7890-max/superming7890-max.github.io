@@ -1,0 +1,261 @@
+/* Awake Story Tools — 도구 페이지 본문(해설·예시·FAQ) 공용 스타일 (2026-12-16)
+   계산기 페이지의 .app(최대 390px) 안에서 쓰는 글 블록입니다.
+   기존 디자인(:root 변수·.card·.hero 등)은 건드리지 않고 .tart 안쪽만 정의합니다. */
+
+.tart{
+  background:#fff;
+  border-radius:22px;
+  box-shadow:0 6px 24px rgba(15,23,36,.06);
+  margin:0 16px 14px;
+  padding:22px 18px 20px;
+  color:#333D4B;
+  font-size:13.5px;
+  line-height:1.8;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.tart *{max-width:100%}
+.tart h2{
+  font-size:17px;
+  line-height:1.45;
+  font-weight:800;
+  letter-spacing:-.03em;
+  color:#0F1724;
+  margin:0 0 6px;
+}
+.tart .tart-kicker{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:#1B4FD8;
+  background:#EDF3FF;
+  border-radius:999px;
+  padding:3px 9px;
+  margin:0 0 9px;
+}
+.tart .tart-lead{
+  font-size:13.5px;
+  line-height:1.8;
+  color:#5A6472;
+  margin:0 0 18px;
+}
+.tart h3{
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:#0F1724;
+  margin:26px 0 8px;
+  padding-left:9px;
+  border-left:3px solid #2E6BFF;
+  line-height:1.5;
+}
+.tart h3:first-of-type{margin-top:18px}
+.tart h4{
+  font-size:13px;
+  font-weight:800;
+  color:#1B4FD8;
+  margin:18px 0 5px;
+}
+.tart p{margin:0 0 11px}
+.tart p.tart-cap{
+  font-size:11.5px;
+  line-height:1.7;
+  color:#98A2B3;
+  margin:-4px 0 12px;
+}
+.tart ul,.tart ol{margin:0 0 12px;padding-left:17px}
+.tart li{margin:0 0 5px}
+.tart li::marker{color:#2E6BFF;font-weight:800}
+.tart b,.tart strong{color:#0F1724;font-weight:800}
+.tart em{font-style:normal;color:#1B4FD8;font-weight:700}
+
+/* 표 — 375px에서도 넘치지 않게 고정 레이아웃 */
+.tart table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  font-size:11.5px;
+  line-height:1.55;
+  margin:4px 0 14px;
+  border:1px solid #EAEDF2;
+  border-radius:12px;
+  overflow:hidden;
+}
+.tart caption{
+  caption-side:top;
+  text-align:left;
+  font-size:11.5px;
+  font-weight:800;
+  color:#6B7684;
+  padding:0 0 6px;
+}
+.tart th,.tart td{
+  border-bottom:1px solid #EAEDF2;
+  padding:7px 8px;
+  text-align:left;
+  vertical-align:top;
+  word-break:keep-all;
+}
+.tart th{background:#F7F9FC;font-weight:800;color:#0F1724;font-size:11px}
+.tart tbody tr:last-child td{border-bottom:0}
+.tart td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;color:#0F1724}
+.tart th:first-child,.tart td:first-child{width:34%}
+
+/* 강조 박스 */
+.tart .tart-card{
+  background:#F7F9FC;
+  border:1px solid #EAEDF2;
+  border-radius:14px;
+  padding:12px 13px;
+  margin:0 0 13px;
+}
+.tart .tart-card h4{margin-top:0}
+.tart .tart-card p:last-child,.tart .tart-card ul:last-child{margin-bottom:0}
+.tart .tart-note{
+  background:#EDF3FF;
+  border-radius:13px;
+  padding:11px 13px;
+  margin:0 0 13px;
+  font-size:12.5px;
+  line-height:1.75;
+  color:#27405F;
+}
+.tart .tart-warn{
+  background:#FFF7E8;
+  border-radius:13px;
+  padding:11px 13px;
+  margin:0 0 13px;
+  font-size:12.5px;
+  line-height:1.75;
+  color:#6B4A05;
+}
+.tart .tart-note b,.tart .tart-warn b{color:#0F1724}
+
+/* 계산 예시 */
+.tart .tart-ex{
+  border:1px solid #E2E8F2;
+  border-radius:16px;
+  padding:13px 13px 5px;
+  margin:0 0 14px;
+  background:#fff;
+}
+.tart .tart-ex .ex-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 8px;
+}
+.tart .tart-ex .ex-head strong{font-size:12.5px;letter-spacing:-.02em}
+.tart .tart-ex .ex-head span{font-size:10.5px;color:#98A2B3;font-weight:700;white-space:nowrap}
+.tart .tart-ex dl{margin:0 0 8px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px;line-height:1.6}
+.tart .tart-ex dt{color:#6B7684}
+.tart .tart-ex dd{margin:0;text-align:right;font-weight:700;color:#0F1724;font-variant-numeric:tabular-nums}
+.tart .tart-ex .ex-sum{
+  border-top:1px dashed #E2E8F2;
+  margin:0 0 10px;
+  padding:9px 0 0;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12.5px;
+}
+.tart .tart-ex .ex-sum b{font-size:14px;color:#1B4FD8}
+
+/* FAQ */
+.tart .tart-faq{margin:6px 0 0}
+.tart .tart-faq .qa{
+  border-top:1px solid #EAEDF2;
+  padding:12px 0 2px;
+}
+.tart .tart-faq .qa:first-child{border-top:0;padding-top:0}
+.tart .tart-faq q{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  color:#0F1724;
+  line-height:1.6;
+  margin:0 0 5px;
+  quotes:none;
+}
+.tart .tart-faq q::before{content:"Q. ";color:#2E6BFF;font-weight:800}
+.tart .tart-faq .a{font-size:12.5px;line-height:1.8;color:#4A5566;margin:0 0 10px}
+.tart .tart-faq .a::before{content:"A. ";font-weight:800;color:#08C79B}
+
+/* 링크 */
+.tart .tart-links{display:grid;gap:8px;margin:6px 0 0}
+.tart .tart-links a{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+  background:#F7F9FC;
+  border:1px solid #EAEDF2;
+  border-radius:13px;
+  padding:10px 12px;
+}
+.tart .tart-links a:active{opacity:.8}
+.tart .tart-links .l-t{display:block;font-size:12.5px;font-weight:800;color:#1B4FD8;letter-spacing:-.02em}
+.tart .tart-links .l-s{display:block;font-size:11px;color:#6B7684;margin-top:2px;line-height:1.5}
+.tart .tart-src{
+  margin:16px 0 0;
+  padding-top:12px;
+  border-top:1px solid #EAEDF2;
+  font-size:10.5px;
+  line-height:1.75;
+  color:#98A2B3;
+}
+.tart .tart-src b{color:#7C8695;font-weight:800}
+
+@media (max-width:400px){
+  .tart{margin:0 10px 12px;padding:19px 15px 17px;font-size:13px;border-radius:18px}
+  .tart h2{font-size:16px}
+  .tart table{font-size:11px}
+  .tart th,.tart td{padding:6px 6px}
+}
+
+/* --- 다크 테마 페이지(SafeShorts)용 변형 --- */
+.tart-wrap{max-width:820px;margin:0 auto;padding:0 22px 8px}
+.tart.tart-dark{
+  background:#0e1330;
+  border:1px solid rgba(255,255,255,.085);
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.85);
+  color:#b9c2e6;
+  margin:26px 0 0;
+  font-size:14px;
+}
+.tart.tart-dark h2{color:#e9edff}
+.tart.tart-dark .tart-kicker{background:rgba(139,92,246,.18);color:#c4b5fd}
+.tart.tart-dark .tart-lead{color:#9aa4c9}
+.tart.tart-dark h3{color:#e9edff;border-left-color:#8b5cf6}
+.tart.tart-dark h4{color:#a78bfa}
+.tart.tart-dark b,.tart.tart-dark strong{color:#fff}
+.tart.tart-dark em{color:#a78bfa}
+.tart.tart-dark li::marker{color:#8b5cf6}
+.tart.tart-dark th{background:#121838;color:#e9edff;border-bottom-color:rgba(255,255,255,.1)}
+.tart.tart-dark td{border-bottom-color:rgba(255,255,255,.08)}
+.tart.tart-dark table{border-color:rgba(255,255,255,.1)}
+.tart.tart-dark td.num{color:#fff}
+.tart.tart-dark caption{color:#9aa4c9}
+.tart.tart-dark .tart-card{background:#121838;border-color:rgba(255,255,255,.1)}
+.tart.tart-dark .tart-note{background:rgba(139,92,246,.16);color:#d5d9f5}
+.tart.tart-dark .tart-warn{background:rgba(255,180,84,.13);color:#ffd9a3}
+.tart.tart-dark .tart-warn b,.tart.tart-dark .tart-note b{color:#fff}
+.tart.tart-dark .tart-ex{border-color:rgba(255,255,255,.12);background:#121838}
+.tart.tart-dark .tart-ex dt{color:#9aa4c9}
+.tart.tart-dark .tart-ex dd{color:#fff}
+.tart.tart-dark .tart-ex .ex-sum{border-top-color:rgba(255,255,255,.12)}
+.tart.tart-dark .tart-ex .ex-sum b{color:#2de2c0}
+.tart.tart-dark .tart-faq .qa{border-top-color:rgba(255,255,255,.08)}
+.tart.tart-dark .tart-faq q{color:#fff}
+.tart.tart-dark .tart-faq q::before{color:#a78bfa}
+.tart.tart-dark .tart-faq .a{color:#b9c2e6}
+.tart.tart-dark .tart-links a{background:#121838;border-color:rgba(255,255,255,.1)}
+.tart.tart-dark .tart-links .l-t{color:#a78bfa}
+.tart.tart-dark .tart-links .l-s{color:#9aa4c9}
+.tart.tart-dark .tart-src{color:#727ca3;border-top-color:rgba(255,255,255,.1)}
+.tart.tart-dark .tart-src b{color:#9aa4c9}
+.tart.tart-dark .tart-src a{color:#a78bfa}
+@media (max-width:520px){ .tart-wrap{padding:0 14px 8px} }

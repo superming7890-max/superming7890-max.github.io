@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>375px 검증 · Awake Story Tools</title>
+<style>
+  body{margin:0;background:#0b1020;color:#dfe6ff;font:13px/1.5 -apple-system,"Apple SD Gothic Neo",sans-serif}
+  h1{font-size:15px;margin:12px 16px 4px}
+  .p{font-size:11.5px;color:#8f9bc4;margin:0 16px 12px}
+  .row{display:flex;flex-wrap:wrap;gap:14px;padding:0 16px 20px;align-items:flex-start}
+  .cell{width:375px}
+  .cap{display:flex;justify-content:space-between;font-size:11px;padding:4px 2px;color:#9fb0e0}
+  .cap b{color:#fff}
+  .ok{color:#2de2c0!important}
+  .bad{color:#ff6b7a!important}
+  iframe{width:375px;height:820px;border:1px solid #2a3560;border-radius:10px;background:#fff}
+</style>
+</head>
+<body>
+<h1>모바일 375px 렌더링 검증 — Awake Story Tools (2026-12-16)</h1>
+<p class="p">각 페이지를 375px 폭 iframe으로 불러와 가로 넘침(스크롤 폭 &gt; 375px)을 측정합니다.</p>
+<div class="row" id="row"></div>
+<script>
+var PAGES = [
+  ["/", "랜딩(도구 7종)"],
+  ["/salary-calc/", "연봉 실수령액"],
+  ["/rent-vs-jeonse/", "전세 vs 월세"],
+  ["/tax-calc/", "연말정산 환급"],
+  ["/card-calc/", "카드 황금비율"],
+  ["/medical-calc/", "의료비 세액공제"],
+  ["/pension-tax-calc/", "연금·IRP 막차"],
+  ["/shorts-checker/", "SafeShorts"],
+  ["/about/", "소개"]
+];
+var row = document.getElementById('row');
+PAGES.forEach(function (p) {
+  var cell = document.createElement('div');
+  cell.className = 'cell';
+  cell.innerHTML = '<div class="cap"><b>' + p[1] + '</b><span id="r' + p[0].replace(/\W/g, '') + '">측정 중…</span></div>' +
+    '<iframe src="' + p[0] + '" loading="eager" title="' + p[1] + '"></iframe>';
+  row.appendChild(cell);
+  var fr = cell.querySelector('iframe');
+  var out = cell.querySelector('span');
+  fr.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var d = fr.contentDocument, w = fr.contentWindow;
+        var sw = Math.max(d.documentElement.scrollWidth, d.body.scrollWidth);
+        var over = [];
+        d.querySelectorAll('body *').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.width > 0 && (r.right > 376 || r.left < -1)) {
+            var cs = w.getComputedStyle(el);
+            if (cs.position === 'fixed') return;
+            over.push(el.tagName.toLowerCase() + '.' + (el.className || ''));
+          }
+        });
+        out.textContent = 'scrollW ' + sw + 'px · 넘침 ' + over.length;
+        out.className = sw > 375 ? 'bad' : 'ok';
+        out.title = over.slice(0, 12).join('\n');
+      } catch (e) { out.textContent = 'ERR ' + e.message; out.className = 'bad'; }
+    }, 600);
+  });
+});
+</script>
+</body>
+</html>

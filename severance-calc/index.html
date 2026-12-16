@@ -1089,8 +1089,8 @@
     var taxBase = Math.max(0, hwan - hwanDed);
     var br = taxBracket(taxBase);
     var hwanTax = Math.max(0, taxBase * br.rate - br.cut);
-    var incomeTax = hwanTax / 12 * years;
-    var localTax = incomeTax * 0.1;
+    var incomeTax = Math.round(hwanTax / 12 * years);
+    var localTax = Math.round(incomeTax * 0.1);
     var taxSum = incomeTax + localTax;
 
     return {
@@ -1138,7 +1138,7 @@
     $("sevUsed").textContent = "재직 " + won(c.ten) + "일";
     $("avgNum").textContent = won(c.avg);
     $("avgSub").textContent = "3개월 " + c.periodDays + "일 기준";
-    $("yearNum").textContent = c.years.toFixed(1);
+    $("yearNum").textContent = c.years.toFixed(2);
     $("yearSub").textContent = "재직일수 " + won(c.ten) + "일 ÷ 365";
 
     if (!c.eligible){
@@ -1304,7 +1304,7 @@
 
     $("jobNum").textContent = job.monthly > 0 ? won(total) : "0";
     $("jobBar").style.width = job.monthly > 0 ? clampPct(daily / DAILY_UPPER * 100).toFixed(1) + "%" : "0%";
-    $("jobUsed").textContent = "1일 " + won(daily) + "원";
+    $("jobUsed").textContent = job.monthly > 0 ? "1일 " + won(daily) + "원" : "1일 0원";
     $("jobGoal").textContent = "소정급여일수 " + days + "일";
 
     if (job.monthly <= 0){
@@ -1353,8 +1353,9 @@
     });
     rows += bdRow({
       name: "적용 1일 급여액", tag: applied, hi: true,
-      amount: won(daily) + "원",
-      desc: "60% 값을 상·하한 사이로 맞춘 금액"
+      amount: job.monthly > 0 ? won(daily) + "원" : "—",
+      desc: job.monthly > 0 ? "60% 값을 상·하한 사이로 맞춘 금액" : "월급을 입력하면 확정돼요",
+      muted: job.monthly <= 0
     });
     rows += bdRow({
       name: "소정급여일수", tag: "별표 1",
@@ -1363,8 +1364,9 @@
     });
     rows += bdRow({
       name: "총 예상 실업급여", tag: "결과", hi: true,
-      amount: won(total) + "원",
+      amount: job.monthly > 0 ? won(total) + "원" : "0원",
       desc: "1일 급여액 × 소정급여일수 (대기 7일 제외, 소득 발생 시 감액)",
+      muted: job.monthly <= 0,
       total: true
     });
     $("jobBreakdown").innerHTML = rows;

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>layout test</title>
+<style>body{font-family:monospace;font-size:12px;margin:10px}pre{white-space:pre-wrap}</style></head>
+<body>
+<pre id="out">running</pre>
+<iframe id="f" src="/loan-calc/" style="width:375px;height:900px;border:1px solid red"></iframe>
+<script>
+(function(){
+  var f = document.getElementById('f');
+  function measure(doc, label, win){
+    var de = doc.documentElement;
+    var over = [];
+    doc.querySelectorAll('*').forEach(function(el){
+      if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1){
+        over.push(el.tagName + (el.className ? '.' + String(el.className).slice(0,24) : '') + ' sw=' + el.scrollWidth + ' cw=' + el.clientWidth + ' :: ' + (el.textContent || '').trim().slice(0, 20));
+      }
+    });
+    return { label: label, docSW: de.scrollWidth, docCW: de.clientWidth, bodySW: doc.body.scrollWidth, overCount: over.length, over: over.slice(0, 10) };
+  }
+  function setv(doc, win, id, val){
+    var el = doc.getElementById(id); el.value = val;
+    el.dispatchEvent(new win.Event('input', { bubbles: true }));
+  }
+  f.onload = function(){
+    setTimeout(function(){
+      var d = f.contentDocument, w = f.contentWindow;
+      var results = [];
+      results.push(measure(d, 'initial-375', w));
+      // sample 1: 3000만원, 4%, 36개월, 0거치
+      var chips = d.querySelectorAll('.chips[data-chips="amount"][data-aunit="man"] button');
+      chips[2].click();
+      setv(d, w, 'rate', '4');
+      setv(d, w, 'term', '36');
+      setv(d, w, 'grace', '0');
+      d.getElementById('schedDetails').open = true;
+      results.push(measure(d, 'sample1-3000man-4pct-36m', w));
+      results.push({ total: d.getElementById('totalNum').textContent, cmp: d.getElementById('cmpBody').innerText.replace(/\s+/g, ' '), rows: d.getElementById('schedBody').children.length, last: d.getElementById('schedBody').lastElementChild.innerText.replace(/\s+/g, ' ') });
+      // sample 2: grace 12
+      setv(d, w, 'grace', '12');
+      results.push({ label: 'sample2-grace12', total: d.getElementById('totalNum').textContent, msg: d.getElementById('msg').innerText });
+      d.querySelector('[data-method="principal"]').click();
+      results.push({ label: 'sample2-principal', total: d.getElementById('totalNum').textContent, msg: d.getElementById('msg').innerText });
+      // max case 10억, 30%, 480개월, grace 36
+      d.querySelector('[data-method="equal"]').click();
+      setv(d, w, 'amount', '100000');
+      setv(d, w, 'rate', '30');
+      setv(d, w, 'term', '480');
+      setv(d, w, 'grace', '36');
+      results.push(measure(d, 'max-10eok-30pct-480m-g36-equal', w));
+      d.querySelector('[data-method="bullet"]').click();
+      results.push(measure(d, 'max-10eok-30pct-480m-bullet', w));
+      // year unit toggle & won unit toggle
+      d.querySelector('.unit-toggle [data-aunit="won"]').click();
+      d.querySelector('.unit-toggle [data-tunit="year"]').click();
+      results.push({ label: 'unit-toggles', amountVal: d.getElementById('amount').value, termVal: d.getElementById('term').value, termHint: d.getElementById('termHint').textContent, wonChipsVisible: !d.querySelector('.chips[data-chips="amount"][data-aunit="won"]').hidden, yearChipsVisible: !d.querySelector('.chips[data-chips="term"][data-tunit="year"]').hidden });
+      results.push(measure(d, 'after-unit-toggle', w));
+      var txt = JSON.stringify(results, null, 1);
+      document.getElementById('out').textContent = txt;
+      document.title = 'DONE ' + results.filter(function(r){return r.docSW;}).map(function(r){return r.label + ':' + r.docSW + '/' + r.docCW;}).join(' | ');
+    }, 500);
+  };
+})();
+</script>
+</body></html>

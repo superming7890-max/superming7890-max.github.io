@@ -640,7 +640,7 @@
       <dt>만기일시상환 총 이자</dt><dd>3,600,000원</dd>
     </dl>
     <div class="ex-sum"><span>만기일시상환 − 원리금균등</span><b>+1,714,096원</b></div>
-    <p>세 방식 모두 원금 3,000만원을 빌린 것인데, 원리금균등과 만기일시상환의 총 이자 차이는 171만원이 넘습니다. 총 상환액은 원리금균등 31,885,904원, 원금균등 31,850,000원, 만기일시상환 33,600,000원이에요. 원금균등은 원리금균등보다 총 이자가 35,904원 적지만, 첫 달에 47,613원을 더 내야 합니다. 총 이자 3만 원대 차이를 위해 첫 달 부담을 4만 7천 원 늘릴 가치가 있는지는 월급날 통장 사정과 함께 판단하세요.</p>
+    <p>세 방식 모두 원금 3,000만원을 빌린 것인데, 원리금균등과 만기일시상환의 총 이자 차이는 171만원이 넘습니다. 총 상환액은 원리금균등 31,885,904원, 원금균등 31,850,000원, 만기일시상환 33,600,000원이에요. 원금균등은 원리금균등보다 총 이자가 35,904원 적지만, 첫 달에 47,614원을 더 내야 합니다. 총 이자 3만 원대 차이를 위해 첫 달 부담을 4만 7천 원 늘릴 가치가 있는지는 월급날 통장 사정과 함께 판단하세요.</p>
   </div>
 
   <div class="tart-ex">
@@ -1015,19 +1015,22 @@
       msgEl.innerHTML = "연 이자율이 0%면 이자가 붙지 않아요. 약정 금리를 확인해 주세요.";
     } else {
       var eqI = res.equal.totalInterest, peI = res.principal.totalInterest, blI = res.bullet.totalInterest;
+      var afterLabel = g > 0 ? "거치 후 첫 달 납입금" : "첫 달 납입금";
+      var eqMonthly = res.equal.last;
+      var peFirstAfter = (P / Math.max(1, n - g)) + P * (state.rate / 100 / 12);
       if (state.method === "bullet"){
         msgEl.className = "msg warn";
         msgEl.innerHTML = "만기일시상환은 원리금균등보다 총 이자가 <b>" + won(blI - eqI) + "원</b> 더 많아요. 만기에 원금 <b>" + won(P) + "원</b>을 한 번에 갚아야 합니다.";
       } else if (state.method === "equal"){
         var diffP = eqI - peI;
         if (diffP > 0){
-          msgEl.innerHTML = "원금균등은 총 이자가 <b>" + won(diffP) + "원</b> 적지만 첫 달 납입금이 <b>" + won(res.principal.first - res.equal.first) + "원</b> 더 커요. 만기일시상환보다는 <b>" + won(blI - eqI) + "원</b> 적습니다.";
+          msgEl.innerHTML = "원금균등은 총 이자가 <b>" + won(diffP) + "원</b> 적지만 " + afterLabel + "이 <b>" + won(peFirstAfter - eqMonthly) + "원</b> 더 커요. 만기일시상환보다는 <b>" + won(blI - eqI) + "원</b> 적습니다.";
         } else {
           msgEl.innerHTML = "같은 조건에서 총 이자가 가장 적은 방식은 <b>" + METHOD_NAME[state.method] + "</b>이에요. 만기일시상환보다 <b>" + won(blI - eqI) + "원</b> 적습니다.";
         }
       } else {
         msgEl.className = "msg good";
-        msgEl.innerHTML = "원금균등은 세 방식 중 총 이자가 가장 적어요. 원리금균등보다 <b>" + won(eqI - peI) + "원</b>, 만기일시상환보다 <b>" + won(blI - peI) + "원</b> 적지만 첫 달 납입금이 <b>" + won(res.principal.first) + "원</b>으로 가장 큽니다.";
+        msgEl.innerHTML = "원금균등은 세 방식 중 총 이자가 가장 적어요. 원리금균등보다 <b>" + won(eqI - peI) + "원</b>, 만기일시상환보다 <b>" + won(blI - peI) + "원</b> 적지만 " + afterLabel + "이 <b>" + won(peFirstAfter) + "원</b>으로 가장 큽니다.";
       }
       if (g > 0 && state.method !== "bullet"){
         var noGrace = computeAll(P, state.rate, n, 0)[state.method];
@@ -1119,7 +1122,7 @@
       tag: METHOD_NAME[state.method],
       hi: true,
       amount: won(sel.totalInterest) + "원",
-      desc: "이자 비중 " + share.toFixed(1) + "% · " + (g > 0 && state.method !== "bullet" ? "거치 " + g + "개월 이자 포함" : "거치 없음 또는 만기일시상환"),
+      desc: "이자 비중 " + share.toFixed(1) + "% · " + (state.method === "bullet" ? "매달 이자만 납부, 만기에 원금" : (g > 0 ? "거치 " + g + "개월 이자 포함" : "거치 없음")),
       muted: sel.totalInterest === 0
     });
     bd += bdRow({

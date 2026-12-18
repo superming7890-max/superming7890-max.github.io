@@ -3,10 +3,11 @@
 <style>body{font-family:monospace;font-size:12px;margin:10px}pre{white-space:pre-wrap}</style></head>
 <body>
 <pre id="out">running</pre>
-<iframe id="f" src="/loan-calc/" style="width:375px;height:900px;border:1px solid red"></iframe>
+<iframe id="f" style="width:375px;height:900px;border:1px solid red"></iframe>
 <script>
 (function(){
   var f = document.getElementById('f');
+  f.src = '/loan-calc/?cb=' + Date.now();
   function measure(doc, label, win){
     var de = doc.documentElement;
     var over = [];

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>layouttest</title></head>
+<body>
+<pre id="out">running…</pre>
+<iframe id="f" src="/weekly-holiday-calc/?lw=1" style="width:375px;height:900px;border:1px solid #ccc"></iframe>
+<script>
+(function(){
+  var f = document.getElementById("f");
+  var out = document.getElementById("out");
+  var lines = [];
+  function measure(tag){
+    var d = f.contentDocument, w = f.contentWindow;
+    var de = d.documentElement;
+    var over = [];
+    d.querySelectorAll("body *").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && (r.right > 375.5 || r.left < -0.5)) {
+        var cs = w.getComputedStyle(el);
+        if (cs.position !== "fixed" && el.offsetParent !== null && cs.overflow !== "hidden")
+          over.push(el.tagName + "." + String(el.className).slice(0,28) + ":" + Math.round(r.left) + "-" + Math.round(r.right));
+      }
+    });
+    var scrollOver = [];
+    d.querySelectorAll("body *").forEach(function(el){
+      if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+        scrollOver.push(el.tagName + "." + String(el.className).slice(0,24) + " sw=" + el.scrollWidth + " cw=" + el.clientWidth);
+    });
+    lines.push("[" + tag + "] scrollWidth=" + de.scrollWidth + " clientWidth=" + de.clientWidth + " bodySW=" + d.body.scrollWidth
+      + " over=" + over.length + (over.length ? " " + over.slice(0,8).join(" | ") : "")
+      + " scrollOver=" + scrollOver.length + (scrollOver.length ? " " + scrollOver.slice(0,8).join(" | ") : ""));
+  }
+  function set(el, v){ el.value = v; el.dispatchEvent(new Event("input", {bubbles:true})); }
+  f.addEventListener("load", function(){
+    setTimeout(function(){
+      var d = f.contentDocument;
+      measure("default 375px");
+      set(d.getElementById("wage"), "100000"); set(d.getElementById("daily"), "8"); set(d.getElementById("days"), "7");
+      measure("max 100000원 8h 7일");
+      set(d.getElementById("wage"), "10320"); set(d.getElementById("days"), "5");
+      d.querySelector('[data-cmode="total"]').click();
+      set(d.getElementById("total"), "12");
+      measure("total 12h warn");
+      set(d.getElementById("total"), "20");
+      d.querySelector('[data-att="no"]').click();
+      measure("total 20h 결근");
+      d.querySelector('[data-pay="33"]').click();
+      measure("pay 3.3% sel");
+      d.querySelector('[data-cmode="days"]').click();
+      measure("back to days mode");
+      out.textContent = lines.join("\n");
+      document.title = "DONE";
+    }, 500);
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><title>layouttest</title></head>
 <body>
 <pre id="out">running…</pre>
-<iframe id="f" src="/weekly-holiday-calc/?lw=1" style="width:375px;height:900px;border:1px solid #ccc"></iframe>
+<iframe id="f" src="/weekly-holiday-calc/?lw=1" style="width:390px;height:900px;border:0"></iframe>
 <script>
 (function(){
   var f = document.getElementById("f");
@@ -11,11 +11,11 @@
   var lines = [];
   function measure(tag){
     var d = f.contentDocument, w = f.contentWindow;
-    var de = d.documentElement;
+    var de = d.documentElement; var cw = de.clientWidth;
     var over = [];
     d.querySelectorAll("body *").forEach(function(el){
       var r = el.getBoundingClientRect();
-      if (r.width > 0 && (r.right > 375.5 || r.left < -0.5)) {
+      if (r.width > 0 && (r.right > cw + 0.5 || r.left < -0.5)) {
         var cs = w.getComputedStyle(el);
         if (cs.position !== "fixed" && el.offsetParent !== null && cs.overflow !== "hidden")
           over.push(el.tagName + "." + String(el.className).slice(0,28) + ":" + Math.round(r.left) + "-" + Math.round(r.right));
@@ -34,7 +34,7 @@
   f.addEventListener("load", function(){
     setTimeout(function(){
       var d = f.contentDocument;
-      measure("default 375px");
+      measure("default");
       set(d.getElementById("wage"), "100000"); set(d.getElementById("daily"), "8"); set(d.getElementById("days"), "7");
       measure("max 100000원 8h 7일");
       set(d.getElementById("wage"), "10320"); set(d.getElementById("days"), "5");

@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google AdSense: 사이트 소유권 확인 + 광고 스크립트 (2026-12-08) -->
+<meta name="google-adsense-account" content="ca-pub-1515682808208222">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1515682808208222" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E6BFF">
+<title>2026 연장·야간·휴일근로 수당 1분 계산기 — 통상시급·가산수당 자동 계산</title>
+<meta name="description" content="월 통상임금(또는 통상시급)과 연장·야간·휴일근로 시간을 넣으면 근로기준법 제56조 기준 연장근로(1.5배)·야간근로(0.5배 가산)·휴일근로(8시간 이내 1.5배·초과 2.0배) 수당을 바로 계산합니다. 209시간 통상시급 공식, 계산 예시 3개, 포괄임금제 주의점, 5인 미만 사업장 기준, FAQ까지 2026년 기준.">
+<link rel="canonical" href="https://superming7890-max.github.io/overtime-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Awake Story Tools">
+<meta property="og:title" content="2026 연장·야간·휴일근로 수당 1분 계산기 — 통상시급·가산수당 자동 계산">
+<meta property="og:description" content="월 통상임금 300만원·연장 10시간·야간 4시간·휴일 8시간이면 세전 수당 416,266원. 통상시급과 시간만 넣으면 가산수당이 한 화면에 나옵니다.">
+<meta property="og:url" content="https://superming7890-max.github.io/overtime-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%8F%B0</text></svg>">
+<style>
+  :root{
+    --blue:#2E6BFF; --blue-d:#1B4FD8; --blue-soft:#EDF3FF;
+    --mint:#08C79B; --mint-soft:#E6FBF5; --mint-d:#079E7B;
+    --amber:#FF9F1C; --amber-soft:#FFF6E8;
+    --ink:#0F1724; --ink-2:#333D4B; --sub:#6B7684; --sub-2:#98A2B3;
+    --line:#EAEDF2; --bg:#F3F6FA; --white:#fff;
+    --radius:22px;
+    --shadow:0 6px 24px rgba(15,23,36,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, #E7EEFF 0%, rgba(231,238,255,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  .app{max-width:390px;margin:0 auto;padding:0 0 40px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#1B4FD8 0%,#2E6BFF 42%,#08C79B 128%);
+    color:#fff;padding:22px 20px 26px;border-radius:0 0 30px 30px;
+    box-shadow:0 12px 30px rgba(46,107,255,.22);
+  }
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero:before{width:220px;height:220px;right:-90px;top:-110px;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 70%)}
+  .hero:after{width:180px;height:180px;left:-70px;bottom:-110px;background:radial-gradient(circle,rgba(0,255,209,.32),rgba(0,255,209,0) 70%)}
+  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;opacity:.95;color:#fff;text-decoration:none}
+  .brand-dot{width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px}
+  .year-badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(4px)}
+  .hero h1{position:relative;margin:14px 0 0;font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.035em}
+  .hero h1 em{font-style:normal;color:#C9FFEE}
+  .hero p{position:relative;margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.9);max-width:315px}
+  .hero-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .hero-meta span{font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+
+  /* ---------- CROSS LINK ---------- */
+  .crosslink{
+    display:flex;align-items:center;gap:11px;margin:14px 16px 0;padding:13px 14px;
+    border-radius:18px;background:linear-gradient(135deg,#EDF3FF 0%,#E6FBF5 100%);
+    border:1px solid #D8E4FF;text-decoration:none;color:inherit;
+  }
+  .crosslink:active{opacity:.85}
+  .crosslink-ico{flex:none;width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 8px rgba(46,107,255,.12)}
+  .crosslink-body{flex:1;min-width:0}
+  .crosslink-t{display:block;font-size:12.8px;font-weight:800;color:var(--blue-d);letter-spacing:-.02em}
+  .crosslink-s{display:block;font-size:10.8px;color:#5B7391;margin-top:2px;line-height:1.4}
+  .crosslink-go{flex:none;font-size:16px;color:#8FA9D6}
+
+  /* ---------- CARD ---------- */
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 16px 14px;padding:20px 18px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .card-head h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:7px}
+  .card-head h2 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:800}
+  .card-head .side{font-size:11.5px;font-weight:600;color:var(--sub-2);flex:none;text-align:right}
+
+  /* ---------- FIELDS ---------- */
+  .field{padding:14px 0;border-top:1px solid var(--line)}
+  .field:first-of-type{border-top:0;padding-top:0}
+  .field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .field-label .lbl{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  .field-label .lbl i{font-style:normal;color:var(--blue);font-weight:800;margin-right:4px;font-size:12px}
+  .field-label .hint{font-size:11px;color:var(--sub-2);font-weight:600;white-space:nowrap}
+  .field-note{margin:8px 0 0;font-size:11px;line-height:1.45;color:var(--sub-2)}
+  .field-note b{color:#5A6472;font-weight:700}
+
+  .unit-toggle{display:inline-flex;flex:none;background:#F1F4F9;border:1px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+  .unit-toggle button{appearance:none;font-family:inherit;cursor:pointer;border:0;background:transparent;font-size:10.5px;font-weight:800;color:var(--sub);padding:5px 8px;border-radius:8px;line-height:1}
+  .unit-toggle button[aria-checked="true"]{background:#fff;color:var(--blue-d);box-shadow:0 1px 4px rgba(15,23,36,.12)}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg.three{grid-template-columns:repeat(3,1fr);gap:6px}
+  .seg button{
+    appearance:none;font-family:inherit;cursor:pointer;
+    padding:11px 8px;border-radius:14px;border:1.5px solid var(--line);background:#FBFCFE;
+    font-size:12.3px;font-weight:700;color:#5A6472;letter-spacing:-.02em;line-height:1.35;
+    transition:border-color .15s,background .15s,color .15s,transform .06s;
+  }
+  .seg.three button{padding:10px 3px;font-size:11.2px;border-radius:12px;line-height:1.3}
+  .seg button:active{transform:scale(.985)}
+  .seg button[aria-checked="true"]{
+    border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d);
+    box-shadow:inset 0 0 0 1px rgba(46,107,255,.14);
+  }
+  .seg button[aria-checked="true"]:after{content:" ✓";font-size:10.5px}
+
+  .input-row{display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;transition:border-color .15s,background .15s}
+  .input-row:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(46,107,255,.1)}
+  .input-row input{
+    flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;font-family:inherit;
+    font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em;text-align:right;padding:0;
+    -moz-appearance:textfield;
+  }
+  .input-row input::-webkit-outer-spin-button,
+  .input-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .input-row input::placeholder{color:#C0C8D4;font-weight:700}
+  .input-row .unit{font-size:12.5px;font-weight:700;color:var(--sub);flex:none}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{
+    appearance:none;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#6A7484;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;line-height:1;
+    transition:all .13s;
+  }
+  .chips button:hover{border-color:#CBD5E4;color:#3B4B60}
+  .chips button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d)}
+
+  .privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:11px;color:var(--sub-2);font-weight:600}
+
+  /* ---------- TOTAL BLOCK ---------- */
+  .result-card{padding:16px 16px 14px}
+  .total-block{
+    position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;
+    background:linear-gradient(140deg,#1B2B55 0%,#2350C8 55%,#2E6BFF 100%);
+    color:#fff;box-shadow:0 10px 24px rgba(27,43,85,.22);
+  }
+  .total-block:after{content:"";position:absolute;width:170px;height:170px;right:-70px;bottom:-95px;border-radius:50%;background:radial-gradient(circle,rgba(8,199,155,.5),rgba(8,199,155,0) 70%)}
+  .total-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .total-top .t{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:-.01em}
+  .reset{
+    appearance:none;font-family:inherit;cursor:pointer;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.92);
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;flex:none;
+  }
+  .reset:hover{background:rgba(255,255,255,.22)}
+  .total-num{position:relative;display:flex;align-items:baseline;gap:4px;margin-top:6px}
+  .total-num strong{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .total-num .won{font-size:15px;font-weight:700;color:rgba(255,255,255,.9)}
+  .total-sub{position:relative;margin:7px 0 0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.74)}
+  .total-sub b{color:#fff;font-weight:700}
+  .meter{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+  .meter span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7FFFE4,#08C79B);transition:width .35s ease}
+  .meter-meta{position:relative;display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10.5px;color:rgba(255,255,255,.68);font-weight:600;font-variant-numeric:tabular-nums}
+
+  .msg{position:relative;margin:14px 0 0;padding:12px 13px 12px 37px;border-radius:14px;font-size:12px;line-height:1.55;background:#F4F6FA;color:var(--ink-2)}
+  .msg b{font-weight:800}
+  .msg:before{content:"💡";position:absolute;left:13px;top:11px;font-size:13px;line-height:1.4}
+  .msg.good{background:var(--mint-soft);color:#0A6B58}
+  .msg.good:before{content:"✅"}
+  .msg.warn{background:var(--amber-soft);color:#8A5512}
+  .msg.warn:before{content:"⏳"}
+
+  /* ---------- STAT GRID ---------- */
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .stat{padding:13px 12px;border-radius:16px;background:#F6F8FC;border:1px solid var(--line);min-width:0}
+  .stat-k{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+  .stat-num{display:flex;align-items:baseline;gap:2px;margin-top:5px;min-width:0}
+  .stat-num strong{font-size:18px;font-weight:800;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+  .stat-num span{font-size:11px;font-weight:700;color:var(--sub)}
+  .stat-s{margin:5px 0 0;font-size:10.5px;line-height:1.4;color:var(--sub-2)}
+  .stat.mint{background:var(--mint-soft);border-color:#CBEFE3}
+  .stat.mint .stat-k{color:#0B7A61}
+  .stat.mint .stat-num strong{color:#07836A}
+  .stat.mint .stat-num span{color:#0B7A61}
+  .stat.mint .stat-s{color:#5C9284}
+  .stat.hi{background:var(--amber-soft);border-color:#F7E1BE}
+  .stat.hi .stat-k{color:#91601A}
+  .stat.hi .stat-num strong{color:#8A5512}
+  .stat.hi .stat-num span{color:#91601A}
+  .stat.hi .stat-s{color:#A5844C}
+
+  /* ---------- COMPARISON TABLE ---------- */
+  .cmp-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px;line-height:1.35;letter-spacing:-.03em}
+  .cmp-table caption{caption-side:top;text-align:left;font-size:11px;font-weight:700;color:var(--sub);padding:0 0 9px}
+  .cmp-table th,.cmp-table td{padding:9px 3px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  .cmp-table th:first-child,.cmp-table td:first-child{text-align:left;width:24%;font-weight:700;color:var(--sub);font-size:10px;padding-left:0;padding-right:2px;word-break:keep-all;white-space:normal;letter-spacing:-.02em}
+  .cmp-table thead th{font-size:10px;font-weight:800;color:var(--ink-2);border-bottom:1.5px solid var(--line);vertical-align:bottom;padding-bottom:8px;line-height:1.3;word-break:keep-all}
+  .cmp-table thead th.sel{color:var(--blue-d)}
+  .cmp-table thead th .dot{display:block;font-size:8px;color:var(--blue);font-weight:800;letter-spacing:0}
+  .cmp-table td{font-weight:700;color:var(--ink-2);white-space:nowrap;padding-left:2px;padding-right:2px}
+  .cmp-table td.long{font-size:9px;letter-spacing:-.05em}
+  .cmp-table td.sel{background:#F2F7FF}
+  .cmp-table td.total{font-weight:800;color:var(--ink);font-size:11px}
+  .cmp-table td.sel.total{color:var(--blue-d)}
+  .cmp-table td.interest{color:#B26A10}
+  .cmp-table td.sel.interest{color:#1B4FD8}
+  .cmp-table tr:last-child td{border-bottom:0}
+  .cmp-note{margin:12px 0 0;font-size:10.5px;line-height:1.55;color:var(--sub-2)}
+  .cmp-note b{color:#5A6472;font-weight:700}
+
+  /* ---------- BREAKDOWN ---------- */
+  .bd-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 2px 4px}
+  .bd-title span{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  .bd-title em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub-2);text-align:right}
+  .bd{list-style:none;margin:0;padding:0}
+  .bd-row{padding:12px 2px 11px;border-top:1px solid var(--line)}
+  .bd-row:first-child{border-top:0}
+  .bd-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .bd-name{font-size:12.8px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px;min-width:0}
+  .bd-name .tag{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;background:var(--mint-soft);color:var(--mint-d);letter-spacing:.01em;flex:none}
+  .bd-name .tag.hi{background:#FFF1E3;color:#B26A10}
+  .bd-name .tag.blue{background:var(--blue-soft);color:var(--blue-d)}
+  .bd-amt{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+  .bd-desc{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--sub)}
+  .bar{height:5px;border-radius:999px;background:#EEF1F6;margin-top:8px;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2E6BFF,#08C79B);transition:width .35s ease}
+  .bd-meta{margin:5px 0 0;font-size:10.5px;color:var(--sub-2);display:flex;justify-content:space-between;gap:8px}
+  .bd-row.off .bd-name{color:var(--sub-2)}
+  .bd-row.off .bd-amt{font-size:12px;font-weight:700;color:var(--sub-2);background:#F3F5F9;padding:3px 7px;border-radius:7px}
+  .bd-row.off .bd-desc{color:#A9B2C0}
+  .bd-row.total{border-top:1px solid var(--line);background:linear-gradient(transparent,#F7FAFF)}
+  .bd-row.total .bd-name{font-weight:800;color:var(--ink)}
+  .bd-row.total .bd-amt{color:var(--blue-d);font-size:15px}
+
+  /* ---------- GUIDES ---------- */
+  .guide-list{list-style:none;margin:0;padding:0}
+  .guide-list li+li{border-top:1px solid var(--line)}
+  .guide-list a{display:flex;align-items:center;gap:11px;padding:13px 0;text-decoration:none;color:inherit}
+  .guide-list a:active{opacity:.7}
+  .g-ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:#F2F6FF}
+  .g-ico.m{background:#EDFBF6}
+  .g-ico.y{background:#FFF7E8}
+  .g-body{flex:1;min-width:0}
+  .g-name{display:block;font-size:12.8px;font-weight:700;color:var(--ink-2);line-height:1.35}
+  .g-desc{display:block;font-size:10.8px;color:var(--sub-2);margin-top:2px;line-height:1.4}
+  .g-arrow{flex:none;color:#C0C8D4;font-size:15px}
+
+  /* ---------- AFFILIATE (쿠팡 파트너스) ---------- */
+  .aff-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .aff-head h2{font-size:14px;font-weight:800;margin:0;color:var(--ink);letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+  .aff-head span{flex:none;font-size:9px;font-weight:800;color:#8A94A6;border:1px solid #D5DCE8;border-radius:5px;padding:2px 5px;letter-spacing:.06em}
+  .aff-sub{margin:0 0 12px;font-size:10.5px;color:#98A2B3;line-height:1.5}
+  .aff-item{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 14px 12px;margin-top:8px;transition:border-color .15s,transform .06s}
+  .aff-item:first-of-type{margin-top:0}
+  .aff-item:active{transform:scale(.994);border-color:#CBD5E4}
+  .aff-tag{display:inline-block;font-size:9.5px;font-weight:800;color:#079E7B;background:var(--mint-soft);border-radius:5px;padding:2px 6px;margin-bottom:7px;letter-spacing:.01em}
+  .aff-name{display:block;font-size:13px;font-weight:800;color:var(--ink-2);line-height:1.42;letter-spacing:-.02em}
+  .aff-reason{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:4px}
+  .aff-price{display:block;font-size:11.5px;font-weight:700;color:var(--blue-d);margin-top:7px;font-variant-numeric:tabular-nums}
+  .aff-cta{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:11px;padding:10px;border-radius:12px;background:var(--blue-soft);color:var(--blue-d);font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .aff-foot{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:9.5px;line-height:1.55;color:#A9B2C0}
+
+  /* ---------- DETAILS / FOOTER ---------- */
+  details.card{padding:16px 18px}
+  details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary:after{content:"▾";color:var(--sub-2);font-size:12px;transition:transform .2s}
+  details[open].card summary:after{transform:rotate(180deg)}
+  .basis{margin:12px 0 0;padding:0;list-style:none;font-size:11px;line-height:1.65;color:var(--sub)}
+  .basis li{padding:7px 0;border-top:1px solid var(--line)}
+  .basis li:first-child{border-top:0;padding-top:0}
+  .basis b{color:var(--ink-2);font-weight:800}
+  footer{margin:20px 20px 0;font-size:10.5px;line-height:1.75;color:#9AA4B2}
+  footer strong{color:#7C8695;font-weight:700}
+  footer .foot-brand{margin-top:10px;font-size:11px;font-weight:800;color:#8A94A6}
+  .ad-slot{
+    margin:14px 16px;border:1.5px dashed #C7CFDB;border-radius:16px;background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.65,rgba(255,255,255,.65)) 8px,rgba(246,248,251,.65) 8px,rgba(246,248,251,.65) 16px);
+    padding:14px;text-align:center;color:var(--sub-2);
+  }
+  .ad-slot .ad-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#8A94A6;border:1px solid #C7CFDB;border-radius:4px;padding:1px 5px;margin-bottom:6px}
+  .ad-slot .ad-title{font-size:11.5px;font-weight:600;color:#7A8598}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  [hidden]{display:none!important}
+</style>
+<style>
+  .input-row input[type="date"]{font-size:15px;font-weight:800;text-align:left;letter-spacing:-.01em;color:var(--ink)}
+  .input-row input[readonly]{color:var(--blue-d);cursor:default}
+  .input-row.ro{background:var(--blue-soft);border-color:#D8E4FF}
+  .tart tbody tr.cur td{background:#EDF3FF;font-weight:800;color:#1B4FD8}
+  .tart tbody tr.cur td:first-child{color:#1B4FD8}
+</style>
+<link rel="stylesheet" href="/assets/tool-article.css">
+<style>
+  .rate-table th:first-child,.rate-table td:first-child{width:33%;font-size:10.5px}
+  .rate-table td{white-space:normal}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026 연장·야간·휴일근로 수당 1분 계산기",
+      "url": "https://superming7890-max.github.io/overtime-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "월 통상임금(209시간 기준 통상시급 환산) 또는 통상시급과 연장·야간·휴일근로 시간을 입력하면 근로기준법 제56조 기준 가산수당(연장 1.5배, 야간 0.5배 가산, 휴일 8시간 이내 1.5배·초과 2.0배)과 5인 미만 사업장 1.0배 기준 수당을 계산합니다.",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Awake Story Tools"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연장근로는 하루 8시간 기준인가요, 주 40시간 기준인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "둘 다입니다. 근로기준법 제53조에 따라 1일 8시간을 초과하거나 1주 40시간을 초과한 근로가 연장근로입니다. 예를 들어 하루 10시간씩 4일 일했다면 1주 40시간은 넘지 않았지만 매일 2시간씩 총 8시간이 연장근로이고, 하루 8시간씩 6일 일했다면 마지막 날 8시간이 연장근로입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "야간에 연장근로를 하면 수당은 몇 배인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "통상시급의 2.0배입니다. 연장근로 가산 1.5배에 야간근로(오후 10시~오전 6시) 가산 0.5배가 함께 붙습니다. 이 계산기에서는 연장 시간과 야간 시간을 같은 숫자로 함께 입력하면 두 가산이 합산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "휴일근로를 10시간 했는데 수당은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "8시간까지는 통상시급의 1.5배, 8시간을 넘는 2시간은 2.0배로 계산합니다. 통상시급이 14,354원이면 14,354원 × 1.5 × 8시간 = 172,248원, 14,354원 × 2.0 × 2시간 = 57,416원으로 합계 229,664원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장인데 가산수당을 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로기준법 제56조의 가산수당(연장·야간·휴일 1.5~2.0배)은 상시 5명 이상 사업장에만 적용됩니다. 5인 미만 사업장은 입력한 시간 모두 1.0배로 계산되고 야간 가산도 없습니다. 다만 최저임금과 주휴일은 적용되며, 근로계약서나 취업규칙에서 더 유리하게 약정했다면 그 약정을 따릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포괄임금제인데 이 계산기 결과를 비교해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 실제 근로시간을 넣어 법정수당을 계산한 뒤 급여명세서의 고정OT 금액과 비교해 보세요. 고용노동부의 포괄임금 오남용 방지 지도 지침(2026년 4월 9일 시행)은 고정OT 약정이라도 실제 근로시간에 따른 법정수당보다 적으면 차액을 지급해야 한다고 정하고 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <a class="brand" href="https://gangple.tistory.com/" target="_blank" rel="noopener">
+        <span class="brand-dot">✦</span> Awake Story
+      </a>
+      <span class="year-badge">근로기준법 제56조 · 2026</span>
+    </div>
+    <h1>연장·야간·휴일수당,<br><em>시간만 넣으면 1분 계산</em></h1>
+    <p>통상시급과 연장·야간·휴일근로 시간을 넣으면 근로기준법 제56조 기준 가산수당을 바로 보여 드려요. 5인 미만 사업장은 1.0배 기준으로 계산합니다.</p>
+    <div class="hero-meta">
+      <span>✔ 연장 1.5배 · 야간 0.5배 가산</span>
+      <span>✔ 휴일 8시간 이내 1.5배 · 초과 2.0배</span>
+      <span>✔ 209시간 환산 · 입력값 저장 없음</span>
+    </div>
+  </header>
+
+  <!-- 상호 연결 (상단) -->
+  <a class="crosslink" href="/salary-calc/">
+    <span class="crosslink-ico">💰</span>
+    <span class="crosslink-body">
+      <span class="crosslink-t">연봉 실수령액 &amp; 성과급 계산기</span>
+      <span class="crosslink-s">월 통상임금·4대보험·근로소득세까지 한 번에</span>
+    </span>
+    <span class="crosslink-go">›</span>
+  </a>
+
+  <!-- AD SLOT : TOP — 임시 숨김(2026-12-08). 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 상단 반응형 광고 슬롯</div>
+  </div>
+
+  <!-- INPUT CARD 1 -->
+  <section class="card" aria-label="근로 시간과 사업장 규모 입력">
+    <div class="card-head">
+      <h2><span class="num">1</span>근로 시간과 사업장</h2>
+      <span class="side" id="hoursSide">가산 대상 0시간</span>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>①</i>연장근로 시간</span>
+        <span class="hint">1일 8h·1주 40h 초과</span>
+      </div>
+      <div class="input-row">
+        <input id="ot" type="number" inputmode="decimal" min="0" max="200" step="0.5" placeholder="0" value="10" aria-label="연장근로 시간(시간)">
+        <span class="unit">시간</span>
+      </div>
+      <div class="chips" data-chips="ot">
+        <button type="button" data-val="0">0시간</button>
+        <button type="button" data-val="4">4시간</button>
+        <button type="button" data-val="8">8시간</button>
+        <button type="button" data-val="12">12시간</button>
+        <button type="button" data-val="20">20시간</button>
+      </div>
+      <p class="field-note">5인 이상 사업장은 통상시급의 <b>1.5배</b>를 지급해요. 연장근로는 1주 12시간을 넘을 수 없습니다(제53조).</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>②</i>야간근로 시간</span>
+        <span class="hint">22:00 ~ 06:00</span>
+      </div>
+      <div class="input-row">
+        <input id="night" type="number" inputmode="decimal" min="0" max="200" step="0.5" placeholder="0" value="4" aria-label="야간근로 시간(시간)">
+        <span class="unit">시간</span>
+      </div>
+      <div class="chips" data-chips="night">
+        <button type="button" data-val="0">0시간</button>
+        <button type="button" data-val="2">2시간</button>
+        <button type="button" data-val="4">4시간</button>
+        <button type="button" data-val="8">8시간</button>
+      </div>
+      <p class="field-note">야간근로는 <b>가산 0.5배분</b>만 계산해요. 밤에 한 연장근로라면 같은 시간을 ①연장 시간에도 함께 넣으세요. <b>연장 1.5배 + 야간 0.5배 = 2.0배</b>가 돼요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>③</i>휴일근로 8시간 이내</span>
+        <span class="hint">1.5배</span>
+      </div>
+      <div class="input-row">
+        <input id="hol1" type="number" inputmode="decimal" min="0" max="8" step="0.5" placeholder="0" value="8" aria-label="휴일근로 8시간 이내(시간)">
+        <span class="unit">시간</span>
+      </div>
+      <div class="chips" data-chips="hol1">
+        <button type="button" data-val="0">0시간</button>
+        <button type="button" data-val="4">4시간</button>
+        <button type="button" data-val="6">6시간</button>
+        <button type="button" data-val="8">8시간</button>
+      </div>
+      <p class="field-note">주휴일·법정 공휴일 등 유급휴일에 일한 시간 중 <b>8시간까지</b>예요. 최대 8시간까지 입력할 수 있어요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>④</i>휴일근로 8시간 초과</span>
+        <span class="hint">2.0배</span>
+      </div>
+      <div class="input-row">
+        <input id="hol2" type="number" inputmode="decimal" min="0" max="200" step="0.5" placeholder="0" value="0" aria-label="휴일근로 8시간 초과(시간)">
+        <span class="unit">시간</span>
+      </div>
+      <div class="chips" data-chips="hol2">
+        <button type="button" data-val="0">0시간</button>
+        <button type="button" data-val="2">2시간</button>
+        <button type="button" data-val="4">4시간</button>
+        <button type="button" data-val="8">8시간</button>
+      </div>
+      <p class="field-note">휴일근로가 8시간을 넘으면 <b>넘은 시간부터 2.0배</b>예요. 휴일 10시간이면 8시간은 ③, 2시간은 ④에 넣으세요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑤</i>사업장 규모</span>
+        <span class="hint" id="sizeHint">가산수당 적용</span>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="사업장 규모">
+        <button type="button" role="radio" aria-checked="true" data-size="ge5">5인 이상</button>
+        <button type="button" role="radio" aria-checked="false" data-size="lt5">5인 미만</button>
+      </div>
+      <p class="field-note" id="sizeNote">상시 5명 이상이면 근로기준법 제56조의 가산수당(1.5~2.0배)이 적용돼요. 상시 근로자 수는 <b>1개월 연인원 ÷ 가동일수</b>로 산정합니다.</p>
+    </div>
+
+    <p class="privacy">🔒 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산돼요</p>
+  </section>
+
+  <!-- INPUT CARD 2 -->
+  <section class="card" aria-label="통상임금 기준 입력">
+    <div class="card-head">
+      <h2><span class="num">2</span>통상임금 기준</h2>
+      <span class="side" id="wageSide">월 통상임금 기준</span>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑥</i>임금 기준</span>
+        <div class="unit-toggle" role="radiogroup" aria-label="임금 입력 방식">
+          <button type="button" role="radio" aria-checked="true" data-pmode="monthly">월 통상임금</button>
+          <button type="button" role="radio" aria-checked="false" data-pmode="hourly">통상시급</button>
+        </div>
+      </div>
+      <div class="input-row" id="monthlyRow">
+        <input id="monthly" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="3000000" value="3000000" aria-label="월 통상임금(원)">
+        <span class="unit">원 / 월</span>
+      </div>
+      <div class="input-row" id="hourlyRow" hidden>
+        <input id="hourly" type="number" inputmode="numeric" min="0" max="1000000" step="10" placeholder="10320" value="10320" aria-label="통상시급(원)">
+        <span class="unit">원 / 시간</span>
+      </div>
+      <div class="chips" data-chips="monthly">
+        <button type="button" data-val="2156880">최저 2,156,880</button>
+        <button type="button" data-val="3000000">300만</button>
+        <button type="button" data-val="3500000">350만</button>
+        <button type="button" data-val="4000000">400만</button>
+        <button type="button" data-val="5000000">500만</button>
+      </div>
+      <div class="chips" data-chips="hourly" hidden>
+        <button type="button" data-val="10320">최저 10,320</button>
+        <button type="button" data-val="12000">12,000</button>
+        <button type="button" data-val="15000">15,000</button>
+        <button type="button" data-val="20000">20,000</button>
+        <button type="button" data-val="25000">25,000</button>
+      </div>
+      <p class="field-note" id="wageNote">월 통상임금은 <b>기본급 + 정기적·일률적 수당</b>이에요. 통상시급 = 월 통상임금 ÷ <b>209시간</b>(주 40시간 + 유급주휴 8시간 기준)으로 계산해요. 2026년 최저임금은 시간급 <b>10,320원</b>, 월 환산 <b>2,156,880원</b>입니다.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>⑦</i>적용 통상시급</span>
+        <span class="hint">자동 계산</span>
+      </div>
+      <div class="input-row ro">
+        <input id="hourlyOut" type="text" readonly value="—" aria-label="적용 통상시급(원)">
+        <span class="unit">원 / 시간</span>
+      </div>
+      <p class="field-note" id="hourlyOutNote">월 통상임금 ÷ 209시간을 원 단위로 반올림했어요. 주 40시간 미만 근로자는 <b>(주 근무시간 + 주휴시간) × 4.345</b>로 시간 수를 바꿔 계산하세요.</p>
+    </div>
+  </section>
+
+  <!-- RESULT 1 : TOTAL ALLOWANCE -->
+  <section class="card result-card" aria-live="polite">
+    <div class="total-block">
+      <div class="total-top">
+        <span class="t" id="totalLabel">세전 예상 연장·야간·휴일수당</span>
+        <button type="button" class="reset" id="reset">초기화</button>
+      </div>
+      <div class="total-num">
+        <strong id="totalNum">0</strong>
+        <span class="won">원</span>
+      </div>
+      <p class="total-sub" id="totalSub">근로 시간과 통상임금을 넣으면 가산수당이 바로 계산돼요.</p>
+      <div class="meter"><span id="useBar" style="width:0%"></span></div>
+      <div class="meter-meta">
+        <span id="meterLeft">월 통상임금 3,000,000원 대비</span>
+        <span id="meterRight">수당 비율 0%</span>
+      </div>
+    </div>
+    <p class="msg" id="msg">근로 시간을 확인해 주세요. 2026년 최저임금 10,320원이 시급 기본값으로 들어가 있어요.</p>
+  </section>
+
+  <!-- RESULT 2 : DETAIL -->
+  <section class="card" aria-live="polite">
+    <div class="card-head">
+      <h2><span class="num">3</span>가산수당 내역</h2>
+      <span class="side" id="detailSide">5인 이상 · 1.5~2.0배</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="stat-k">통상시급</span>
+        <div class="stat-num"><strong id="stHourly">0</strong><span>원</span></div>
+        <p class="stat-s" id="stHourlyS">월 통상임금 ÷ 209시간</p>
+      </div>
+      <div class="stat mint">
+        <span class="stat-k">연장근로 수당</span>
+        <div class="stat-num"><strong id="stOt">0</strong><span>원</span></div>
+        <p class="stat-s" id="stOtS">10시간 × 1.5배</p>
+      </div>
+      <div class="stat hi">
+        <span class="stat-k">야간근로 가산</span>
+        <div class="stat-num"><strong id="stNight">0</strong><span>원</span></div>
+        <p class="stat-s" id="stNightS">4시간 × 0.5배 가산</p>
+      </div>
+      <div class="stat mint">
+        <span class="stat-k">휴일근로 수당</span>
+        <div class="stat-num"><strong id="stHoliday">0</strong><span>원</span></div>
+        <p class="stat-s" id="stHolidayS">8시간 이내 8 · 초과 0</p>
+      </div>
+    </div>
+    <div class="bd-title">
+      <span>계산 내역</span>
+      <em>단위: 원</em>
+    </div>
+    <ul class="bd" id="breakdown"></ul>
+  </section>
+
+  <!-- RESULT 3 : STATUTORY RATE TABLE -->
+  <section class="card" aria-live="polite">
+    <div class="card-head">
+      <h2><span class="num">4</span>근로기준법 제56조 가산 기준</h2>
+      <span class="side" id="rowSide">5인 이상 적용</span>
+    </div>
+    <table class="cmp-table rate-table" id="rateTable">
+      <caption>근로기준법 제56조 · 가산율은 ‘이상’이므로 회사 규정이 더 높을 수 있어요</caption>
+      <thead>
+        <tr><th scope="col">구분</th><th scope="col">지급 배수</th><th scope="col">가산율</th></tr>
+      </thead>
+      <tbody id="rateBody">
+        <tr data-scope="ge5"><td>연장근로</td><td class="sel">1.5배</td><td>+50% 이상</td></tr>
+        <tr data-scope="ge5"><td>야간근로<br>22:00~06:00</td><td class="sel">0.5배 가산</td><td>+50% 이상</td></tr>
+        <tr data-scope="ge5"><td>휴일 8시간 이내</td><td class="sel">1.5배</td><td>+50% 이상</td></tr>
+        <tr data-scope="ge5"><td>휴일 8시간 초과</td><td class="sel">2.0배</td><td>+100% 이상</td></tr>
+        <tr data-scope="lt5"><td>5인 미만 사업장</td><td class="sel">1.0배</td><td>가산 미적용</td></tr>
+      </tbody>
+    </table>
+    <p class="cmp-note" id="tableNote">연장근로와 야간근로가 겹치면 <b>1.5배 + 0.5배 = 2.0배</b>, 휴일근로와 야간근로가 겹치면 <b>1.5배(또는 2.0배) + 0.5배</b>가 됩니다. 5인 미만 사업장은 제56조가 적용되지 않아 <b>1.0배</b>예요.</p>
+  </section>
+
+<!-- ARTICLE : 연장·야간·휴일근로 수당 해설 (2026-12-23 신규) -->
+<section class="tart" id="guide">
+  <span class="tart-kicker">2026년 12월 23일 확인 · 근로기준법 제56조 · 2026년 최저임금 10,320원 기준</span>
+  <h2>연장·야간·휴일수당은 ‘몇 배’보다 ‘겹치는 시간’에서 갈립니다</h2>
+  <p class="tart-lead">근로기준법 제56조는 연장근로, 야간근로(오후 10시~오전 6시), 휴일근로에 통상임금의 <b>100분의 50 이상</b>을 가산하도록 정합니다. 휴일근로는 8시간까지 50%, 8시간을 넘으면 100%를 더해 각각 <b>1.5배·2.0배</b>가 됩니다. 이 계산기는 통상시급과 시간만 넣으면 연장·야간·휴일수당을 한 번에 보여 주고, 5인 미만 사업장은 가산 없는 1.0배로 계산합니다. 기준표와 계산 예시, 포괄임금제 주의점까지 정리했습니다.</p>
+
+  <h3>1. 근로기준법 제56조 가산 기준표</h3>
+  <p>제56조 제1항은 연장근로에 통상임금의 100분의 50 이상을 가산해 지급하도록 정합니다. 여기서 연장근로란 제53조·제59조·제69조 단서에 따라 연장된 시간의 근로, 즉 <b>1일 8시간 또는 1주 40시간을 넘은 근로</b>입니다. 같은 조 제3항은 야간근로(오후 10시부터 다음 날 오전 6시 사이의 근로)에 50% 이상을, 제2항은 휴일근로에 대해 8시간 이내는 50% 이상·8시간을 초월한 시간은 100% 이상을 가산하도록 정하고 있어요.</p>
+  <table>
+    <caption>근로기준법 제56조 가산 기준 (5인 이상 사업장)</caption>
+    <thead><tr><th>구분</th><th>가산율</th><th>지급 배수</th></tr></thead>
+    <tbody>
+      <tr><td>연장근로 (1일 8h·1주 40h 초과)</td><td class="num">50% 이상</td><td class="num">1.5배</td></tr>
+      <tr><td>야간근로 (22:00~06:00)</td><td class="num">50% 이상</td><td class="num">0.5배 가산</td></tr>
+      <tr><td>휴일근로 8시간 이내</td><td class="num">50% 이상</td><td class="num">1.5배</td></tr>
+      <tr><td>휴일근로 8시간 초과</td><td class="num">100% 이상</td><td class="num">2.0배</td></tr>
+      <tr><td>5인 미만 사업장</td><td class="num">미적용</td><td class="num">1.0배</td></tr>
+    </tbody>
+  </table>
+  <p class="tart-cap">가산율은 ‘이상’이라 회사가 취업규칙이나 단체협약으로 1.5배보다 더 높게 정할 수 있습니다. 반대로 야간근로는 기본 1.0배에 0.5배를 더 얹는 구조이므로, 밤에 한 연장근로는 1.5배 + 0.5배 = <b>2.0배</b>, 밤에 한 휴일근로는 1.5배(8시간 초과는 2.0배) + 0.5배가 됩니다.</p>
+  <div class="tart-note">
+    <b>야간 시간을 넣는 순서</b> — 이 계산기의 야간근로 칸은 <b>가산 0.5배분만</b> 계산합니다. 밤 10시부터 자정까지 2시간을 연장근로로 일했다면 ①연장근로 시간에 2시간, ②야간근로 시간에도 2시간을 함께 넣으세요. ①에는 1.5배, ②에는 0.5배가 붙어 합계 2.0배가 돼요.
+  </div>
+
+  <h3>2. 통상시급과 209시간 — 월 통상임금을 시급으로 바꾸는 공식</h3>
+  <p>가산수당의 기준이 되는 것은 통상시급입니다. 월급제로 주 40시간(1일 8시간) 일하는 근로자의 통상시급은 <b>월 통상임금 ÷ 209시간</b>으로 구합니다. 209시간은 1주 소정근로 40시간에 유급주휴 8시간을 더한 48시간에 1년 평균 주 수(365÷7≈52.14)를 곱해 12로 나눈 값 208.57시간을 반올림한 수치예요. 일년 내내 같은 월급이 나오도록 주휴수당을 월 단위로 환산한 시간 수입니다.</p>
+  <table>
+    <caption>월 통상임금별 통상시급과 1시간 가산수당 (주 40시간 기준)</caption>
+    <thead><tr><th>월 통상임금</th><th>통상시급</th><th>연장 1시간(1.5배)</th></tr></thead>
+    <tbody>
+      <tr><td>2,156,880원</td><td class="num">10,320원</td><td class="num">15,480원</td></tr>
+      <tr><td>3,000,000원</td><td class="num">14,354원</td><td class="num">21,531원</td></tr>
+      <tr><td>4,000,000원</td><td class="num">19,139원</td><td class="num">28,709원</td></tr>
+      <tr><td>5,000,000원</td><td class="num">23,923원</td><td class="num">35,885원</td></tr>
+    </tbody>
+  </table>
+  <p class="tart-cap">2,156,880원은 2026년 최저임금 10,320원의 월 환산액(209시간 기준)입니다. 통상임금은 기본급만이 아니라 정기적·일률적으로 지급하기로 정한 수당까지 합한 금액이고, 지급 여부나 금액이 변동적인 상여·실적수당은 보통 제외합니다. 이 계산기는 통상시급을 원 단위로 반올림하고, 각 수당도 원 단위에서 반올림해 더했어요.</p>
+  <p>주 40시간 미만으로 일하는 단시간 근로자는 209시간을 그대로 쓰지 않습니다. <b>(1주 소정근로시간 + 주휴시간) × 4.345</b>로 시간 수를 구한 뒤 월 통상임금을 나누세요. 예를 들어 주 30시간(주휴 6시간)이면 36 × 4.345 ≈ 156.4시간이 기준 시간이 됩니다. 이런 경우에는 임금 기준을 ‘월 통상임금’ 대신 ‘통상시급’으로 바꿔 계산하는 편이 정확합니다.</p>
+
+  <div class="tart-ex">
+    <div class="ex-head"><strong>예시 1 · 연장근로만 10시간 (월 통상임금 300만원)</strong><span>5인 이상</span></div>
+    <dl>
+      <dt>통상시급</dt><dd>14,354원 (3,000,000 ÷ 209)</dd>
+      <dt>연장근로 시간</dt><dd>10시간 (1.5배)</dd>
+      <dt>연장근로 수당</dt><dd>14,354원 × 1.5 × 10시간 = 215,310원</dd>
+      <dt>세전 합계</dt><dd>215,310원</dd>
+    </dl>
+    <div class="ex-sum"><span>14,354원 × 1.5배 × 10시간</span><b>215,310원</b></div>
+    <p>가장 단순한 경우입니다. 통상시급에 1.5를 곱하고 연장 시간을 곱하면 돼요. 월 통상임금이 300만원이면 연장근로 1시간에 약 21,531원입니다. 연장근로가 1주 12시간을 넘으면 회사가 제53조 위반이 되지만, 이미 일한 시간에 대한 수당은 그대로 청구할 수 있습니다.</p>
+  </div>
+
+  <div class="tart-ex">
+    <div class="ex-head"><strong>예시 2 · 야간에 한 연장근로 (월 통상임금 400만원)</strong><span>연장 8시간 중 4시간이 야간</span></div>
+    <dl>
+      <dt>통상시급</dt><dd>19,139원 (4,000,000 ÷ 209)</dd>
+      <dt>연장근로 수당</dt><dd>19,139원 × 1.5 × 8시간 = 229,668원</dd>
+      <dt>야간근로 가산</dt><dd>19,139원 × 0.5 × 4시간 = 38,278원</dd>
+      <dt>세전 합계</dt><dd>267,946원</dd>
+    </dl>
+    <div class="ex-sum"><span>229,668원 + 38,278원</span><b>267,946원</b></div>
+    <p>오후 10시 이후 4시간이 연장근로와 겹친 경우입니다. 이 4시간은 1.5배와 0.5배를 함께 받아 2.0배가 되고, 나머지 4시간은 1.5배만 받습니다. 계산기에는 연장 시간 8시간과 야간 시간 4시간을 <b>각각</b> 입력하세요. 야간 시간만 4시간 넣으면 0.5배 가산분 38,278원만 나오니 주의하세요.</p>
+  </div>
+
+  <div class="tart-ex">
+    <div class="ex-head"><strong>예시 3 · 휴일근로 10시간 (월 통상임금 300만원)</strong><span>8시간 이내 8h + 초과 2h</span></div>
+    <dl>
+      <dt>통상시급</dt><dd>14,354원 (3,000,000 ÷ 209)</dd>
+      <dt>휴일 8시간 이내</dt><dd>14,354원 × 1.5 × 8시간 = 172,248원</dd>
+      <dt>휴일 8시간 초과</dt><dd>14,354원 × 2.0 × 2시간 = 57,416원</dd>
+      <dt>세전 합계</dt><dd>229,664원</dd>
+    </dl>
+    <div class="ex-sum"><span>172,248원 + 57,416원</span><b>229,664원</b></div>
+    <p>휴일근로는 8시간까지 1.5배, 9시간째부터 2.0배입니다. 계산기에서는 ③휴일근로 8시간 이내에 8, ④휴일근로 8시간 초과에 2를 넣으면 돼요. 10시간을 모두 1.5배로 계산하면 215,310원이 되어 실제보다 14,354원 적게 나옵니다. 2026년 남은 공휴일에도 같은 기준이 적용됩니다.</p>
+  </div>
+
+  <h3>3. 포괄임금제 주의점 — “수당 포함”이라고 적어도 다 지급한 게 아닙니다</h3>
+  <p>포괄임금제는 연장·야간·휴일수당을 미리 정한 금액에 포함해 지급하는 약정입니다. 근로시간을 산정하기 어려운 경우 등에 제한적으로 인정돼 왔지만, 2026년 4월 9일부터 고용노동부의 <b>포괄임금 오남용 방지 지도 지침</b>이 시행되면서 기준이 분명해졌습니다. 임금대장과 임금명세서에 기본급과 각종 수당을 구분해 적고, 실제 근로시간에 해당하는 연장·야간·휴일수당을 산정·지급해야 한다는 원칙입니다.</p>
+  <p>특히 매월 일정 시간의 초과근로를 전제로 수당을 얹는 <b>고정OT 약정</b>은, 약정한 금액이 실제 근로시간에 따른 법정수당보다 적으면 그 차액을 지급해야 합니다. 정액급제·정액수당제처럼 수당을 구분하지 않고 포괄하는 방식도 현행법에 반하지 않는다고 보지 않습니다. 국회에는 초과근로수당 포괄임금 계약을 원칙적으로 금지하는 근로기준법 개정안이 계류 중이니, 제도가 바뀌기 전에도 실제 시간을 기록해 두는 게 안전합니다.</p>
+  <div class="tart-warn">
+    <b>계산기 활용법</b> — 이번 달 연장·야간·휴일 시간을 넣어 법정수당을 먼저 계산해 보고, 급여명세서의 고정OT 금액과 나란히 놓아 보세요. 계산기 결과가 더 크다면 그 차액이 미지급 수당일 수 있습니다. 다만 포괄임금 약정이 유효한지, 기본급에 어떤 수당이 포함돼 있는지는 계약 내용에 따라 달라지므로 회사 인사팀이나 고용노동부 상담(1350)으로 확인하세요.
+  </div>
+
+  <h3>4. 5인 미만 사업장 기준 — 가산수당은 없지만 전부 없는 것은 아닙니다</h3>
+  <p>근로기준법은 상시 5명 이상의 근로자를 사용하는 사업장에 적용됩니다(제11조 제1항). 상시 5명 미만이면 같은 조 제2항과 시행령 별표 1에 따라 일부 조항만 적용되므로, <b>제56조의 가산수당(연장 1.5배·야간 0.5배 가산·휴일 1.5~2.0배)은 적용되지 않습니다</b>. 이 계산기의 ‘5인 미만’을 고르면 모든 시간이 1.0배로 계산되고 야간 가산은 0원이 됩니다.</p>
+  <p>그렇다고 아무 보호도 없는 것은 아닙니다. 5인 미만 사업장에도 <b>최저임금</b>은 적용되고, 근로기준법상 휴게시간(제54조)과 주휴일(제55조 제1항), 임금 지급·해고 예고 등의 규정도 적용됩니다. 연차유급휴가(제60조)와 연장근로 시간 제한(제53조)은 적용되지 않지만, 근로계약이나 취업규칙에서 주기로 약정했다면 회사는 그 약정을 지켜야 합니다.</p>
+  <p>‘상시 5명’은 사무실·점포별로 계산하는 것이 아니라 사업장 단위로 산정합니다. 시행령 제7조의2에 따라 법 적용 사유가 발생한 날 전 <b>1개월 동안의 연인원을 가동일수로 나눈 값</b>으로 보고, 아르바이트·기간제·파견을 제외한 모든 근로자가 포함됩니다. 경계선에 있는 사업장이라면 최근 1개월 근로자 수를 확인해 보세요.</p>
+
+  <h3>5. 자주 하는 실수 5가지</h3>
+  <ol>
+    <li><b>야간 시간을 연장 시간에 함께 넣지 않습니다.</b> 야간 칸은 0.5배 가산분만 계산합니다. 밤에 한 연장근로는 연장 시간과 야간 시간에 같은 숫자를 각각 넣어야 2.0배가 됩니다.</li>
+    <li><b>야간근로를 1.5배로 착각합니다.</b> 야간 가산은 0.5배이고, 연장이 아니면 기본 1.0배에 0.5배를 더한 1.5배가 됩니다. 연장과 겹칠 때만 2.0배예요.</li>
+    <li><b>휴일근로 10시간을 전부 1.5배로 계산합니다.</b> 8시간을 넘는 2시간은 2.0배입니다.</li>
+    <li><b>월급을 209가 아니라 8 또는 240으로 나눕니다.</b> 주 40시간(주휴 포함 48시간) 기준 월 통상임금 산정 시간은 209시간입니다. 먼저 209로 나눠 통상시급을 구하세요.</li>
+    <li><b>5인 이상 여부를 점포·팀 단위로 판단합니다.</b> 상시 근로자 수는 사업장 단위의 1개월 연인원으로 따집니다.</li>
+  </ol>
+  <p class="tart-cap">수당을 받지 못했다면 임금 지급 차액을 요구할 수 있습니다. <a href="https://www.moel.go.kr/" target="_blank" rel="noopener nofollow">고용노동부</a> 고객상담센터(1350)에서 상담받거나 관할 지방고용노동청에 진정을 낼 수 있어요. 이 계산기는 참고용 추정치이며 법률·노무 자문을 대신하지 않습니다.</p>
+
+  <h3>6. 자주 묻는 질문</h3>
+  <div class="tart-faq">
+    <div class="qa">
+      <q>연장근로는 하루 8시간 기준인가요, 주 40시간 기준인가요?</q>
+      <p class="a">둘 다입니다. 근로기준법 제53조에 따라 1일 8시간을 초과하거나 1주 40시간을 초과한 근로가 연장근로입니다. 예를 들어 하루 10시간씩 4일 일했다면 1주 40시간은 넘지 않았지만 매일 2시간씩 총 8시간이 연장근로이고, 하루 8시간씩 6일 일했다면 마지막 날 8시간이 연장근로입니다.</p>
+    </div>
+    <div class="qa">
+      <q>야간에 연장근로를 하면 수당은 몇 배인가요?</q>
+      <p class="a">통상시급의 2.0배입니다. 연장근로 가산 1.5배에 야간근로(오후 10시~오전 6시) 가산 0.5배가 함께 붙습니다. 이 계산기에서는 연장 시간과 야간 시간을 같은 숫자로 함께 입력하면 두 가산이 합산됩니다.</p>
+    </div>
+    <div class="qa">
+      <q>휴일근로를 10시간 했는데 수당은 어떻게 계산하나요?</q>
+      <p class="a">8시간까지는 통상시급의 1.5배, 8시간을 넘는 2시간은 2.0배로 계산합니다. 통상시급이 14,354원이면 14,354원 × 1.5 × 8시간 = 172,248원, 14,354원 × 2.0 × 2시간 = 57,416원으로 합계 229,664원입니다.</p>
+    </div>
+    <div class="qa">
+      <q>5인 미만 사업장인데 가산수당을 못 받나요?</q>
+      <p class="a">근로기준법 제56조의 가산수당(연장·야간·휴일 1.5~2.0배)은 상시 5명 이상 사업장에만 적용됩니다. 5인 미만 사업장은 입력한 시간 모두 1.0배로 계산되고 야간 가산도 없습니다. 다만 최저임금과 주휴일은 적용되며, 근로계약서나 취업규칙에서 더 유리하게 약정했다면 그 약정을 따릅니다.</p>
+    </div>
+    <div class="qa">
+      <q>포괄임금제인데 이 계산기 결과를 비교해도 되나요?</q>
+      <p class="a">네. 실제 근로시간을 넣어 법정수당을 계산한 뒤 급여명세서의 고정OT 금액과 비교해 보세요. 고용노동부의 포괄임금 오남용 방지 지도 지침(2026년 4월 9일 시행)은 고정OT 약정이라도 실제 근로시간에 따른 법정수당보다 적으면 차액을 지급해야 한다고 정하고 있습니다.</p>
+    </div>
+  </div>
+
+  <h3>7. 이어서 보면 좋은 계산기·가이드</h3>
+  <div class="tart-links">
+    <a href="/weekly-holiday-calc/"><span class="l-t">주휴수당·시급 실수령액 계산기</span><span class="l-s">주 15시간·개근 판별 · 3.3% vs 4대보험 비교</span></a>
+    <a href="/annual-leave-calc/"><span class="l-t">연차 발생일수·연차수당 계산기</span><span class="l-s">입사일 기준 15~25일 · 미사용 연차 세전 수당</span></a>
+    <a href="/salary-calc/"><span class="l-t">연봉 실수령액 &amp; 성과급 계산기</span><span class="l-s">4대보험·근로소득세까지 반영한 월 실수령액</span></a>
+    <a href="/severance-calc/"><span class="l-t">2026 퇴직금 &amp; 실업급여 계산기</span><span class="l-s">퇴직소득세 뺀 실수령액 · 구직급여 120~270일</span></a>
+  </div>
+
+  <p class="tart-src"><b>자료 기준</b> — 2026년 12월 23일 확인. 근로기준법 제56조(연장·야간 및 휴일 근로)·제53조(연장 근로의 제한)·제11조(적용 범위)·제54조(휴게)·제55조(휴일), 근로기준법 시행령 제7조 및 별표 1(상시 4명 이하 적용 규정)·제7조의2(상시 사용하는 근로자 수의 산정), 고용노동부 고시 제2025-47호(2026년 최저임금 10,320원·월 환산액 2,156,880원), 고용노동부 「포괄임금 오남용 방지 지도 지침」(2026.4.9. 시행), 국가법령정보센터(법률 제21784호, 2026.6.9. 일부개정, 2026.12.10. 시행). 실제 수당은 근로계약서·취업규칙·급여명세서로 확인하세요.</p>
+</section>
+
+  <!-- GUIDES -->
+  <section class="card">
+    <div class="card-head">
+      <h2>함께 쓰면 좋은 계산기</h2>
+      <span class="side">Awake Story Tools</span>
+    </div>
+    <ul class="guide-list">
+      <li>
+        <a href="/weekly-holiday-calc/">
+          <span class="g-ico m">🕒</span>
+          <span class="g-body">
+            <span class="g-name">주휴수당·시급 실수령액 계산기</span>
+            <span class="g-desc">2026 최저임금 10,320원 · 주 15시간·개근 판별</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/annual-leave-calc/">
+          <span class="g-ico m">🌴</span>
+          <span class="g-body">
+            <span class="g-name">연차 발생일수·연차수당 계산기</span>
+            <span class="g-desc">입사일 기준 15~25일 · 미사용 연차 세전 수당</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/salary-calc/">
+          <span class="g-ico">💰</span>
+          <span class="g-body">
+            <span class="g-name">연봉 실수령액 &amp; 성과급 계산기</span>
+            <span class="g-desc">4대보험·소득세를 뺀 월 실수령액 확인</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/severance-calc/">
+          <span class="g-ico y">💸</span>
+          <span class="g-body">
+            <span class="g-name">2026 퇴직금 &amp; 실업급여 계산기</span>
+            <span class="g-desc">퇴직소득세 뺀 실수령액 · 구직급여 120~270일</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- AFFILIATE — 쿠팡 파트너스(기존 계산기와 동일 링크). 링크 교체 시 공정위 대가성 문구는 그대로 두세요. -->
+  <section class="card aff-card" aria-label="월급 관리에 도움되는 추천 상품">
+    <div class="aff-head">
+      <h2>🎁 첫 월급 관리할 때 같이 보면 좋은 것</h2>
+      <span>AD</span>
+    </div>
+    <p class="aff-sub">쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있어요. 가격·할인은 2026년 12월 8일 기준이에요.</p>
+
+    <a class="aff-item" href="https://link.coupang.com/a/ji1941zqAS" target="_blank" rel="noopener noreferrer">
+      <span class="aff-tag">도서 · 로켓배송</span>
+      <span class="aff-name">월급쟁이 부자로 은퇴하라 (10만 부 돌파 기념 증보판)</span>
+      <span class="aff-reason">월급을 어떻게 나눠 저축하고 굴려야 하는지, 사회초년생과 직장인이 처음 잡아야 할 돈 관리 순서를 정리한 재테크 베스트셀러</span>
+      <span class="aff-price">17,820원 · 평점 5.0 (리뷰 324)</span>
+      <span class="aff-cta">쿠팡에서 확인하기 →</span>
+    </a>
+
+    <p class="aff-foot">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <!-- AD SLOT : MID — 임시 숨김(2026-12-08). 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 본문 중간 광고 슬롯</div>
+  </div>
+
+  <!-- BASIS -->
+  <details class="card">
+    <summary>계산 기준과 주의사항 보기</summary>
+    <ul class="basis">
+      <li><b>통상시급</b> — 월 통상임금 모드에서는 월 통상임금 ÷ 209시간(원 단위 반올림), 통상시급 모드에서는 입력한 시급 그대로입니다.</li>
+      <li><b>연장근로 수당</b> — 통상시급 × 1.5배 × 연장근로 시간. 5인 미만 사업장은 1.0배입니다.</li>
+      <li><b>야간근로 가산</b> — 통상시급 × 0.5배 × 야간근로 시간(22:00~06:00). 기본 1.0배나 연장 1.5배에 얹는 가산분만 계산하므로, 연장·휴일 시간과 겹치면 두 칸에 함께 입력합니다. 5인 미만 사업장은 가산이 없습니다.</li>
+      <li><b>휴일근로 수당</b> — 8시간 이내는 통상시급 × 1.5배, 8시간을 넘은 시간은 통상시급 × 2.0배. 5인 미만 사업장은 모두 1.0배입니다.</li>
+      <li><b>합계</b> — 각 수당을 원 단위로 반올림해 더한 세전 금액입니다.</li>
+      <li><b>반영하지 않은 것</b> — 소득세·4대보험 공제, 주휴수당·연차수당, 근로계약이나 취업규칙의 상위 가산율, 포괄임금 약정의 유효성, 주 40시간 미만 근로자의 209시간 이외 기준 시간, 1주 12시간 연장 한도 초과 여부.</li>
+      <li><b>참고용</b> — 실제 수당은 근로계약서·취업규칙·급여명세서로 확인하고, 분쟁이 있으면 고용노동부 고객상담센터(1350)에 상담하세요. 이 계산기는 법률·노무 자문을 대체하지 않습니다.</li>
+    </ul>
+  </details>
+
+  <!-- AD SLOT : BOTTOM — 임시 숨김(2026-12-08). 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 하단 광고 슬롯</div>
+  </div>
+
+  <!-- 상호 연결 (하단) -->
+  <a class="crosslink" href="/weekly-holiday-calc/">
+    <span class="crosslink-ico">🕒</span>
+    <span class="crosslink-body">
+      <span class="crosslink-t">주휴수당·시급 실수령액도 같이 확인하세요</span>
+      <span class="crosslink-s">2026 최저임금 10,320원 · 주 15시간·개근 판별 · 3.3% vs 4대보험</span>
+    </span>
+    <span class="crosslink-go">›</span>
+  </a>
+
+  <footer>
+    <strong>2026년 근로기준법 제56조 기준 연장·야간·휴일근로 수당 참고용 계산기.</strong> 통상임금과 근로 시간은 근로계약·취업규칙·회사 규정에 따라 달라질 수 있으니, 실제 금액은 급여명세서와 고용노동부 안내로 확인해 주세요.
+    <div class="foot-brand">Awake Story · gangple.tistory.com</div>
+  </footer>
+</div>
+
+
+<script>
+(function(){
+  "use strict";
+
+  var MIN_WAGE = 10320;        // 2026년 최저임금 (고용노동부 고시 제2025-47호)
+  var MONTH_HOURS = 209;       // 주 40시간 + 유급주휴 8시간 기준 월 통상임금 산정 시간 수
+  var MAX_MONTH = 100000000;
+  var MAX_HOURLY = 1000000;
+  var MAX_HOURS = 200;
+  var MAX_HOL1 = 8;
+
+  var $ = function(id){ return document.getElementById(id); };
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function trim(n){ return (Math.round(n * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 }); }
+
+  var DEFAULTS = { ot: 10, night: 4, hol1: 8, hol2: 0, size: "ge5", payMode: "monthly", monthly: 3000000, hourly: 10320 };
+  var state = { ot: 10, night: 4, hol1: 8, hol2: 0, size: "ge5", payMode: "monthly", monthly: 3000000, hourly: 10320 };
+
+  function compute(){
+    var hourly = state.payMode === "monthly" ? Math.round(state.monthly / MONTH_HOURS) : Math.round(state.hourly);
+    var small = state.size === "lt5";
+    var otMul = small ? 1.0 : 1.5;
+    var nightMul = small ? 0 : 0.5;
+    var h1Mul = small ? 1.0 : 1.5;
+    var h2Mul = small ? 1.0 : 2.0;
+    var otPay = Math.round(hourly * otMul * state.ot);
+    var nightPay = Math.round(hourly * nightMul * state.night);
+    var h1Pay = Math.round(hourly * h1Mul * state.hol1);
+    var h2Pay = Math.round(hourly * h2Mul * state.hol2);
+    var total = otPay + nightPay + h1Pay + h2Pay;
+    var monthEq = state.payMode === "monthly" ? state.monthly : hourly * MONTH_HOURS;
+    var ratio = monthEq > 0 ? total / monthEq * 100 : 0;
+    var totalHours = state.ot + state.night + state.hol1 + state.hol2;
+    return {
+      hourly: hourly, small: small,
+      otMul: otMul, nightMul: nightMul, h1Mul: h1Mul, h2Mul: h2Mul,
+      otPay: otPay, nightPay: nightPay, h1Pay: h1Pay, h2Pay: h2Pay,
+      holPay: h1Pay + h2Pay, total: total, monthEq: monthEq, ratio: ratio,
+      totalHours: totalHours
+    };
+  }
+
+  function bdRow(o){
+    var cls = "bd-row" + (o.muted ? " off" : "") + (o.total ? " total" : "");
+    var tag = o.tag ? ' <span class="tag' + (o.hi ? " hi" : (o.blue ? " blue" : "")) + '">' + o.tag + '</span>' : '';
+    return '<li class="' + cls + '">' +
+      '<div class="bd-top">' +
+        '<span class="bd-name">' + o.name + tag + '</span>' +
+        '<span class="bd-amt">' + o.amount + '</span>' +
+      '</div>' +
+      '<p class="bd-desc">' + o.desc + '</p>' +
+      (typeof o.bar === "number" ? '<div class="bar"><span style="width:' + o.bar.toFixed(1) + '%"></span></div>' : '') +
+    '</li>';
+  }
+
+  function mulTxt(m){ return trim(m) + "배"; }
+
+  function render(){
+    var r = compute();
+    var msgEl = $("msg");
+
+    $("hourlyOut").value = won(r.hourly);
+    $("hoursSide").textContent = "총 " + trim(r.totalHours) + "시간 입력";
+
+    // ---- 1. 총액 블록 ----
+    $("totalNum").textContent = won(r.total);
+    $("totalSub").innerHTML = "연장 <b>" + trim(state.ot) + "h</b> · 야간 <b>" + trim(state.night) + "h</b> · 휴일 <b>" + trim(state.hol1 + state.hol2) + "h</b> · 통상시급 <b>" + won(r.hourly) + "원</b>";
+    var barW = Math.max(0, Math.min(100, r.ratio));
+    $("useBar").style.width = barW.toFixed(1) + "%";
+    $("meterLeft").textContent = "월 통상임금 " + won(r.monthEq) + "원 대비";
+    $("meterRight").textContent = "수당 비율 " + r.ratio.toFixed(1) + "%";
+
+    // ---- 안내 문구 ----
+    if(r.totalHours <= 0){
+      msgEl.className = "msg warn";
+      msgEl.innerHTML = "근로 시간이 모두 0시간이에요. 연장·야간·휴일 시간을 하나 이상 넣으면 예상 수당이 계산돼요.";
+    } else if(r.small){
+      msgEl.className = "msg warn";
+      msgEl.innerHTML = "5인 미만 사업장이에요. 근로기준법 제56조의 가산수당이 적용되지 않아 입력한 시간을 모두 <b>1.0배</b>로 계산했어요(야간 가산 없음). 최저임금과 주휴일은 그대로 적용돼요.";
+    } else {
+      msgEl.className = "msg good";
+      msgEl.innerHTML = "5인 이상 사업장이에요. 연장 " + trim(state.ot) + "시간(1.5배) · 야간 " + trim(state.night) + "시간(0.5배 가산) · 휴일 " + trim(state.hol1) + "시간(1.5배)" +
+        (state.hol2 > 0 ? " · 휴일 초과 " + trim(state.hol2) + "시간(2.0배)" : "") +
+        " 기준 세전 수당은 <b>" + won(r.total) + "원</b>이에요." +
+        (state.night > 0 && (state.ot > 0 || state.hol1 + state.hol2 > 0) ? " 밤에 한 연장·휴일근로라면 같은 시간을 두 칸에 함께 넣어야 2.0배가 돼요." : "");
+    }
+
+    // ---- 2. 상세 ----
+    $("detailSide").textContent = r.small ? "5인 미만 · 1.0배" : "5인 이상 · 1.5~2.0배";
+    $("stHourly").textContent = won(r.hourly);
+    $("stHourlyS").textContent = state.payMode === "monthly"
+      ? "월 " + won(state.monthly) + "원 ÷ 209시간"
+      : "입력한 통상시급";
+    $("stOt").textContent = won(r.otPay);
+    $("stOtS").textContent = trim(state.ot) + "시간 × " + mulTxt(r.otMul);
+    $("stNight").textContent = won(r.nightPay);
+    $("stNightS").textContent = r.small ? "5인 미만 · 가산 없음" : trim(state.night) + "시간 × 0.5배 가산";
+    $("stHoliday").textContent = won(r.holPay);
+    $("stHolidayS").textContent = "8시간 이내 " + trim(state.hol1) + " · 초과 " + trim(state.hol2);
+    $("hourlyOutNote").innerHTML = state.payMode === "monthly"
+      ? "월 통상임금 ÷ 209시간을 원 단위로 반올림했어요. 주 40시간 미만 근로자는 <b>(주 근무시간 + 주휴시간) × 4.345</b>로 시간 수를 바꿔 계산하세요."
+      : "입력한 통상시급을 그대로 적용했어요" + (r.hourly < MIN_WAGE ? " · <b>2026년 최저임금 10,320원 미만</b>이에요." : ". 1일 통상임금은 통상시급 × 8시간입니다.");
+
+    var bd = "";
+    bd += bdRow({
+      name: "통상시급",
+      tag: "기준",
+      blue: true,
+      amount: won(r.hourly) + "원",
+      desc: state.payMode === "monthly"
+        ? "월 통상임금 " + won(state.monthly) + "원 ÷ 209시간 (원 단위 반올림)"
+        : "입력한 통상시급" + (r.hourly < MIN_WAGE ? " · 2026년 최저임금 10,320원 미만" : "")
+    });
+    bd += bdRow({
+      name: "연장근로 수당",
+      tag: mulTxt(r.otMul),
+      hi: true,
+      amount: won(r.otPay) + "원",
+      muted: r.otPay === 0,
+      desc: r.otPay === 0
+        ? (state.ot > 0 ? "연장근로 시간이 0시간이에요" : "연장근로 없음")
+        : "통상시급 " + won(r.hourly) + "원 × " + mulTxt(r.otMul) + " × " + trim(state.ot) + "시간"
+    });
+    bd += bdRow({
+      name: "야간근로 가산",
+      tag: r.small ? "미적용" : "0.5배 가산",
+      amount: won(r.nightPay) + "원",
+      muted: r.nightPay === 0,
+      desc: r.small
+        ? "5인 미만 사업장은 야간근로 가산이 적용되지 않아요"
+        : (state.night > 0
+          ? "통상시급 " + won(r.hourly) + "원 × 0.5배 × " + trim(state.night) + "시간 · 연장·휴일 수당에 더하는 가산분"
+          : "야간근로 없음 (22:00~06:00)")
+    });
+    bd += bdRow({
+      name: "휴일근로 8시간 이내",
+      tag: mulTxt(r.h1Mul),
+      amount: won(r.h1Pay) + "원",
+      muted: r.h1Pay === 0,
+      desc: r.h1Pay === 0
+        ? "8시간 이내 휴일근로 없음"
+        : "통상시급 " + won(r.hourly) + "원 × " + mulTxt(r.h1Mul) + " × " + trim(state.hol1) + "시간"
+    });
+    bd += bdRow({
+      name: "휴일근로 8시간 초과",
+      tag: mulTxt(r.h2Mul),
+      hi: true,
+      amount: won(r.h2Pay) + "원",
+      muted: r.h2Pay === 0,
+      desc: r.h2Pay === 0
+        ? "8시간 초과 휴일근로 없음"
+        : "통상시급 " + won(r.hourly) + "원 × " + mulTxt(r.h2Mul) + " × " + trim(state.hol2) + "시간"
+    });
+    bd += bdRow({
+      name: "세전 예상 수당 합계",
+      tag: "합계",
+      hi: true,
+      amount: won(r.total) + "원",
+      desc: "연장 " + won(r.otPay) + " + 야간 " + won(r.nightPay) + " + 휴일 " + won(r.holPay) + " (소득세·4대보험 공제 전)",
+      total: true
+    });
+    $("breakdown").innerHTML = bd;
+
+    highlightRows(r.small);
+    $("tableNote").innerHTML = r.small
+      ? "5인 미만 사업장은 근로기준법 제56조가 적용되지 않아 <b>연장·야간·휴일 모두 1.0배</b>(야간 가산 없음)로 계산해요. 최저임금과 주휴일은 그대로 적용됩니다."
+      : "연장근로와 야간근로가 겹치면 <b>1.5배 + 0.5배 = 2.0배</b>, 휴일근로와 야간근로가 겹치면 <b>1.5배(또는 2.0배) + 0.5배</b>가 됩니다. 5인 미만 사업장은 제56조가 적용되지 않아 <b>1.0배</b>예요.";
+  }
+
+  function highlightRows(small){
+    document.querySelectorAll("#rateBody tr").forEach(function(tr){
+      var scope = tr.dataset.scope;
+      var on = small ? scope === "lt5" : scope === "ge5";
+      tr.classList.toggle("cur", on);
+    });
+    $("rowSide").textContent = small ? "5인 미만 · 1.0배 적용" : "5인 이상 가산 적용";
+  }
+
+  // ---------- chips ----------
+  function syncChips(key){
+    document.querySelectorAll('.chips[data-chips="' + key + '"] button[data-val]').forEach(function(ch){
+      ch.classList.toggle("on", Number(ch.dataset.val) === Number(state[key]));
+    });
+  }
+  function syncPayMode(){
+    document.querySelectorAll(".unit-toggle [data-pmode]").forEach(function(b){
+      b.setAttribute("aria-checked", b.dataset.pmode === state.payMode ? "true" : "false");
+    });
+    $("monthlyRow").hidden = state.payMode !== "monthly";
+    $("hourlyRow").hidden = state.payMode !== "hourly";
+    document.querySelectorAll('.chips[data-chips="monthly"], .chips[data-chips="hourly"]').forEach(function(box){
+      box.hidden = box.dataset.chips !== state.payMode;
+    });
+    $("wageSide").textContent = state.payMode === "monthly" ? "월 통상임금 기준" : "통상시급 기준";
+    $("wageNote").innerHTML = state.payMode === "monthly"
+      ? "월 통상임금은 <b>기본급 + 정기적·일률적 수당</b>이에요. 통상시급 = 월 통상임금 ÷ <b>209시간</b>(주 40시간 + 유급주휴 8시간 기준)으로 계산해요. 2026년 최저임금은 시간급 <b>10,320원</b>, 월 환산 <b>2,156,880원</b>입니다."
+      : "시급제라면 <b>통상시급</b>을 그대로 넣으세요. 2026년 최저임금은 시간급 <b>10,320원</b>이에요. 가산수당은 통상시급 × 가산 배수 × 시간으로 계산합니다.";
+  }
+  function syncSize(){
+    document.querySelectorAll(".seg [data-size]").forEach(function(b){
+      b.setAttribute("aria-checked", b.dataset.size === state.size ? "true" : "false");
+    });
+    $("sizeHint").textContent = state.size === "ge5" ? "가산수당 적용" : "가산수당 미적용";
+    $("sizeNote").innerHTML = state.size === "ge5"
+      ? "상시 5명 이상이면 근로기준법 제56조의 가산수당(1.5~2.0배)이 적용돼요. 상시 근로자 수는 <b>1개월 연인원 ÷ 가동일수</b>로 산정합니다."
+      : "5인 미만 사업장은 연장·야간·휴일 가산수당이 <b>적용되지 않아 1.0배</b>로 계산해요. 최저임금·휴게시간·주휴일은 그대로 적용됩니다.";
+  }
+
+  // ---------- hours inputs ----------
+  function bindHours(id, key, max){
+    $(id).addEventListener("input", function(){
+      if(this.value === ""){ state[key] = 0; syncChips(key); render(); return; }
+      var v = parseFloat(this.value);
+      if(isNaN(v) || v < 0) v = 0;
+      if(v > max){ v = max; this.value = String(v); }
+      state[key] = v;
+      syncChips(key);
+      render();
+    });
+  }
+  bindHours("ot", "ot", MAX_HOURS);
+  bindHours("night", "night", MAX_HOURS);
+  bindHours("hol1", "hol1", MAX_HOL1);
+  bindHours("hol2", "hol2", MAX_HOURS);
+
+  document.querySelectorAll(".seg [data-size]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.dataset.size === state.size) return;
+      state.size = btn.dataset.size;
+      syncSize();
+      render();
+    });
+  });
+
+  document.querySelectorAll(".unit-toggle [data-pmode]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var next = btn.dataset.pmode;
+      if(next === state.payMode) return;
+      state.payMode = next;
+      syncPayMode();
+      render();
+    });
+  });
+
+  $("monthly").addEventListener("input", function(){
+    var v = parseFloat(this.value);
+    if(isNaN(v) || v < 0) v = 0;
+    if(v > MAX_MONTH){ v = MAX_MONTH; this.value = String(v); }
+    state.monthly = v;
+    syncChips("monthly");
+    render();
+  });
+  $("hourly").addEventListener("input", function(){
+    var v = parseFloat(this.value);
+    if(isNaN(v) || v < 0) v = 0;
+    if(v > MAX_HOURLY){ v = MAX_HOURLY; this.value = String(v); }
+    state.hourly = v;
+    syncChips("hourly");
+    render();
+  });
+
+  document.querySelectorAll(".chips button[data-val]").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var box = ch.parentElement;
+      var key = box.dataset.chips;
+      var val = Number(ch.dataset.val);
+      if(key === "monthly"){ state.monthly = val; $("monthly").value = String(val); }
+      else if(key === "hourly"){ state.hourly = val; $("hourly").value = String(val); }
+      else if(key === "ot" || key === "night" || key === "hol1" || key === "hol2"){ state[key] = val; $(key).value = String(val); }
+      syncChips(key);
+      render();
+    });
+  });
+
+  $("reset").addEventListener("click", function(){
+    state = { ot: DEFAULTS.ot, night: DEFAULTS.night, hol1: DEFAULTS.hol1, hol2: DEFAULTS.hol2, size: DEFAULTS.size, payMode: DEFAULTS.payMode, monthly: DEFAULTS.monthly, hourly: DEFAULTS.hourly };
+    $("ot").value = String(state.ot);
+    $("night").value = String(state.night);
+    $("hol1").value = String(state.hol1);
+    $("hol2").value = String(state.hol2);
+    $("monthly").value = String(state.monthly);
+    $("hourly").value = String(state.hourly);
+    syncSize();
+    syncPayMode();
+    syncChips("monthly"); syncChips("hourly"); syncChips("ot"); syncChips("night"); syncChips("hol1"); syncChips("hol2");
+    render();
+  });
+
+  // init
+  $("ot").value = String(state.ot);
+  $("night").value = String(state.night);
+  $("hol1").value = String(state.hol1);
+  $("hol2").value = String(state.hol2);
+  $("monthly").value = String(state.monthly);
+  $("hourly").value = String(state.hourly);
+  syncSize();
+  syncPayMode();
+  syncChips("monthly"); syncChips("hourly"); syncChips("ot"); syncChips("night"); syncChips("hol1"); syncChips("hol2");
+  render();
+})();
+</script>
+
+</body>
+</html>

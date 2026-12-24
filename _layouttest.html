@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>375px layout test</title>
+<style>html,body{margin:0;padding:0;background:#fff}iframe{width:375px;height:812px;border:1px solid #ccc;display:block}</style></head>
+<body><iframe id="f" src="/brokerage-fee-calc/"></iframe>
+<script>
+window.__RESULT = null;
+var f = document.getElementById('f');
+f.addEventListener('load', function(){ setTimeout(run, 700); });
+function run(){
+  var w = f.contentWindow, d = f.contentDocument;
+  function measure(tag){
+    var de = d.documentElement, cw = de.clientWidth, bad = [];
+    d.querySelectorAll('body *').forEach(function(el){
+      var cs = w.getComputedStyle(el);
+      if (cs.position === 'fixed') return;
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      if (r.right > cw + 1 || r.left < -1) {
+        bad.push(el.tagName + '.' + (el.className || '').toString().slice(0, 40) + '#' + el.id + ' L' + Math.round(r.left) + ' R' + Math.round(r.right));
+      }
+    });
+    return { tag: tag, sw: de.scrollWidth, cw: cw, bodySw: d.body.scrollWidth, badCount: bad.length, bad: bad.slice(0, 10),
+             total: d.getElementById('totalNum').textContent, amount: d.getElementById('amountOut').value,
+             msg: d.getElementById('msg').textContent.slice(0, 140) };
+  }
+  function click(sel){ d.querySelector(sel).click(); }
+  function setv(id, v){ var el = d.getElementById(id); el.value = v; el.dispatchEvent(new w.Event('input', { bubbles: true })); }
+  var out = [];
+  out.push(measure('default house sale 6억'));
+  click('[data-deal="jeonse"]'); setv('deposit', '30000'); out.push(measure('house jeonse 3억'));
+  click('[data-deal="monthly"]'); setv('deposit', '1000'); setv('monthly', '30'); out.push(measure('house monthly 1000/30 (70배)'));
+  setv('monthly', '50'); out.push(measure('house monthly 1000/50 (100배)'));
+  click('[data-deal="sale"]'); click('[data-asset="officetel"]'); setv('price', '30000'); out.push(measure('officetel sale 3억'));
+  click('[data-asset="other"]'); setv('price', '100000'); out.push(measure('other sale 10억'));
+  click('[data-asset="house"]'); setv('price', '4800'); out.push(measure('house sale 4800 (한도캡)'));
+  click('[data-vat="simple"]'); out.push(measure('house sale 4800 간이 4%'));
+  click('[data-vat="none"]'); out.push(measure('house sale 4800 부가세 없음'));
+  click('[data-vat="general"]'); setv('price', '150000'); out.push(measure('house sale 15억'));
+  setv('price', ''); out.push(measure('empty'));
+  d.getElementById('reset').click(); out.push(measure('after reset'));
+  window.__RESULT = out;
+}
+</script>
+</body></html>

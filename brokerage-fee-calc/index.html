@@ -947,6 +947,13 @@
                      rows: [ { label: "매매·교환·임대차 등", rate: 0.009, cap: null } ], within: true }
   };
 
+  var TABLE_SHORT = {
+    "house-sale": "시행규칙 별표 1 주택 매매·교환",
+    "house-lease": "시행규칙 별표 1 주택 임대차 등",
+    "officetel": "시행규칙 별표 2 오피스텔",
+    "other": "시행규칙 제20조 제4항 제2호"
+  };
+
   var $ = function(id){ return document.getElementById(id); };
   function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
   function pctTxt(rate){ return (Math.round(rate * 1000) / 10).toFixed(1); }
@@ -980,8 +987,8 @@
       return { rate: rows[i].rate, cap: rows[i].cap, tier: rows[i].label, table: table, idx: i };
     }
     if(asset === "officetel"){
-      if(deal === "sale"){ return { rate: 0.005, cap: null, tier: "별표 2 · 매매·교환", table: "officetel", idx: 0 }; }
-      return { rate: 0.004, cap: null, tier: "별표 2 · 임대차 등", table: "officetel", idx: 1 };
+      if(deal === "sale"){ return { rate: 0.005, cap: null, tier: "매매·교환", table: "officetel", idx: 0 }; }
+      return { rate: 0.004, cap: null, tier: "임대차 등", table: "officetel", idx: 1 };
     }
     return { rate: 0.009, cap: null, tier: "0.9% 이내 협의", table: "other", idx: 0 };
   }
@@ -1164,7 +1171,7 @@
       tag: "법정 상한",
       blue: true,
       amount: pct + "%",
-      desc: TABLE_META[r.table].title.replace(" (공인중개사법 시행규칙", " (").replace(" (시행규칙", " (") + " · " + r.tier
+      desc: TABLE_SHORT[r.table] + " · " + r.tier
     });
     bd += bdRow({
       name: "산출 중개보수",

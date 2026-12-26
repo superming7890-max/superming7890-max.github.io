@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>375px layout test — gift-tax-calc</title>
+<style>
+  body{margin:0;background:#e9edf3;font-family:system-ui,sans-serif}
+  #wrap{width:375px;margin:0;background:#fff}
+  iframe{display:block;width:375px;height:812px;border:0}
+  #out{width:375px;font-size:11px;white-space:pre-wrap;background:#fff;color:#111;padding:8px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="f" src="/gift-tax-calc/"></iframe></div>
+<pre id="out">loading…</pre>
+<script>
+const STATES = [
+  { name: "기본 성인 1억", rel: "asc_adult", amount: 100000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "4,850,000", due: "2027년 3월 31일 (수)" },
+  { name: "성인 2억", rel: "asc_adult", amount: 200000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "19,400,000" },
+  { name: "성인 2억+혼인", rel: "asc_adult", amount: 200000000, prior: 0, marriage: true, date: "2026-12-26", credit: true, expect: "4,850,000" },
+  { name: "성인 1.5억+혼인", rel: "asc_adult", amount: 150000000, prior: 0, marriage: true, date: "2026-12-26", credit: true, expect: "0" },
+  { name: "배우자 6억", rel: "spouse", amount: 600000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "0" },
+  { name: "배우자 7억", rel: "spouse", amount: 700000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "9,700,000" },
+  { name: "미성년 3천만", rel: "asc_minor", amount: 30000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "970,000" },
+  { name: "미성년 1.5억+혼인", rel: "asc_minor", amount: 150000000, prior: 0, marriage: true, date: "2026-12-26", credit: true, expect: "2,910,000" },
+  { name: "직계비속 1억", rel: "desc", amount: 100000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "4,850,000" },
+  { name: "기타친족 2천만", rel: "other", amount: 20000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "970,000" },
+  { name: "사전 3천만+1억", rel: "asc_adult", amount: 100000000, prior: 30000000, marriage: false, date: "2026-12-26", credit: true, expect: "7,760,000" },
+  { name: "사전 8천만+1억", rel: "asc_adult", amount: 100000000, prior: 80000000, marriage: false, date: "2026-12-26", credit: true, expect: "15,520,000" },
+  { name: "5.5억 성인", rel: "asc_adult", amount: 550000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "87,300,000" },
+  { name: "10.5억 성인", rel: "asc_adult", amount: 1050000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "232,800,000" },
+  { name: "30.5억 성인", rel: "asc_adult", amount: 3050000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "1,008,800,000" },
+  { name: "50.5억 성인", rel: "asc_adult", amount: 5050000000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "1,978,800,000" },
+  { name: "신고공제 off 2억", rel: "asc_adult", amount: 200000000, prior: 0, marriage: false, date: "2026-12-26", credit: false, expect: "20,000,000" },
+  { name: "과세최저한 5,040만", rel: "asc_adult", amount: 50400000, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "0" },
+  { name: "금액 0", rel: "asc_adult", amount: 0, prior: 0, marriage: false, date: "2026-12-26", credit: true, expect: "0" },
+  { name: "11월 증여 (기한 조정)", rel: "asc_adult", amount: 100000000, prior: 0, marriage: false, date: "2026-11-10", credit: true, expect: "4,850,000", due: "2027년 3월 2일 (화)" },
+  { name: "초기화", reset: true, expect: "4,850,000" }
+];
+
+const f = document.getElementById("f");
+const out = document.getElementById("out");
+const q = new URLSearchParams(location.search);
+const only = q.get("s");
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function apply(d, s) {
+  const fire = (el, v) => { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); };
+  d.getElementById("reset").click();
+  if (s.reset) return;
+  d.querySelector('.seg [data-rel="' + s.rel + '"]').click();
+  fire(d.getElementById("amount"), String(s.amount));
+  fire(d.getElementById("prior"), String(s.prior));
+  const mar = d.getElementById("marriage");
+  if (mar.checked !== !!s.marriage) { mar.checked = !!s.marriage; mar.dispatchEvent(new Event("change", { bubbles: true })); }
+  const cr = d.getElementById("filingCredit");
+  if (cr.checked !== !!s.credit) { cr.checked = !!s.credit; cr.dispatchEvent(new Event("change", { bubbles: true })); }
+  const gd = d.getElementById("giftDate");
+  gd.value = s.date;
+  gd.dispatchEvent(new Event("input", { bubbles: true }));
+  gd.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function measure(d) {
+  const de = d.documentElement;
+  const cw = de.clientWidth;
+  const sw = de.scrollWidth;
+  const over = [];
+  d.querySelectorAll("body *").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && (r.right > cw + 0.5 || r.left < -0.5)) {
+      over.push((el.tagName.toLowerCase()) + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : "") + " [" + Math.round(r.left) + "," + Math.round(r.right) + "]");
+    }
+  });
+  return { cw, sw, over: over.slice(0, 8), overCount: over.length, bodyScroll: d.body.scrollWidth };
+}
+
+f.addEventListener("load", async () => {
+  const d = f.contentDocument;
+  const w = f.contentWindow;
+  if (only !== null) {
+    const s = STATES[Number(only)];
+    await apply(d, s);
+    await sleep(250);
+    out.textContent = "state " + only + " · " + s.name + " · total " + d.getElementById("totalNum").textContent + " · due " + d.getElementById("dueDate").textContent + " · over " + measure(d).overCount + " · scrollW " + measure(d).sw + " clientW " + measure(d).cw;
+    return;
+  }
+  const lines = [];
+  let fails = 0;
+  for (const s of STATES) {
+    await apply(d, s);
+    await sleep(180);
+    const m = measure(d);
+    const total = d.getElementById("totalNum").textContent;
+    const dueTxt = d.getElementById("dueDate").textContent;
+    const dueOk = !s.due || dueTxt === s.due;
+    const ok = m.sw <= m.cw && m.overCount === 0 && total === s.expect && dueOk;
+    if (!ok) fails++;
+    lines.push((ok ? "PASS" : "FAIL") + " [" + s.name + "] total=" + total + " (expect " + s.expect + ")" + (s.due ? " due=" + dueTxt + (dueOk ? "" : " (expect " + s.due + ")") : "") + " clientW=" + m.cw + " scrollW=" + m.sw + " over=" + m.overCount + (m.overCount ? " :: " + m.over.join(" | ") : ""));
+  }
+  lines.push("iframe innerWidth=" + w.innerWidth + " docEl.clientWidth=" + d.documentElement.clientWidth + " · " + STATES.length + " states · fails=" + fails);
+  out.textContent = lines.join("\n");
+  window.__layoutDone = true;
+  window.__layoutFails = fails;
+});
+</script>
+</body>
+</html>

@@ -1136,7 +1136,7 @@
     if(ev){
       msgEl.className = "msg good";
       msgEl.innerHTML = "전기차는 배기량·차령과 관계없이 본세 <b>100,000원</b> + 지방교육세 <b>30,000원</b> = 연 <b>130,000원</b> 정액이에요. " +
-        (r.month === 0 ? "1월에 연납하면 <b>5,947원</b>을 아낄 수 있어요." : monthName(r.month) + "에는 <b>" + won(r.save) + "원</b>을 아껴 <b>" + won(r.finalPay) + "원</b>에 내요.");
+        (r.month === 0 ? "1월에 연납하면 <b>5,947원</b>을 아낄 수 있어요." : monthName(r.month) + "이면 <b>" + won(r.save) + "원</b>을 아껴 <b>" + won(r.finalPay) + "원</b>에 내요.");
     } else if(r.month === 0){
       msgEl.className = "msg";
       msgEl.innerHTML = "연납하지 않으면 6월(제1기분)과 12월(제2기분)에 <b>" + won(r.half) + "원</b>씩 나눠 내요. 1월에 연납하면 <b>" + won(r.rows[0].save) + "원</b>을 아낄 수 있어요.";
@@ -1145,7 +1145,7 @@
       msgEl.innerHTML = "차령 " + r.age + "년차는 경감이 없어요. 연세액 <b>" + won(r.annualTotal) + "원</b>(본세 " + won(r.baseTax) + "원 + 지방교육세 " + won(r.eduTax) + "원)에서 " + monthName(r.month) + " 공제 <b>" + won(r.save) + "원</b>을 빼 <b>" + won(r.finalPay) + "원</b>이에요. 3년차부터는 연 5%씩 경감돼요.";
     } else {
       msgEl.className = "msg good";
-      msgEl.innerHTML = "차령 " + r.age + "년차 경감 <b>" + pct(r.discRate) + "</b>을 반영한 본세 <b>" + won(r.baseTax) + "원</b> + 지방교육세 <b>" + won(r.eduTax) + "원</b> = 연세액 <b>" + won(r.annualTotal) + "원</b>, " + monthName(r.month) + " 공제 <b>" + won(r.save) + "원</b>을 빼면 최종 <b>" + won(r.finalPay) + "원</b>이에요.";
+      msgEl.innerHTML = "차령 " + r.age + "년차 경감 <b>" + pct(r.discRate) + "</b>를 반영한 본세 <b>"  + won(r.baseTax) + "원</b> + 지방교육세 <b>" + won(r.eduTax) + "원</b> = 연세액 <b>" + won(r.annualTotal) + "원</b>, " + monthName(r.month) + " 공제 <b>" + won(r.save) + "원</b>을 빼면 최종 <b>" + won(r.finalPay) + "원</b>이에요.";
     }
 
     // ---- 2. 상세 지표 ----

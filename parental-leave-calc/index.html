@@ -1011,15 +1011,14 @@
   function badgeFor(r){
     if(r.type === "general"){
       var d = r.total66 - r.totalGeneral;
-      if(d > 0) return { cls: "saved-badge", html: "💡 6+6 부모함께라면 <b>+" + won(d) + "원</b> (생후 18개월 이내·부모 모두 사용 시)" };
-      return { cls: "saved-badge off", html: "6+6 부모함께와 금액 차이 없음 · 통상임금이 낮아 상한 차이가 없어요" };
+      if(d > 0) return { cls: "saved-badge", html: "💡 6+6 부모함께라면 <b>+" + won(d) + "원</b>" };
+      return { cls: "saved-badge off", html: "6+6 부모함께와 금액 차이 없음" };
     }
     var diff = r.total - r.totalGeneral;
     if(diff > 0){
-      var extra = r.type === "single" ? " (한부모 첫 3개월 상한 300만 원)" : " (6+6 첫 6개월 상한 250→450만 원)";
-      return { cls: "saved-badge", html: "💰 일반 육아휴직보다 <b>+" + won(diff) + "원</b> 더 받아요" + extra };
+      return { cls: "saved-badge", html: "💰 일반 육아휴직보다 <b>+" + won(diff) + "원</b>" };
     }
-    return { cls: "saved-badge off", html: "일반 육아휴직과 금액 차이 없음 · 통상임금이 낮아 상한 차이가 없어요" };
+    return { cls: "saved-badge off", html: "일반 육아휴직과 금액 차이 없음" };
   }
 
   function renderTable(r){

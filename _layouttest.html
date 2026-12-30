@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>layouttest 375 — parental-leave-calc + weekly-holiday-calc</title>
+<style>body{font-family:monospace;font-size:12px;margin:8px} pre{white-space:pre-wrap;word-break:break-all} iframe{width:375px;height:800px;border:1px solid #999}</style>
+</head>
+<body>
+<h1>375px layout test — /parental-leave-calc/ + /weekly-holiday-calc/</h1>
+<iframe id="f1" src="/parental-leave-calc/?lt=1"></iframe>
+<iframe id="f2" src="/weekly-holiday-calc/?lt=1"></iframe>
+<pre id="out">running...</pre>
+<script>
+window.addEventListener("load", function(){
+  var done = 0;
+  function ready(){ done++; if(done === 2) setTimeout(run, 500); }
+  var f1 = document.getElementById("f1"), f2 = document.getElementById("f2");
+  if(f1.contentDocument && f1.contentDocument.readyState === "complete" && f1.contentWindow.__plcCalc) ready(); else f1.addEventListener("load", ready);
+  if(f2.contentDocument && f2.contentDocument.readyState === "complete" && f2.contentDocument.getElementById("totalNum")) ready(); else f2.addEventListener("load", ready);
+  setTimeout(function(){ if(done < 2){ done = 2; run(); } }, 5000);
+
+  function runner(frame){
+    var w = frame.contentWindow, d = frame.contentDocument;
+    var doc = d.documentElement;
+    var g = function(id){ return d.getElementById(id); };
+    function setV(id, v){ var el = g(id); el.value = v; el.dispatchEvent(new w.Event("input", {bubbles:true})); }
+    function click(sel){ var b = d.querySelector(sel); if(!b) throw new Error("no " + sel); b.click(); }
+    return { w:w, d:d, doc:doc, g:g, setV:setV, click:click };
+  }
+
+  function run(){
+    var res = [], pass = 0, fail = 0, fails = [];
+    function measure(ctx, label, expTotal, extra){
+      var d = ctx.d, doc = ctx.doc;
+      var cw = doc.clientWidth, sw = doc.scrollWidth, bsw = d.body.scrollWidth;
+      var over = [];
+      d.querySelectorAll("body *").forEach(function(el){
+        if(el.closest("[hidden]")) return;
+        var r = el.getBoundingClientRect();
+        if(r.width > 0 && r.right > cw + 0.5) over.push(el.tagName + "#" + (el.id || "") + "." + String(el.className || "").slice(0, 20));
+      });
+      var total = ctx.g("totalNum").textContent;
+      var ok = (sw <= cw) && (bsw <= cw) && over.length === 0;
+      if(expTotal !== undefined && total !== expTotal){ ok = false; fails.push(label + " total=" + total + " exp=" + expTotal); }
+      if(extra && !extra()){ ok = false; fails.push(label + " extra check failed"); }
+      if(ok) pass++; else { fail++; if(sw > cw || bsw > cw || over.length) fails.push(label + " overflow cw=" + cw + " sw=" + sw + " bsw=" + bsw + " over=" + over.slice(0,3).join(",")); }
+      res.push(label + " | cw=" + cw + " sw=" + sw + " bsw=" + bsw + " over=" + over.length + " | total=" + total + " | " + (ok ? "PASS" : "FAIL"));
+    }
+
+    try {
+      // ===== 1) parental-leave-calc =====
+      var p = runner(f1);
+      res.push("F1 iframe width=" + f1.getBoundingClientRect().width + " clientWidth=" + p.doc.clientWidth + " innerWidth=" + p.w.innerWidth);
+      measure(p, "P00 default general 350만 12개월", "23,100,000", function(){
+        return p.g("cmpBadge").textContent.indexOf("+5,000,000원") >= 0 && p.d.querySelectorAll("#monthBody tr").length === 18;
+      });
+      p.click('.chips[data-chips="wage"] button[data-val="1500000"]');
+      measure(p, "P01 150만 general 12개월", "16,200,000");
+      p.click('.chips[data-chips="wage"] button[data-val="3000000"]');
+      measure(p, "P02 300만 general 12개월", "23,100,000");
+      p.click('.chips[data-chips="wage"] button[data-val="4000000"]');
+      measure(p, "P03 400만 general 12개월", "23,100,000");
+      p.click('.chips[data-chips="wage"] button[data-val="3500000"]');
+      p.setV("wage", "600000");
+      measure(p, "P04 60만 general 12개월 (하한)", "8,400,000", function(){
+        return p.g("totalSub").textContent.indexOf("하한 70만 원 적용 12개월") >= 0;
+      });
+      // 60만: 1~3개월 700,000×3=2,100,000 ; 4~6개월 min(600,000,2,000,000)=600,000 <70만 → 700,000×3=2,100,000 ; 7~12: 480,000<70만 → 700,000×6=4,200,000 → total 8,400,000
+      p.click('.chips[data-chips="wage"] button[data-val="3500000"]');
+      p.click('.seg [data-type="joint66"]');
+      measure(p, "P05 6+6 350만 12개월", "28,100,000", function(){
+        return p.g("cmpBadge").textContent.indexOf("+5,000,000원") >= 0;
+      });
+      p.click('.chips[data-chips="wage"] button[data-val="4000000"]');
+      measure(p, "P06 6+6 400만 12개월", "29,100,000");
+      p.click('.seg [data-type="single"]');
+      measure(p, "P07 한부모 400만 12개월", "24,600,000");
+      p.click('.chips[data-chips="wage"] button[data-val="3500000"]');
+      measure(p, "P08 한부모 350만 12개월", "24,600,000");
+      p.click('.chips[data-chips="months"] button[data-val="18"]');
+      measure(p, "P09 한부모 350만 18개월", "34,200,000");
+      p.click('.seg [data-type="general"]');
+      measure(p, "P10 general 350만 18개월", "32,700,000", function(){
+        return p.g("longNote").hidden === false;
+      });
+      p.click('.chips[data-chips="months"] button[data-val="3"]');
+      measure(p, "P11 general 350만 3개월", "7,500,000", function(){
+        return p.g("longNote").hidden === true;
+      });
+      p.click('.chips[data-chips="months"] button[data-val="6"]');
+      measure(p, "P12 general 350만 6개월", "13,500,000");
+      p.click('.chips[data-chips="months"] button[data-val="9"]');
+      measure(p, "P13 general 350만 9개월", "18,300,000");
+      p.setV("months", "15");
+      measure(p, "P14 general 350만 15개월", "27,900,000", function(){
+        return p.g("longNote").hidden === false;
+      });
+      p.click('.seg [data-type="joint66"]');
+      measure(p, "P15 6+6 350만 15개월", "32,900,000");
+      p.click('.seg [data-type="single"]');
+      measure(p, "P16 한부모 350만 15개월", "29,400,000");
+      p.click('.chips[data-chips="months"] button[data-val="12"]');
+      p.click('.seg [data-type="joint66"]');
+      p.setV("wage", "4500000");
+      measure(p, "P17 6+6 450만 12개월", "29,600,000");
+      p.click('.chips[data-chips="months"] button[data-val="6"]');
+      measure(p, "P18 6+6 450만 6개월", "20,000,000");
+      p.click('.chips[data-chips="months"] button[data-val="12"]');
+      p.setV("wage", "1500000");
+      measure(p, "P19 6+6 150만 12개월", "16,200,000", function(){
+        return p.g("cmpBadge").className.indexOf("off") >= 0;
+      });
+      p.setV("wage", "");
+      measure(p, "P20 wage empty", "0");
+      p.g("reset").click();
+      measure(p, "P21 reset", "23,100,000", function(){
+        return p.d.querySelector('.seg [data-type="general"]').getAttribute("aria-checked") === "true" && p.g("longNote").hidden === true;
+      });
+      p.setV("wage", "99999999999");
+      measure(p, "P22 wage max clamp", "23,100,000");
+      p.g("reset").click();
+      var cur = p.d.querySelectorAll("#monthBody td.cur").length;
+      var mut = p.d.querySelectorAll("#monthBody td.mut").length;
+      res.push("P table: cur td=" + cur + " mut td=" + mut + " tfoot=" + p.g("monthTotal").textContent + " noteLen=" + p.g("monthNote").textContent.length);
+      if(cur === 48 && mut === 24 && p.g("monthTotal").textContent === "23,100,000원") pass++; else { fail++; fails.push("parental table highlight wrong cur=" + cur + " mut=" + mut); }
+
+      // ===== 2) weekly-holiday-calc =====
+      var q = runner(f2);
+      res.push("F2 iframe width=" + f2.getBoundingClientRect().width + " clientWidth=" + q.doc.clientWidth + " innerWidth=" + q.w.innerWidth);
+      measure(q, "W00 default 10,700원 40시간", "2,231,592", function(){
+        return q.g("wageSide").textContent === "2027년 최저임금 적용 중" && q.g("stHoliday").textContent === "85,600";
+      });
+      q.click('.chips[data-chips="wage"] button[data-val="12000"]');
+      q.click('.chips[data-chips="daily"] button[data-val="6"]');
+      measure(q, "W01 12,000원 6시간×5일", "1,877,040", function(){
+        return q.g("stHoliday").textContent === "72,000";
+      });
+      q.click('.chips[data-chips="daily"] button[data-val="4"]');
+      q.click('.chips[data-chips="days"] button[data-val="3"]');
+      measure(q, "W02 12,000원 4시간×3일(12h)", "625,680");
+      q.click('.chips[data-chips="wage"] button[data-val="10700"]');
+      measure(q, "W03 10,700원 4시간×3일(12h)", "557,898", function(){
+        return q.g("stHoliday").textContent === "0";
+      });
+      q.click('.chips[data-chips="days"] button[data-val="5"]');
+      measure(q, "W04 10,700원 4시간×5일(20h)", "1,115,796");
+      q.click('.chips[data-chips="daily"] button[data-val="8"]');
+      measure(q, "W05 10,700원 8시간×5일", "2,231,592");
+      q.setV("wage", "10000");
+      measure(q, "W06 최저임금 미만 경고", "2,085,600", function(){
+        return q.g("msg").className.indexOf("warn") >= 0 && q.g("wageSide").textContent === "최저임금 미만";
+      });
+      q.g("reset").click();
+      measure(q, "W07 reset", "2,231,592", function(){
+        return q.g("wage").value === "10700";
+      });
+      var link = q.d.querySelector('.tart-links a[href="/parental-leave-calc/"]');
+      res.push("W cross links: parental=" + (link ? "yes" : "no") + " blog125=" + (q.d.querySelector('.tart-links a[href="https://gangple.tistory.com/125"]') ? "yes" : "no"));
+      if(link) pass++; else { fail++; fails.push("weekly crosslink missing"); }
+    } catch(e){
+      fail++; fails.push("EXCEPTION: " + (e && e.message ? e.message : String(e)));
+    }
+
+    document.getElementById("out").textContent = "PASS " + pass + " / FAIL " + fail + "\n" + fails.join("\n") + "\n---\n" + res.join("\n");
+  }
+});
+</script>
+</body>
+</html>

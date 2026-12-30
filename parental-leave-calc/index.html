@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google AdSense: 사이트 소유권 확인 + 광고 스크립트 (2026-12-08) -->
+<meta name="google-adsense-account" content="ca-pub-1515682808208222">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1515682808208222" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E6BFF">
+<title>2027 육아휴직 급여·6+6 부모육아휴직 1분 계산기 — 구간별 상한·한부모·총액 계산</title>
+<meta name="description" content="월 통상임금과 사용 기간(1~18개월), 유형(일반·6+6 부모함께·한부모)만 고르면 2027년 육아휴직 급여를 바로 계산합니다. 일반 1~3개월 통상임금 100%(상한 250만 원)·4~6개월 100%(상한 200만 원)·7개월 이후 80%(상한 160만 원), 6+6 부모육아휴직제 첫 6개월 상한 250~450만 원, 한부모 첫 3개월 상한 300만 원, 모든 구간 하한 70만 원, 사후지급금 폐지(2025년~ 매달 전액 지급) 기준입니다.">
+<link rel="canonical" href="https://superming7890-max.github.io/parental-leave-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Awake Story Tools">
+<meta property="og:title" content="2027 육아휴직 급여·6+6 부모육아휴직 1분 계산기 — 구간별 상한·한부모·총액 계산">
+<meta property="og:description" content="통상임금 350만 원으로 일반 육아휴직 12개월이면 총 2,310만 원(월 평균 192만 5천 원). 6+6 부모함께면 첫 6개월 상한이 250만→450만 원으로 올라 총액이 달라집니다.">
+<meta property="og:url" content="https://superming7890-max.github.io/parental-leave-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%91%B6</text></svg>">
+<style>
+  :root{
+    --blue:#2E6BFF; --blue-d:#1B4FD8; --blue-soft:#EDF3FF;
+    --mint:#08C79B; --mint-soft:#E6FBF5; --mint-d:#079E7B;
+    --amber:#FF9F1C; --amber-soft:#FFF6E8;
+    --ink:#0F1724; --ink-2:#333D4B; --sub:#6B7684; --sub-2:#98A2B3;
+    --line:#EAEDF2; --bg:#F3F6FA; --white:#fff;
+    --radius:22px;
+    --shadow:0 6px 24px rgba(15,23,36,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, #E7EEFF 0%, rgba(231,238,255,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  .app{max-width:390px;margin:0 auto;padding:0 0 40px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#1B4FD8 0%,#2E6BFF 42%,#08C79B 128%);
+    color:#fff;padding:22px 20px 26px;border-radius:0 0 30px 30px;
+    box-shadow:0 12px 30px rgba(46,107,255,.22);
+  }
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero:before{width:220px;height:220px;right:-90px;top:-110px;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 70%)}
+  .hero:after{width:180px;height:180px;left:-70px;bottom:-110px;background:radial-gradient(circle,rgba(0,255,209,.32),rgba(0,255,209,0) 70%)}
+  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;opacity:.95;color:#fff;text-decoration:none}
+  .brand-dot{width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px}
+  .year-badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(4px);flex:none}
+  .hero h1{position:relative;margin:14px 0 0;font-size:25px;line-height:1.3;font-weight:800;letter-spacing:-.035em}
+  .hero h1 em{font-style:normal;color:#C9FFEE}
+  .hero p{position:relative;margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.9);max-width:320px}
+  .hero-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .hero-meta span{font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+
+  /* ---------- CROSS LINK ---------- */
+  .crosslink{
+    display:flex;align-items:center;gap:11px;margin:14px 16px 0;padding:13px 14px;
+    border-radius:18px;background:linear-gradient(135deg,#EDF3FF 0%,#E6FBF5 100%);
+    border:1px solid #D8E4FF;text-decoration:none;color:inherit;
+  }
+  .crosslink:active{opacity:.85}
+  .crosslink-ico{flex:none;width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 8px rgba(46,107,255,.12)}
+  .crosslink-body{flex:1;min-width:0}
+  .crosslink-t{display:block;font-size:12.8px;font-weight:800;color:var(--blue-d);letter-spacing:-.02em}
+  .crosslink-s{display:block;font-size:10.8px;color:#5B7391;margin-top:2px;line-height:1.4}
+  .crosslink-go{flex:none;font-size:16px;color:#8FA9D6}
+
+  /* ---------- CARD ---------- */
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 16px 14px;padding:20px 18px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .card-head h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:7px}
+  .card-head h2 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:800}
+  .card-head .side{font-size:11.5px;font-weight:600;color:var(--sub-2);flex:none;text-align:right}
+
+  /* ---------- FIELDS ---------- */
+  .field{padding:14px 0;border-top:1px solid var(--line)}
+  .field:first-of-type{border-top:0;padding-top:0}
+  .field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .field-label .lbl{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  .field-label .lbl i{font-style:normal;color:var(--blue);font-weight:800;margin-right:4px;font-size:12px}
+  .field-label .hint{font-size:11px;color:var(--sub-2);font-weight:600;white-space:nowrap}
+  .field-note{margin:8px 0 0;font-size:11px;line-height:1.45;color:var(--sub-2)}
+  .field-note b{color:#5A6472;font-weight:700}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg.three{grid-template-columns:repeat(3,1fr);gap:6px}
+  .seg button{
+    appearance:none;font-family:inherit;cursor:pointer;
+    padding:11px 8px;border-radius:14px;border:1.5px solid var(--line);background:#FBFCFE;
+    font-size:12.3px;font-weight:700;color:#5A6472;letter-spacing:-.02em;line-height:1.35;
+    transition:border-color .15s,background .15s,color .15s,transform .06s;
+  }
+  .seg.three button{padding:10px 3px;font-size:11.2px;border-radius:12px;line-height:1.3}
+  .seg button:active{transform:scale(.985)}
+  .seg button[aria-checked="true"]{
+    border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d);
+    box-shadow:inset 0 0 0 1px rgba(46,107,255,.14);
+  }
+  .seg button[aria-checked="true"]:after{content:" ✓";font-size:10.5px}
+
+  .input-row{display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;transition:border-color .15s,background .15s}
+  .input-row:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(46,107,255,.1)}
+  .input-row input{
+    flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;font-family:inherit;
+    font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em;text-align:right;padding:0;
+    -moz-appearance:textfield;
+  }
+  .input-row input::-webkit-outer-spin-button,
+  .input-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .input-row input::placeholder{color:#C0C8D4;font-weight:700}
+  .input-row .unit{font-size:12.5px;font-weight:700;color:var(--sub);flex:none}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{
+    appearance:none;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#6A7484;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;line-height:1;
+    transition:all .13s;
+  }
+  .chips button:hover{border-color:#CBD5E4;color:#3B4B60}
+  .chips button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d)}
+
+  .privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:11px;color:var(--sub-2);font-weight:600}
+
+  /* ---------- TOTAL BLOCK ---------- */
+  .result-card{padding:16px 16px 14px}
+  .total-block{
+    position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;
+    background:linear-gradient(140deg,#1B2B55 0%,#2350C8 55%,#2E6BFF 100%);
+    color:#fff;box-shadow:0 10px 24px rgba(27,43,85,.22);
+  }
+  .total-block:after{content:"";position:absolute;width:170px;height:170px;right:-70px;bottom:-95px;border-radius:50%;background:radial-gradient(circle,rgba(8,199,155,.5),rgba(8,199,155,0) 70%)}
+  .total-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .total-top .t{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:-.01em}
+  .reset{
+    appearance:none;font-family:inherit;cursor:pointer;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.92);
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;flex:none;
+  }
+  .reset:hover{background:rgba(255,255,255,.22)}
+  .total-num{position:relative;display:flex;align-items:baseline;gap:4px;margin-top:6px}
+  .total-num strong{font-size:31px;line-height:1.1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .total-num .won{font-size:15px;font-weight:700;color:rgba(255,255,255,.9)}
+  .total-sub{position:relative;margin:7px 0 0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.74)}
+  .total-sub b{color:#fff;font-weight:700}
+  .saved-badge{
+    position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 11px;border-radius:999px;
+    background:rgba(8,199,155,.26);border:1px solid rgba(127,255,228,.5);
+    font-size:11px;font-weight:800;color:#D9FFF4;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+    line-height:1.4;
+  }
+  .saved-badge b{color:#fff;font-weight:800}
+  .saved-badge.off{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.78)}
+  .meter{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+  .meter span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7FFFE4,#08C79B);transition:width .35s ease}
+  .meter.multi{display:flex;gap:2px;background:rgba(255,255,255,.18)}
+  .meter.multi span{display:block;height:100%;border-radius:999px;transition:width .35s ease;flex:none}
+  .meter.multi span.p0{background:linear-gradient(90deg,#A9C6FF,#4C86FF)}
+  .meter.multi span.p1{background:linear-gradient(90deg,#7FFFE4,#08C79B)}
+  .meter.multi span.p2{background:linear-gradient(90deg,#FFD59E,#FF9F1C)}
+  .meter-legend{position:relative;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:10.5px;color:rgba(255,255,255,.8);font-weight:600;font-variant-numeric:tabular-nums}
+  .meter-legend b{color:#fff;font-weight:800}
+  .ldot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:0}
+  .ldot.c1{background:#08C79B}.ldot.c2{background:#6FA0FF}.ldot.c3{background:#FF9F1C}
+
+  .msg{position:relative;margin:14px 0 0;padding:12px 13px 12px 37px;border-radius:14px;font-size:12px;line-height:1.55;background:#F4F6FA;color:var(--ink-2)}
+  .msg b{font-weight:800}
+  .msg:before{content:"💡";position:absolute;left:13px;top:11px;font-size:13px;line-height:1.4}
+  .msg.good{background:var(--mint-soft);color:#0A6B58}
+  .msg.good:before{content:"✅"}
+  .msg.warn{background:var(--amber-soft);color:#8A5512}
+  .msg.warn:before{content:"⏳"}
+
+  /* ---------- STAT GRID ---------- */
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .stat{padding:13px 12px;border-radius:16px;background:#F6F8FC;border:1px solid var(--line);min-width:0}
+  .stat-k{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+  .stat-num{display:flex;align-items:baseline;gap:2px;margin-top:5px;min-width:0}
+  .stat-num strong{font-size:18px;font-weight:800;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+  .stat-num span{font-size:11px;font-weight:700;color:var(--sub)}
+  .stat-s{margin:5px 0 0;font-size:10.5px;line-height:1.4;color:var(--sub-2)}
+  .stat.mint{background:var(--mint-soft);border-color:#CBEFE3}
+  .stat.mint .stat-k{color:#0B7A61}
+  .stat.mint .stat-num strong{color:#07836A}
+  .stat.mint .stat-num span{color:#0B7A61}
+  .stat.mint .stat-s{color:#5C9284}
+  .stat.hi{background:var(--amber-soft);border-color:#F7E1BE}
+  .stat.hi .stat-k{color:#91601A}
+  .stat.hi .stat-num strong{color:#8A5512}
+  .stat.hi .stat-num span{color:#91601A}
+  .stat.hi .stat-s{color:#A5844C}
+  .stat.blue{background:var(--blue-soft);border-color:#D8E4FF}
+  .stat.blue .stat-k{color:var(--blue-d)}
+  .stat.blue .stat-num strong{color:var(--blue-d)}
+  .stat.blue .stat-num span{color:var(--blue-d)}
+  .stat.blue .stat-s{color:#6B86B8}
+
+  /* ---------- COMPARISON TABLE ---------- */
+  .cmp-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px;line-height:1.35;letter-spacing:-.03em}
+  .cmp-table caption{caption-side:top;text-align:left;font-size:11px;font-weight:700;color:var(--sub);padding:0 0 9px}
+  .cmp-table th,.cmp-table td{padding:9px 3px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  .cmp-table th:first-child,.cmp-table td:first-child{text-align:left;font-weight:700;color:var(--sub);font-size:10.5px;padding-left:0;padding-right:2px;word-break:keep-all;white-space:normal;letter-spacing:-.02em}
+  .cmp-table thead th{font-size:10px;font-weight:800;color:var(--ink-2);border-bottom:1.5px solid var(--line);vertical-align:bottom;padding-bottom:8px;line-height:1.3;word-break:keep-all}
+  .cmp-table thead th:first-child{text-align:left}
+  .cmp-table td{font-weight:700;color:var(--ink-2);white-space:nowrap;padding-left:2px;padding-right:2px}
+  .cmp-table tbody td.cur{background:#EDF3FF;font-weight:800;color:#1B4FD8}
+  .cmp-table tbody td.mut{color:#B3BCC9;font-weight:600}
+  .cmp-table tfoot th,.cmp-table tfoot td{border-top:1.5px solid var(--line);border-bottom:0;background:#F7FAFF;padding-top:10px;padding-bottom:10px;font-weight:800}
+  .cmp-table tfoot th{text-align:left;font-size:11px;color:var(--ink);padding-left:0}
+  .cmp-table tfoot td{text-align:right;font-size:10.5px;color:var(--ink-2)}
+  .cmp-table tfoot td.amt{font-size:11.5px;color:var(--blue-d)}
+  .cmp-note{margin:12px 0 0;font-size:10.5px;line-height:1.55;color:var(--sub-2)}
+  .cmp-note b{color:#5A6472;font-weight:700}
+
+  /* ---------- BREAKDOWN ---------- */
+  .bd-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 2px 4px}
+  .bd-title span{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  .bd-title em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub-2);text-align:right}
+  .bd{list-style:none;margin:0;padding:0}
+  .bd-row{padding:12px 2px 11px;border-top:1px solid var(--line)}
+  .bd-row:first-child{border-top:0}
+  .bd-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .bd-name{font-size:12.8px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px;min-width:0}
+  .bd-name .tag{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;background:var(--mint-soft);color:var(--mint-d);letter-spacing:.01em;flex:none}
+  .bd-name .tag.hi{background:#FFF1E3;color:#B26A10}
+  .bd-name .tag.blue{background:var(--blue-soft);color:var(--blue-d)}
+  .bd-amt{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+  .bd-desc{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--sub)}
+  .bd-row.off .bd-name{color:var(--sub-2)}
+  .bd-row.off .bd-amt{font-size:12px;font-weight:700;color:var(--sub-2);background:#F3F5F9;padding:3px 7px;border-radius:7px}
+  .bd-row.off .bd-desc{color:#A9B2C0}
+  .bd-row.total{border-top:1px solid var(--line);background:linear-gradient(transparent,#F7FAFF)}
+  .bd-row.total .bd-name{font-weight:800;color:var(--ink)}
+  .bd-row.total .bd-amt{color:var(--blue-d);font-size:15px}
+
+  /* ---------- INFO BOX ---------- */
+  .due-box{margin-top:16px;padding:14px 15px;border-radius:16px;background:linear-gradient(135deg,#EDF3FF 0%,#E6FBF5 100%);border:1px solid #D8E4FF}
+  .due-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .due-k{font-size:11.5px;font-weight:800;color:var(--blue-d);letter-spacing:-.01em}
+  .due-days{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:3px 8px;font-variant-numeric:tabular-nums}
+  .due-date{display:block;margin-top:5px;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .due-s{margin:5px 0 0;font-size:11px;line-height:1.55;color:#5B7391}
+  .due-s b{color:#1B4FD8;font-weight:800}
+
+  /* ---------- GUIDES ---------- */
+  .guide-list{list-style:none;margin:0;padding:0}
+  .guide-list li+li{border-top:1px solid var(--line)}
+  .guide-list a{display:flex;align-items:center;gap:11px;padding:13px 0;text-decoration:none;color:inherit}
+  .guide-list a:active{opacity:.7}
+  .g-ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:#F2F6FF}
+  .g-ico.m{background:#EDFBF6}
+  .g-ico.y{background:#FFF7E8}
+  .g-body{flex:1;min-width:0}
+  .g-name{display:block;font-size:12.8px;font-weight:700;color:var(--ink-2);line-height:1.35}
+  .g-desc{display:block;font-size:10.8px;color:var(--sub-2);margin-top:2px;line-height:1.4}
+  .g-arrow{flex:none;color:#C0C8D4;font-size:15px}
+
+  /* ---------- AFFILIATE (쿠팡 파트너스) ---------- */
+  .aff-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .aff-head h2{font-size:14px;font-weight:800;margin:0;color:var(--ink);letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+  .aff-head span{flex:none;font-size:9px;font-weight:800;color:#8A94A6;border:1px solid #D5DCE8;border-radius:5px;padding:2px 5px;letter-spacing:.06em}
+  .aff-sub{margin:0 0 12px;font-size:10.5px;color:#98A2B3;line-height:1.5}
+  .aff-item{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 14px 12px;margin-top:8px;transition:border-color .15s,transform .06s}
+  .aff-item:first-of-type{margin-top:0}
+  .aff-item:active{transform:scale(.994);border-color:#CBD5E4}
+  .aff-tag{display:inline-block;font-size:9.5px;font-weight:800;color:#079E7B;background:var(--mint-soft);border-radius:5px;padding:2px 6px;margin-bottom:7px;letter-spacing:.01em}
+  .aff-name{display:block;font-size:13px;font-weight:800;color:var(--ink-2);line-height:1.42;letter-spacing:-.02em}
+  .aff-reason{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:4px}
+  .aff-price{display:block;font-size:11.5px;font-weight:700;color:var(--blue-d);margin-top:7px;font-variant-numeric:tabular-nums}
+  .aff-cta{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:11px;padding:10px;border-radius:12px;background:var(--blue-soft);color:var(--blue-d);font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .aff-foot{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:9.5px;line-height:1.55;color:#A9B2C0}
+
+  /* ---------- DETAILS / FOOTER ---------- */
+  details.card{padding:16px 18px}
+  details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary:after{content:"▾";color:var(--sub-2);font-size:12px;transition:transform .2s}
+  details[open].card summary:after{transform:rotate(180deg)}
+  .basis{margin:12px 0 0;padding:0;list-style:none;font-size:11px;line-height:1.65;color:var(--sub)}
+  .basis li{padding:7px 0;border-top:1px solid var(--line)}
+  .basis li:first-child{border-top:0;padding-top:0}
+  .basis b{color:var(--ink-2);font-weight:800}
+  footer{margin:20px 20px 0;font-size:10.5px;line-height:1.75;color:#9AA4B2}
+  footer strong{color:#7C8695;font-weight:700}
+  footer .foot-brand{margin-top:10px;font-size:11px;font-weight:800;color:#8A94A6}
+  .ad-slot{
+    margin:14px 16px;border:1.5px dashed #C7CFDB;border-radius:16px;background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.65,rgba(255,255,255,.65)) 8px,rgba(246,248,251,.65) 8px,rgba(246,248,251,.65) 16px);
+    padding:14px;text-align:center;color:var(--sub-2);
+  }
+  .ad-slot .ad-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#8A94A6;border:1px solid #C7CFDB;border-radius:4px;padding:1px 5px;margin-bottom:6px}
+  .ad-slot .ad-title{font-size:11.5px;font-weight:600;color:#7A8598}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  [hidden]{display:none!important}
+</style>
+<style>
+  .tart .tbl-month th:first-child,.tart .tbl-month td:first-child{width:20%}
+  .tart .tbl-month th:nth-child(2),.tart .tbl-month td:nth-child(2){width:16%}
+  .tart .tbl-month th:nth-child(3),.tart .tbl-month td:nth-child(3){width:24%}
+  .tart .tbl-month th:nth-child(4),.tart .tbl-month td:nth-child(4){width:40%}
+  .tart .tbl-month th:nth-child(n+2),.tart .tbl-month td:nth-child(n+2){text-align:right}
+  .tart .tbl-month th,.tart .tbl-month td{padding:6px 4px;font-size:10.5px;line-height:1.45}
+  .tart .tbl-caps th:first-child,.tart .tbl-caps td:first-child{width:30%}
+  .tart .tbl-caps th:nth-child(2),.tart .tbl-caps td:nth-child(2){width:30%}
+  .tart .tbl-caps th:nth-child(3),.tart .tbl-caps td:nth-child(3){width:40%}
+  .tart .tbl-caps th:nth-child(n+2),.tart .tbl-caps td:nth-child(n+2){text-align:right}
+  .tart .tbl-caps th,.tart .tbl-caps td{padding:6px 5px;font-size:11px;line-height:1.5}
+  .tart .tbl-max th:first-child,.tart .tbl-max td:first-child{width:40%}
+  .tart .tbl-max th:nth-child(2),.tart .tbl-max td:nth-child(2){width:30%}
+  .tart .tbl-max th:nth-child(3),.tart .tbl-max td:nth-child(3){width:30%}
+  .tart .tbl-max th:nth-child(n+2),.tart .tbl-max td:nth-child(n+2){text-align:right}
+  .tart .tbl-max th,.tart .tbl-max td{padding:6px 4px;font-size:10.5px;line-height:1.45}
+</style>
+<link rel="stylesheet" href="/assets/tool-article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 육아휴직 급여·6+6 부모육아휴직 1분 계산기",
+      "url": "https://superming7890-max.github.io/parental-leave-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "월 통상임금과 육아휴직 사용 기간(1~18개월), 유형(일반·6+6 부모함께·한부모)을 입력하면 고용보험법 시행령 제95조·제95조의3의 구간별 상한·하한을 적용해 월별 수령액과 총 수령액을 계산합니다. 일반 1~3개월 통상임금 100%(상한 250만원), 4~6개월 100%(상한 200만원), 7개월 이후 80%(상한 160만원), 6+6 부모육아휴직제 첫 6개월 상한 250~450만원, 한부모 첫 3개월 상한 300만원, 모든 구간 하한 70만원 기준입니다.",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Awake Story Tools"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 육아휴직 급여는 한 달에 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반 육아휴직 기준으로 1~3개월은 월 통상임금의 100%(상한 250만원), 4~6개월은 100%(상한 200만원), 7개월째부터는 80%(상한 160만원)이고 모든 구간의 하한은 70만원입니다(고용보험법 시행령 제95조, 2026년 9월 18일 시행). 2027년에도 이 기준이 그대로 적용되며, 통상임금이 상한보다 적으면 실제 통상임금만큼 받고, 계산액이 70만원보다 적으면 70만원을 받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6+6 부모육아휴직제는 어떤 조건에서 얼마를 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자녀가 태어난 날부터 18개월이 될 때까지 부모가 모두 육아휴직을 하면(동시에 쓰지 않아도 됩니다) 부모 각각 첫 6개월의 상한이 1·2개월 250만원, 3개월 300만원, 4개월 350만원, 5개월 400만원, 6개월 450만원으로 올라갑니다(고용보험법 시행령 제95조의3). 상한이 오르는 기간은 두 부모가 공통으로 사용한 기간의 월차만큼이고, 7개월째부터는 일반과 같은 80%·상한 160만원, 하한은 70만원입니다. 부모 각각 하한 70만원도 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한부모 육아휴직 급여는 일반과 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한부모가족지원법 제4조 제1호의 모 또는 부는 첫 3개월 상한이 300만원으로 일반(250만원)보다 높습니다. 4~6개월은 100%·상한 200만원, 7개월째부터는 80%·상한 160만원, 하한 70만원은 일반과 같고, 부모 각 3개월 이상 사용 같은 추가 요건 없이도 최대 1년 6개월까지 육아휴직을 사용할 수 있습니다(남녀고용평등법 제19조 제2항)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "육아휴직 급여 사후지급금은 언제 폐지됐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2025년 1월 1일 이후에 사용한 육아휴직 기간부터 사후지급금 제도가 폐지되어, 복직 후 6개월을 기다리지 않고 휴직 기간 중 매달 전액을 받습니다. 2024년 12월 31일 이전 육아휴직분은 기존처럼 급여의 75%만 먼저 지급하고 나머지 25%를 복직 후 6개월 근무 확인 뒤 사후지급금으로 받았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "육아휴직 급여를 받으려면 어떤 요건이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고용보험에 가입한 사업장에서 피보험 단위기간이 통산 180일 이상이고, 30일 이상 육아휴직을 부여받아야 합니다. 급여는 육아휴직을 시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내에 고용24(고용보험)나 관할 고용센터에서 신청하며, 회사가 발급한 육아휴직 확인서가 필요합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <a class="brand" href="https://gangple.tistory.com/" target="_blank" rel="noopener">
+        <span class="brand-dot">✦</span> Awake Story
+      </a>
+      <span class="year-badge">고용보험법 시행령 · 2027</span>
+    </div>
+    <h1>2027 육아휴직 급여·<br><em>6+6 부모육아휴직 1분 계산기</em></h1>
+    <p>월 통상임금과 사용 기간, 유형(일반·6+6 부모함께·한부모)만 고르면 1~18개월 구간별 월 수령액과 총액을 바로 계산해요. 2025년부터 사후지급금이 폐지돼 휴직 기간 중 매달 전액 받아요.</p>
+    <div class="hero-meta">
+      <span>✔ 일반 1~3개월 250만 · 4~6개월 200만 · 7개월~ 80%(160만)</span>
+      <span>✔ 6+6 부모함께 최대 450만 원</span>
+      <span>✔ 한부모 첫 3개월 300만 원</span>
+      <span>✔ 모든 구간 하한 70만 원 · 사후지급금 폐지</span>
+      <span>✔ 1~18개월 총액 · 월별 수령액 표</span>
+      <span>✔ 입력값 저장 없음</span>
+    </div>
+  </header>
+
+  <!-- 상호 연결 (상단) -->
+  <a class="crosslink" href="/annual-leave-calc/">
+    <span class="crosslink-ico">🌴</span>
+    <span class="crosslink-body">
+      <span class="crosslink-t">육아휴직 전에 남은 연차부터 정산하세요</span>
+      <span class="crosslink-s">연차 발생일수·미사용 연차수당 1분 계산</span>
+    </span>
+    <span class="crosslink-go">›</span>
+  </a>
+
+  <!-- AD SLOT : TOP — 임시 숨김. 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 상단 반응형 광고 슬롯</div>
+  </div>
+
+  <!-- INPUT CARD 1 -->
+  <section class="card" aria-label="유형·월 통상임금 입력">
+    <div class="card-head">
+      <h2><span class="num">1</span>유형 · 월 통상임금</h2>
+      <span class="side" id="typeSide">일반 · 250 / 200 / 160만</span>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>①</i>유형</span>
+        <span class="hint">3가지 중 선택</span>
+      </div>
+      <div class="seg three" role="radiogroup" aria-label="육아휴직 유형">
+        <button type="button" role="radio" aria-checked="true" data-type="general">일반</button>
+        <button type="button" role="radio" aria-checked="false" data-type="joint66">6+6 부모함께</button>
+        <button type="button" role="radio" aria-checked="false" data-type="single">한부모</button>
+      </div>
+      <p class="field-note" id="typeNote">가장 일반적인 육아휴직 급여예요. <b>1~3개월 100%·상한 250만 원, 4~6개월 100%·상한 200만 원, 7개월 이후 80%·상한 160만 원</b>, 모든 구간 <b>하한 70만 원</b>이에요. 부모가 각각 3개월 이상 사용한 경우 등에는 최대 18개월까지 받을 수 있어요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>②</i>월 통상임금</span>
+        <span class="hint">세전 · 콤마 자동</span>
+      </div>
+      <div class="input-row">
+        <input id="wage" type="text" inputmode="numeric" placeholder="3,500,000" value="3,500,000" aria-label="월 통상임금(원)">
+        <span class="unit">원</span>
+      </div>
+      <div class="chips" data-chips="wage">
+        <button type="button" data-val="1500000">150만</button>
+        <button type="button" data-val="2500000">250만</button>
+        <button type="button" data-val="3000000">300만</button>
+        <button type="button" data-val="3500000">350만</button>
+        <button type="button" data-val="4000000">400만</button>
+        <button type="button" data-val="5000000">500만</button>
+      </div>
+      <p class="field-note">휴직을 <b>시작한 날</b>을 기준으로 한 세전 월 통상임금이에요(기본급과 매달 고정된 수당 포함, 성과급·상여금 같은 변동급여 제외). 이 금액의 100% 또는 80%에 구간별 상한과 하한(70만 원)을 적용해요.</p>
+    </div>
+
+    <p class="privacy">🔒 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산돼요</p>
+  </section>
+
+  <!-- INPUT CARD 2 -->
+  <section class="card" aria-label="육아휴직 사용 기간 선택">
+    <div class="card-head">
+      <h2><span class="num">2</span>사용 기간</h2>
+      <span class="side" id="monthsSide">내 선택 12개월</span>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="lbl"><i>③</i>육아휴직 사용 기간</span>
+        <span class="hint">1~18개월</span>
+      </div>
+      <div class="input-row">
+        <input id="months" type="number" inputmode="numeric" min="1" max="18" step="1" placeholder="12" value="12" aria-label="육아휴직 사용 기간(개월)">
+        <span class="unit">개월</span>
+      </div>
+      <div class="chips" data-chips="months">
+        <button type="button" data-val="3">3개월</button>
+        <button type="button" data-val="6">6개월</button>
+        <button type="button" data-val="9">9개월</button>
+        <button type="button" data-val="12">12개월</button>
+        <button type="button" data-val="18">18개월</button>
+      </div>
+      <p class="field-note" id="monthsNote">기본은 1년(12개월)까지예요. 같은 자녀를 두고 <b>부모가 각각 3개월 이상</b> 육아휴직을 사용했거나 한부모·중증장애아동 부모이면 6개월을 더해 <b>최대 18개월</b>까지 받을 수 있어요(남녀고용평등법 제19조 제2항).</p>
+      <p class="msg warn" id="longNote" hidden>13~18개월은 <b>부모 각 3개월 이상 육아휴직 사용</b>(또는 한부모·중증장애아동 부모) 등 요건을 충족해야 가능해요. 요건에 해당하지 않으면 12개월까지만 지원돼요.</p>
+    </div>
+  </section>
+
+  <!-- RESULT 1 : TOTAL -->
+  <section class="card result-card" aria-live="polite">
+    <div class="total-block">
+      <div class="total-top">
+        <span class="t" id="totalLabel">예상 총 수령액 · 일반 12개월 (세전)</span>
+        <button type="button" class="reset" id="reset">초기화</button>
+      </div>
+      <div class="total-num">
+        <strong id="totalNum">0</strong>
+        <span class="won">원</span>
+      </div>
+      <p class="total-sub" id="totalSub">월 통상임금과 사용 기간을 입력하면 예상 수령액이 바로 계산돼요.</p>
+      <div class="saved-badge" id="cmpBadge">6+6 부모함께와 비교</div>
+      <div class="meter multi" id="shareMeter"><span class="p0" style="width:100%"></span></div>
+      <div class="meter-legend" id="meterLegend"><span>금액을 계산하면 구간별 비중이 표시돼요</span></div>
+    </div>
+    <p class="msg" id="msg">월 통상임금과 사용 기간을 입력하면 예상 수령액을 계산해요.</p>
+  </section>
+
+  <!-- RESULT 2 : DETAIL -->
+  <section class="card" aria-live="polite">
+    <div class="card-head">
+      <h2><span class="num">3</span>계산 내역</h2>
+      <span class="side" id="detailSide">총 0원 · 평균 0원</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat blue">
+        <span class="stat-k">월 평균 수령액</span>
+        <div class="stat-num"><strong id="stAvg">0</strong><span>원</span></div>
+        <p class="stat-s" id="stAvgS">총 0원 ÷ 12개월</p>
+      </div>
+      <div class="stat">
+        <span class="stat-k">1개월차 수령액</span>
+        <div class="stat-num"><strong id="stFirst">0</strong><span>원</span></div>
+        <p class="stat-s" id="stFirstS">1개월차 · 100% · 상한 250만</p>
+      </div>
+      <div class="stat mint">
+        <span class="stat-k">최고 월 상한</span>
+        <div class="stat-num"><strong id="stCap">250만</strong><span>원</span></div>
+        <p class="stat-s" id="stCapS">선택 기간 중 가장 높은 월 상한</p>
+      </div>
+      <div class="stat hi">
+        <span class="stat-k">통상임금 대비 평균</span>
+        <div class="stat-num"><strong id="stRatio">0</strong><span>%</span></div>
+        <p class="stat-s" id="stRatioS">상한·하한 반영 후 월 평균 비율</p>
+      </div>
+    </div>
+    <div class="bd-title">
+      <span>계산 과정</span>
+      <em>단위: 원</em>
+    </div>
+    <ul class="bd" id="breakdown"></ul>
+
+    <div class="due-box" id="infoBox">
+      <div class="due-top">
+        <span class="due-k">육아휴직 급여 신청 기간</span>
+        <span class="due-days">매달 전액 지급</span>
+      </div>
+      <strong class="due-date">휴직 시작 1개월 후 ~ 종료 12개월 이내</strong>
+      <p class="due-s">고용24(고용보험) 또는 관할 고용센터에 신청해요. 피보험 단위기간 통산 <b>180일 이상</b>·<b>30일 이상</b> 육아휴직을 부여받아야 하고, 회사의 <b>육아휴직 확인서</b>가 필요해요. 2025년 1월 1일 이후 시작한 육아휴직은 사후지급금 없이 휴직 기간 중 매달 전액 받아요.</p>
+    </div>
+  </section>
+
+  <!-- RESULT 3 : MONTHLY TABLE -->
+  <section class="card" aria-live="polite">
+    <div class="card-head">
+      <h2><span class="num">4</span>월별 수령액 (1~18개월)</h2>
+      <span class="side" id="tableSide">내 선택: 12개월</span>
+    </div>
+    <table class="cmp-table" id="monthTable">
+      <caption id="monthCap">일반 · 통상임금 3,500,000원 · 내 선택 1~12개월 강조 · 단위: 원</caption>
+      <thead>
+        <tr><th scope="col">월차</th><th scope="col">지급률</th><th scope="col">월 상한</th><th scope="col">예상 수령액</th></tr>
+      </thead>
+      <tbody id="monthBody"></tbody>
+      <tfoot>
+        <tr><th scope="row">합계</th><td colspan="2" id="tfDesc">12개월 합계</td><td class="amt" id="monthTotal">0원</td></tr>
+      </tfoot>
+    </table>
+    <p class="cmp-note" id="monthNote">회색 행은 지금 선택보다 더 오래 쓸 때의 금액이에요.</p>
+  </section>
+
+<!-- ARTICLE : 2027 육아휴직 급여·6+6 부모육아휴직 해설 (2026-12-30 신규) -->
+<section class="tart" id="guide">
+  <span class="tart-kicker">2026년 12월 30일 확인 · 고용보험법 제70조 · 고용보험법 시행령 제95조·제95조의3 [시행 2026. 9. 18., 대통령령 제36588호] · 남녀고용평등법 제19조</span>
+  <h2>2027년 육아휴직 급여, 통상임금과 사용 기간만 넣으면 총액이 나옵니다</h2>
+  <p class="tart-lead">월 통상임금 350만 원으로 일반 육아휴직을 12개월 쓰면 1~3개월 250만 원, 4~6개월 200만 원, 7~12개월 160만 원씩 받아 총 <b>2,310만 원</b>(월 평균 192만 5,000원)입니다. 같은 조건에서 생후 18개월 이내 자녀를 두고 부모가 모두 육아휴직을 쓰는 6+6 부모육아휴직제를 적용하면 첫 6개월 상한이 250만~450만 원으로 올라 총액이 달라져요. 이 계산기는 유형(일반·6+6 부모함께·한부모), 월 통상임금, 사용 기간(1~18개월)만 고르면 구간별 상·하한을 적용한 월별 수령액과 총액을 바로 보여 줍니다. 아래에서 2027년 기준 구간별 상한·하한표, 6+6 조건과 월별 상한표, 사후지급금 폐지, 계산 예시, 신청 요건까지 차례로 정리했습니다.</p>
+
+  <h3>1. 2027년 육아휴직 급여 — 구간별 상·하한표</h3>
+  <p>육아휴직 급여는 휴직을 시작한 날을 기준으로 한 <b>월 통상임금</b>에 구간별 지급률을 곱하고, 상한을 넘으면 상한까지만, 계산액이 하한보다 적으면 하한(70만 원)까지 올려 지급합니다. 2026년 9월 18일 시행된 고용보험법 시행령(대통령령 제36588호) 제95조의 기준이 2027년에도 그대로 이어집니다.</p>
+  <table class="tbl-caps">
+    <caption>육아휴직 급여 구간별 지급률·상한·하한 (고용보험법 시행령 제95조 제1항·제95조의3 제3항)</caption>
+    <thead><tr><th>휴직 기간</th><th>지급률</th><th>월 상한 · 하한</th></tr></thead>
+    <tbody>
+      <tr><td>일반 1~3개월</td><td class="num">통상임금 100%</td><td class="num">250만 원 · 하한 70만</td></tr>
+      <tr><td>일반 4~6개월</td><td class="num">통상임금 100%</td><td class="num">200만 원 · 하한 70만</td></tr>
+      <tr><td>일반 7개월~종료</td><td class="num">통상임금 80%</td><td class="num">160만 원 · 하한 70만</td></tr>
+      <tr><td>한부모 1~3개월</td><td class="num">통상임금 100%</td><td class="num">300만 원 · 하한 70만</td></tr>
+      <tr><td>한부모 4~6개월</td><td class="num">통상임금 100%</td><td class="num">200만 원 · 하한 70만</td></tr>
+      <tr><td>한부모 7개월~종료</td><td class="num">통상임금 80%</td><td class="num">160만 원 · 하한 70만</td></tr>
+    </tbody>
+  </table>
+  <p class="tart-cap">한부모는 한부모가족지원법 제4조 제1호의 모 또는 부를 말하며, 첫 3개월 상한만 300만 원으로 높고 나머지 구간은 일반과 같습니다(시행령 제95조의3 제3항).</p>
+  <p>상한은 천장일 뿐입니다. 통상임금이 180만 원이면 1~3개월에 250만 원이 아니라 180만 원을 받아요. 반대로 통상임금이 60만 원처럼 적어 계산액이 70만 원보다 낮아지면 하한 70만 원을 받습니다. 7개월째부터는 통상임금의 80%가 기준이라, 통상임금 200만 원이면 160만 원이고 200만 원을 넘으면 상한 160만 원에 맞춰집니다. 최대 12개월을 꽉 채우는 통상임금 250만 원 이상 근로자의 총액은 <b>2,310만 원</b>(250만×3 + 200만×3 + 160만×6)이고, 18개월까지 쓰면 7개월 이후 구간이 6개월 더 붙어 <b>3,270만 원</b>이 최대예요.</p>
+
+  <h3>2. 6+6 부모육아휴직제 — 조건과 월별 상한표</h3>
+  <p>같은 자녀에 대해 <b>출생 후 18개월이 될 때까지 부모가 모두</b> 육아휴직을 하면(부모의 육아휴직 기간이 서로 겹치지 않아도 됩니다) 첫 6개월 급여의 월 상한이 올라가는 제도가 <b>6+6 부모육아휴직제</b>(부모함께육아휴직제)입니다(고용보험법 시행령 제95조의3 제1항). 2026년 8월 18일 개정으로 임신 중인 여성 근로자가 임신을 이유로 육아휴직을 하거나 남성 근로자가 임신 중인 배우자를 돌보기 위해 육아휴직을 하는 경우에도 임신 중인 태아를 자녀로 봅니다.</p>
+  <table class="tbl-caps">
+    <caption>6+6 부모육아휴직제 월별 상한 (부모 각각 · 고용보험법 시행령 제95조의3 제1항 제1호)</caption>
+    <thead><tr><th>부모 각각 사용 월차</th><th>월 상한</th><th>그 달까지 누적 상한</th></tr></thead>
+    <tbody>
+      <tr><td>1개월차</td><td class="num">250만 원</td><td class="num">250만 원</td></tr>
+      <tr><td>2개월차</td><td class="num">250만 원</td><td class="num">500만 원</td></tr>
+      <tr><td>3개월차</td><td class="num">300만 원</td><td class="num">800만 원</td></tr>
+      <tr><td>4개월차</td><td class="num">350만 원</td><td class="num">1,150만 원</td></tr>
+      <tr><td>5개월차</td><td class="num">400만 원</td><td class="num">1,550만 원</td></tr>
+      <tr><td>6개월차</td><td class="num">450만 원</td><td class="num">2,000만 원</td></tr>
+      <tr><td>7개월차~종료</td><td class="num">160만 원(80%)</td><td class="num">일반과 동일</td></tr>
+    </tbody>
+  </table>
+  <p class="tart-cap">지급률은 첫 6개월 모두 통상임금의 100%이고, 상한과 별개로 부모 각각 하한 70만 원이 적용됩니다. 7개월째부터는 통상임금의 80%·상한 160만 원·하한 70만 원으로 일반 육아휴직과 같습니다.</p>
+  <p>중요한 점은 <b>상한이 오르는 기간은 두 부모가 공통으로 사용한 기간의 월차만큼</b>이라는 것입니다. 엄마가 6개월, 아빠가 3개월을 쓰면 두 사람 모두 1~3개월차까지는 6+6 상한(250·250·300만 원)이 적용되지만, 엄마의 4~6개월차는 일반 상한 200만 원으로 돌아가요. 두 사람 모두 6개월차 450만 원 상한까지 받으려면 부모가 각각 6개월 이상을 써야 합니다. 이 계산기의 6+6 유형은 배우자도 같은 기간 이상 사용한다는 전제로 월차별 상한을 적용해요.</p>
+  <p>부부가 각각 12개월씩(통상임금 450만 원 이상) 쓰면 1인당 2,960만 원(첫 6개월 2,000만 원 + 7~12개월 960만 원), 부부 합산 5,920만 원이 6+6의 최대치입니다. 18개월까지 쓰면 1인당 3,920만 원이에요.</p>
+
+  <h3>3. 사후지급금 폐지 — 2025년 1월 1일 이후는 매달 전액 지급</h3>
+  <p>예전에는 육아휴직 급여의 25%를 매달 떼어 두었다가 복직 후 6개월을 근무해야 사후지급금으로 돌려받았습니다. <b>2025년 1월 1일 이후에 사용한 육아휴직 기간부터는 사후지급금 제도가 폐지</b>되어 복직을 기다리지 않고 휴직 기간 중 매달 전액(급여의 100%)을 받습니다(고용보험법 시행령 2024년 12월 24일 개정, 고용노동부 1350 안내). 2024년 12월 31일 이전 육아휴직분은 종전처럼 75%를 먼저 받고 나머지 25%를 복직 후 6개월 근무 뒤에 청구해야 하니, 휴직 기간이 2024년과 2025년에 걸쳐 있다면 고용센터에 어느 기간이 사후지급 대상인지 확인하세요.</p>
+  <div class="tart-note">
+    <b>신청도 간단해졌습니다</b> — 육아휴직 급여는 월 단위, 수개월 단위, 또는 육아휴직이 끝난 뒤 12개월 이내에 한꺼번에 신청할 수 있어요. 사후지급 확인서·재직증명서를 내던 절차 없이, 급여 신청 때 회사가 발급한 <b>육아휴직 확인서</b>를 내면 됩니다.
+  </div>
+
+  <h3>4. 실제 계산 예시 3가지</h3>
+  <div class="tart-ex">
+    <div class="ex-head"><strong>예시 1 · 일반 · 통상임금 350만 원 · 12개월</strong><span>가장 흔한 경우</span></div>
+    <dl>
+      <dt>1~3개월 (100% · 상한 250만)</dt><dd>250만 × 3 = 750만 원</dd>
+      <dt>4~6개월 (100% · 상한 200만)</dt><dd>200만 × 3 = 600만 원</dd>
+      <dt>7~12개월 (80% = 280만 → 상한 160만)</dt><dd>160만 × 6 = 960만 원</dd>
+      <dt>총 수령액</dt><dd>2,310만 원</dd>
+      <dt>월 평균 수령액</dt><dd>1,925,000원</dd>
+    </dl>
+    <div class="ex-sum"><span>750만 + 600만 + 960만</span><b>23,100,000원</b></div>
+    <p>같은 조건에서 부모가 모두 육아휴직을 쓰는 6+6 부모함께라면 첫 6개월이 250·250·300·350·350·350만 원(1,850만 원)으로 오르고 7~12개월 960만 원을 더해 총 <b>2,810만 원</b>, 일반보다 500만 원 더 받아요. 통상임금이 450만 원 이상이면 첫 6개월을 상한까지 채워 2,960만 원까지 받습니다.</p>
+  </div>
+
+  <div class="tart-ex">
+    <div class="ex-head"><strong>예시 2 · 6+6 부모함께 · 통상임금 400만 원 · 12개월</strong><span>생후 18개월 이내 · 부모 모두</span></div>
+    <dl>
+      <dt>1~2개월 (상한 250만)</dt><dd>250만 × 2 = 500만 원</dd>
+      <dt>3개월 (상한 300만)</dt><dd>300만 원</dd>
+      <dt>4개월 (상한 350만)</dt><dd>350만 원</dd>
+      <dt>5~6개월 (통상임금 400만 &lt; 상한 400·450만)</dt><dd>400만 × 2 = 800만 원</dd>
+      <dt>7~12개월 (80% = 320만 → 상한 160만)</dt><dd>160만 × 6 = 960만 원</dd>
+      <dt>총 수령액</dt><dd>2,910만 원 (월 평균 2,425,000원)</dd>
+    </dl>
+    <div class="ex-sum"><span>일반 유형이었다면 2,310만 원</span><b>+600만 원</b></div>
+    <p>5개월차 상한은 400만 원, 6개월차 상한은 450만 원이지만 통상임금이 400만 원이라 5~6개월 모두 400만 원이 지급돼요. 상한을 다 채우려면 통상임금이 450만 원 이상이어야 합니다.</p>
+  </div>
+
+  <div class="tart-ex">
+    <div class="ex-head"><strong>예시 3 · 한부모 · 통상임금 280만 원 · 6개월</strong><span>첫 3개월 상한 300만</span></div>
+    <dl>
+      <dt>1~3개월 (100% · 상한 300만)</dt><dd>280만 × 3 = 840만 원</dd>
+      <dt>4~6개월 (100% · 상한 200만)</dt><dd>200만 × 3 = 600만 원</dd>
+      <dt>총 수령액 (6개월)</dt><dd>1,440만 원 (월 평균 2,400,000원)</dd>
+      <dt>12개월까지 쓰면 (7~12개월 160만 × 6)</dt><dd>2,400만 원</dd>
+    </dl>
+    <div class="ex-sum"><span>일반 유형이었다면 1,350만 원</span><b>+90만 원</b></div>
+    <p>통상임금 280만 원은 한부모 첫 3개월 상한 300만 원 이하라 통상임금 그대로 280만 원을 받아요. 같은 조건의 일반 육아휴직은 첫 3개월 상한 250만 원이 적용돼 1,350만 원이에요.</p>
+  </div>
+
+  <h3>5. 유형별 최대 총액 — 통상임금이 상한을 넘을 때</h3>
+  <table class="tbl-max">
+    <caption>1인 기준 최대 수령액 (통상임금이 모든 상한을 넘는 경우 · 단위: 만 원)</caption>
+    <thead><tr><th>유형</th><th>12개월 최대</th><th>18개월 최대</th></tr></thead>
+    <tbody>
+      <tr><td>일반 육아휴직</td><td class="num">2,310만 원</td><td class="num">3,270만 원</td></tr>
+      <tr><td>6+6 부모함께</td><td class="num">2,960만 원</td><td class="num">3,920만 원</td></tr>
+      <tr><td>한부모</td><td class="num">2,460만 원</td><td class="num">3,420만 원</td></tr>
+    </tbody>
+  </table>
+  <p class="tart-cap">6+6 부모함께는 부모 각각의 1인 기준입니다(부부가 각각 12개월이면 합산 5,920만 원). 18개월은 남녀고용평등법 제19조 제2항의 연장 요건(부모 각 3개월 이상 사용 등)을 충족한 경우입니다.</p>
+
+  <h3>6. 18개월 연장 요건과 급여 신청 방법</h3>
+  <ol>
+    <li><b>육아휴직 기간 연장(최대 1년 6개월)</b> — ① 같은 자녀를 대상으로 부모가 모두 육아휴직을 각각 3개월 이상 사용한 경우의 부 또는 모, ② 한부모가족지원법 제4조 제1호의 부 또는 모, ③ 고용노동부령으로 정하는 장애아동의 부 또는 모이면 6개월 이내에서 추가로 육아휴직을 쓸 수 있어요(남녀고용평등법 제19조 제2항). 요건은 휴직을 마칠 때까지 채우면 됩니다.</li>
+    <li><b>급여 지원 요건</b> — 고용보험에 가입한 사업장에서 <b>피보험 단위기간이 통산 180일 이상</b>이어야 하고, <b>30일 이상</b>의 육아휴직을 부여받아야 급여가 나와요. 육아휴직 시작일 기준으로 1년 이내에 자녀가 만 8세 이하 또는 초등학교 2학년 이하여야 합니다.</li>
+    <li><b>신청 기간과 방법</b> — 육아휴직을 <b>시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내</b>에 고용24(고용보험) 홈페이지 또는 관할 고용센터에 신청해요. 회사가 근로복지공단에 제출한 <b>육아휴직 확인서</b>가 있어야 급여가 처리됩니다.</li>
+    <li><b>나눠 쓰기·지급</b> — 육아휴직은 3회까지 나누어 쓸 수 있고, 나눠 쓴 기간은 합산해서 급여 구간을 계산해요(시행령 제95조 제2항). 급여는 신청 후 고용센터의 확인을 거쳐 지급되며, 사후지급금 폐지 이후에는 휴직 기간 중 매달 전액 받습니다.</li>
+    <li><b>통상임금 확인</b> — 기본급과 매달 고정적으로 지급되는 수당을 합친 통상임금을 기준으로 해요. 상여금·성과급·연장근로수당처럼 매달 달라지는 급여는 통상임금에서 빠지는 경우가 많으니, 급여명세서와 회사가 발급한 육아휴직 확인서의 통상임금을 확인하세요.</li>
+  </ol>
+  <div class="tart-warn">
+    <b>실업급여(구직급여)를 받는 중이라면</b> — 실업급여 수급 중에는 육아휴직 급여가 지급되지 않거나 조정될 수 있어요. 퇴사·이직 일정과 육아휴직 시작 시점이 겹치면 고용센터와 먼저 상의하는 것이 안전합니다.
+  </div>
+
+  <h3>7. 자주 하는 실수 5가지</h3>
+  <ol>
+    <li><b>통상임금 대신 실수령 월급으로 계산합니다.</b> 육아휴직 급여는 휴직 시작일 기준 <b>월 통상임금</b>(기본급 + 매달 고정 수당, 성과급·상여금 제외)의 세전 금액으로 계산해요. 세금·4대보험을 뗀 실수령액이 기준이 아닙니다.</li>
+    <li><b>“1~3개월은 무조건 250만 원”이라고 생각합니다.</b> 250만 원은 상한이에요. 통상임금이 180만 원이면 180만 원을 받고, 반대로 통상임금이 60만 원처럼 적어도 하한 70만 원은 받습니다.</li>
+    <li><b>6+6를 아무 때나 받는다고 봅니다.</b> 자녀 출생 후 18개월이 될 때까지 부모가 모두 육아휴직을 해야 하고, 상한이 오르는 기간은 두 사람이 공통으로 사용한 기간의 월차만큼이에요. 배우자가 3개월만 썼다면 4개월차부터는 일반 상한으로 돌아갑니다.</li>
+    <li><b>7개월 이후도 통상임금 100%로 계산합니다.</b> 7개월째부터는 통상임금의 <b>80%</b>에 상한 160만 원이 적용돼요. 통상임금 350만 원이면 280만 원이 아니라 160만 원입니다.</li>
+    <li><b>사후지급금 25%를 떼어 두고 복직 후에 받는다고 생각합니다.</b> 2025년 1월 1일 이후 시작한 육아휴직은 사후지급금 없이 매달 전액 지급이에요. 2024년 이전 휴직분만 복직 후 6개월 근무 뒤 나머지 25%를 청구합니다.</li>
+  </ol>
+
+  <h3>8. 자주 묻는 질문</h3>
+  <div class="tart-faq">
+    <div class="qa">
+      <q>2027년 육아휴직 급여는 한 달에 얼마인가요?</q>
+      <p class="a">일반 육아휴직 기준으로 1~3개월은 월 통상임금의 100%(상한 250만원), 4~6개월은 100%(상한 200만원), 7개월째부터는 80%(상한 160만원)이고 모든 구간의 하한은 70만원입니다(고용보험법 시행령 제95조, 2026년 9월 18일 시행). 2027년에도 이 기준이 그대로 적용되며, 통상임금이 상한보다 적으면 실제 통상임금만큼 받고, 계산액이 70만원보다 적으면 70만원을 받습니다.</p>
+    </div>
+    <div class="qa">
+      <q>6+6 부모육아휴직제는 어떤 조건에서 얼마를 받나요?</q>
+      <p class="a">자녀가 태어난 날부터 18개월이 될 때까지 부모가 모두 육아휴직을 하면(동시에 쓰지 않아도 됩니다) 부모 각각 첫 6개월의 상한이 1·2개월 250만원, 3개월 300만원, 4개월 350만원, 5개월 400만원, 6개월 450만원으로 올라갑니다(고용보험법 시행령 제95조의3). 상한이 오르는 기간은 두 부모가 공통으로 사용한 기간의 월차만큼이고, 7개월째부터는 일반과 같은 80%·상한 160만원, 하한은 70만원입니다. 부모 각각 하한 70만원도 적용됩니다.</p>
+    </div>
+    <div class="qa">
+      <q>한부모 육아휴직 급여는 일반과 어떻게 다른가요?</q>
+      <p class="a">한부모가족지원법 제4조 제1호의 모 또는 부는 첫 3개월 상한이 300만원으로 일반(250만원)보다 높습니다. 4~6개월은 100%·상한 200만원, 7개월째부터는 80%·상한 160만원, 하한 70만원은 일반과 같고, 부모 각 3개월 이상 사용 같은 추가 요건 없이도 최대 1년 6개월까지 육아휴직을 사용할 수 있습니다(남녀고용평등법 제19조 제2항).</p>
+    </div>
+    <div class="qa">
+      <q>육아휴직 급여 사후지급금은 언제 폐지됐나요?</q>
+      <p class="a">2025년 1월 1일 이후에 사용한 육아휴직 기간부터 사후지급금 제도가 폐지되어, 복직 후 6개월을 기다리지 않고 휴직 기간 중 매달 전액을 받습니다. 2024년 12월 31일 이전 육아휴직분은 기존처럼 급여의 75%만 먼저 지급하고 나머지 25%를 복직 후 6개월 근무 확인 뒤 사후지급금으로 받았습니다.</p>
+    </div>
+    <div class="qa">
+      <q>육아휴직 급여를 받으려면 어떤 요건이 필요한가요?</q>
+      <p class="a">고용보험에 가입한 사업장에서 피보험 단위기간이 통산 180일 이상이고, 30일 이상 육아휴직을 부여받아야 합니다. 급여는 육아휴직을 시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내에 고용24(고용보험)나 관할 고용센터에서 신청하며, 회사가 발급한 육아휴직 확인서가 필요합니다.</p>
+    </div>
+  </div>
+
+  <h3>9. 이어서 보면 좋은 계산기·가이드</h3>
+  <div class="tart-links">
+    <a href="/salary-calc/"><span class="l-t">2026 연봉 실수령액 &amp; 성과급 계산기</span><span class="l-s">휴직 전후 월 실수령액과 4대보험 확인</span></a>
+    <a href="/annual-leave-calc/"><span class="l-t">2026 연차 발생일수·연차수당 계산기</span><span class="l-s">휴직 전 남은 연차와 미사용 연차수당 정산</span></a>
+    <a href="/severance-calc/"><span class="l-t">2026 퇴직금 &amp; 실업급여 계산기</span><span class="l-s">퇴직금 실수령액 · 구직급여 120~270일</span></a>
+    <a href="/weekly-holiday-calc/"><span class="l-t">2027 주휴수당·시급 실수령액 계산기</span><span class="l-s">2027년 최저임금 10,700원 · 주 15시간·개근 판별</span></a>
+    <a href="/"><span class="l-t">Awake Story Tools 전체 계산기</span><span class="l-s">연봉·퇴직금·연차·적금·대출 등 무료 도구 모음으로</span></a>
+  </div>
+
+  <p class="tart-src"><b>자료 기준</b> — 2026년 12월 30일 확인. 「고용보험법」 제70조(육아휴직 급여), 「고용보험법 시행령」 제95조(육아휴직 급여 — 1~3개월 통상임금 100%·상한 250만 원, 4~6개월 100%·상한 200만 원, 7개월 이후 80%·상한 160만 원, 하한 70만 원)·제95조의3(출생 후 18개월 이내 자녀에 대한 육아휴직 급여 등의 특례 — 6+6 상한 250~450만 원, 한부모 첫 3개월 상한 300만 원) [시행 2026. 9. 18., 대통령령 제36588호, 일부개정], 「남녀고용평등과 일·가정 양립 지원에 관한 법률」 제19조(육아휴직 기간 1년 및 6개월 연장)·제19조의4(분할 사용), 고용노동부 고용24 안내, 고용노동부 고객상담센터 1350 답변(사후지급금 폐지 2025. 1. 1. 이후 사용분). 이 계산기는 참고용 추정치이며 법률·노무 자문이 아닙니다. 실제 지급액은 고용센터가 정한 통상임금 범위와 지급일수, 실업급여 수급 여부에 따라 달라질 수 있으니 고용24(고용보험)·관할 고용센터(1350) 안내를 확인하세요.</p>
+</section>
+
+  <!-- GUIDES -->
+  <section class="card">
+    <div class="card-head">
+      <h2>함께 쓰면 좋은 계산기</h2>
+      <span class="side">Awake Story Tools</span>
+    </div>
+    <ul class="guide-list">
+      <li>
+        <a href="/annual-leave-calc/">
+          <span class="g-ico m">🌴</span>
+          <span class="g-body">
+            <span class="g-name">2026 연차 발생일수·연차수당 계산기</span>
+            <span class="g-desc">입사일 기준 15~25일 · 미사용 연차 세전 수당</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/salary-calc/">
+          <span class="g-ico">💰</span>
+          <span class="g-body">
+            <span class="g-name">2026 연봉 실수령액 &amp; 성과급 계산기</span>
+            <span class="g-desc">4대보험·근로소득세까지 반영한 월 실수령액</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/severance-calc/">
+          <span class="g-ico y">💸</span>
+          <span class="g-body">
+            <span class="g-name">2026 퇴직금 &amp; 실업급여 계산기</span>
+            <span class="g-desc">퇴직소득세 뺀 실수령액 · 구직급여 120~270일</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="/">
+          <span class="g-ico m">🧮</span>
+          <span class="g-body">
+            <span class="g-name">Awake Story Tools 전체 계산기</span>
+            <span class="g-desc">연봉·퇴직금·연차·적금·대출 등 무료 도구 모음</span>
+          </span>
+          <span class="g-arrow">›</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- AFFILIATE — 쿠팡 파트너스(기존 계산기와 동일 링크). 링크 교체 시 공정위 대가성 문구는 그대로 두세요. -->
+  <section class="card aff-card" aria-label="육아휴직 준비에 도움되는 추천 상품">
+    <div class="aff-head">
+      <h2>🎁 육아휴직 준비하며 같이 보면 좋은 것</h2>
+      <span>AD</span>
+    </div>
+    <p class="aff-sub">쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있어요. 가격·할인은 2026년 12월 8일 기준이에요.</p>
+
+    <a class="aff-item" href="https://link.coupang.com/a/ji1941zqAS" target="_blank" rel="noopener noreferrer">
+      <span class="aff-tag">도서 · 로켓배송</span>
+      <span class="aff-name">월급쟁이 부자로 은퇴하라 (10만 부 돌파 기념 증보판)</span>
+      <span class="aff-reason">육아휴직 기간의 줄어든 수입을 어떻게 관리하고 저축해야 하는지, 직장인이 처음 잡아야 할 돈 관리 순서를 정리한 재테크 베스트셀러</span>
+      <span class="aff-price">17,820원 · 평점 5.0 (리뷰 324)</span>
+      <span class="aff-cta">쿠팡에서 확인하기 →</span>
+    </a>
+
+    <p class="aff-foot">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <!-- AD SLOT : MID — 임시 숨김. 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 본문 중간 광고 슬롯</div>
+  </div>
+
+  <!-- BASIS -->
+  <details class="card">
+    <summary>계산 기준과 주의사항 보기</summary>
+    <ul class="basis">
+      <li><b>적용 대상</b> — 고용보험에 가입한 사업장의 피보험자(근로자). 피보험 단위기간 통산 180일 이상, 30일 이상 육아휴직 부여, 육아휴직 시작일 기준 만 8세 이하 또는 초등학교 2학년 이하 자녀.</li>
+      <li><b>일반 육아휴직</b> — 1~3개월 월 통상임금 100%·상한 250만 원, 4~6개월 100%·상한 200만 원, 7개월 이후 80%·상한 160만 원, 모든 구간 하한 70만 원(고용보험법 시행령 제95조 제1항).</li>
+      <li><b>6+6 부모함께(부모육아휴직제)</b> — 자녀 출생 후 18개월이 될 때까지 부모가 모두 육아휴직(겹치지 않아도 됨) 시 부모 각각 첫 6개월 상한 250·250·300·350·400·450만 원, 7개월 이후 80%·상한 160만 원, 하한 70만 원(시행령 제95조의3 제1항). 상한은 두 부모가 공통으로 사용한 기간의 월차에만 적용됩니다. 계산기는 배우자도 같은 기간 이상 사용한다는 전제로 월차별 상한을 적용합니다.</li>
+      <li><b>한부모</b> — 한부모가족지원법 제4조 제1호의 모 또는 부: 첫 3개월 상한 300만 원, 4~6개월 200만 원, 7개월 이후 80%·160만 원, 하한 70만 원(시행령 제95조의3 제3항).</li>
+      <li><b>사용 기간</b> — 1~12개월이 기본이고, 부모가 각각 3개월 이상 육아휴직을 사용했거나 한부모·장애아동 부모이면 6개월을 더해 최대 18개월까지 가능합니다(남녀고용평등법 제19조 제2항). 나눠 쓴 기간은 합산합니다(시행령 제95조 제2항).</li>
+      <li><b>사후지급금</b> — 2025년 1월 1일 이후 사용한 육아휴직 기간부터 폐지되어 휴직 기간 중 매달 전액 지급합니다. 2024년 12월 31일 이전 사용분은 75% 선지급 + 25% 사후지급입니다.</li>
+      <li><b>금액 처리</b> — 통상임금 × 지급률(100% 또는 80%)을 원 미만 버림으로 계산하고, 상한을 넘으면 상한, 하한(70만 원)보다 적으면 하한을 적용합니다. 월 평균은 총액 ÷ 사용 개월 수를 반올림했습니다.</li>
+      <li><b>반영하지 않은 것</b> — 1개월을 채우지 못한 달의 일할 계산, 실업급여 수급에 따른 조정, 회사가 정한 통상임금 산정 범위(상여금·성과급 포함 여부), 육아기 근로시간 단축 급여, 세금·4대보험 정산.</li>
+      <li><b>참고용</b> — 실제 지급액은 고용센터가 통상임금과 지급일수를 확인해 결정합니다. 고용24(고용보험)와 관할 고용센터(1350) 안내를 확인하세요. 이 계산기는 법률·노무 자문이 아닙니다.</li>
+    </ul>
+  </details>
+
+  <!-- AD SLOT : BOTTOM — 임시 숨김. 실제 애드센스 광고 코드를 넣을 때 hidden 속성을 지우세요. -->
+  <div class="ad-slot" aria-hidden="true" hidden>
+    <span class="ad-tag">AD</span>
+    <div class="ad-title">구글 애드센스 · 하단 광고 슬롯</div>
+  </div>
+
+  <!-- 상호 연결 (하단) -->
+  <a class="crosslink" href="/salary-calc/">
+    <span class="crosslink-ico">💰</span>
+    <span class="crosslink-body">
+      <span class="crosslink-t">복직 후 월 실수령액도 미리 확인하세요</span>
+      <span class="crosslink-s">2026 연봉 실수령액 &amp; 성과급 계산기 · 4대보험·소득세 반영</span>
+    </span>
+    <span class="crosslink-go">›</span>
+  </a>
+
+  <footer>
+    <strong>2027년 육아휴직 급여·6+6 부모육아휴직 참고용 계산기.</strong> 고용보험법 제70조, 고용보험법 시행령 제95조·제95조의3(2026년 9월 18일 시행, 대통령령 제36588호), 남녀고용평등법 제19조 기준(2026년 12월 30일 확인). 실제 지급액은 고용센터의 통상임금·지급일수 결정에 따라 달라질 수 있으니 고용24(고용보험)와 관할 고용센터(1350) 안내를 확인해 주세요.
+    <div class="foot-brand">Awake Story · gangple.tistory.com</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var FLOOR = 700000;            // 모든 구간 월 하한 70만원 (고용보험법 시행령 제95조)
+  var MAX_WAGE = 100000000;      // 입력 상한 1억원
+  var MAX_MONTHS = 18;           // 최대 1년 6개월 (남녀고용평등법 제19조 제2항)
+  var CAPS66 = [2500000, 2500000, 3000000, 3500000, 4000000, 4500000]; // 6+6 1~6개월 상한
+  var CAP_LATE = 1600000;        // 7개월 이후 상한
+  var RATE_LATE = 0.8;           // 7개월 이후 지급률
+
+  // 유형·월차별 지급률과 상한. phase: 0=첫 구간, 1=둘째 구간, 2=7개월 이후
+  function ruleFor(type, m){
+    if(type === "joint66"){
+      if(m <= 6) return { rate: 1, cap: CAPS66[m - 1], phase: 0 };
+      return { rate: RATE_LATE, cap: CAP_LATE, phase: 2 };
+    }
+    if(type === "single"){
+      if(m <= 3) return { rate: 1, cap: 3000000, phase: 0 };
+      if(m <= 6) return { rate: 1, cap: 2000000, phase: 1 };
+      return { rate: RATE_LATE, cap: CAP_LATE, phase: 2 };
+    }
+    if(m <= 3) return { rate: 1, cap: 2500000, phase: 0 };
+    if(m <= 6) return { rate: 1, cap: 2000000, phase: 1 };
+    return { rate: RATE_LATE, cap: CAP_LATE, phase: 2 };
+  }
+
+  function monthAmount(wage, rule){
+    if(wage <= 0) return 0;
+    var raw = Math.floor(wage * rule.rate + 1e-9);
+    var amt = Math.min(raw, rule.cap);
+    if(amt < FLOOR) amt = FLOOR;
+    return amt;
+  }
+
+  function totalFor(type, wage, months){
+    if(wage <= 0) return 0;
+    var sum = 0;
+    for(var i = 1; i <= months; i++){ sum += monthAmount(wage, ruleFor(type, i)); }
+    return sum;
+  }
+
+  // 화면 계산과 자동 검증이 함께 쓰는 순수 계산 함수
+  // type: "general" | "joint66" | "single", wage: 월 통상임금(원), months: 1~18
+  function computeFor(type, wage, months){
+    var t = (type === "joint66" || type === "single") ? type : "general";
+    var w = Math.max(0, Math.min(MAX_WAGE, Math.round(Number(wage) || 0)));
+    var m = Math.max(1, Math.min(MAX_MONTHS, Math.round(Number(months) || 1)));
+    var rows = [], total = 0, cappedCount = 0, flooredCount = 0;
+    var phaseSum = [0, 0, 0], phaseCnt = [0, 0, 0];
+
+    for(var i = 1; i <= MAX_MONTHS; i++){
+      var rr = ruleFor(t, i);
+      var raw = w > 0 ? Math.floor(w * rr.rate + 1e-9) : 0;
+      var capped = w > 0 && raw > rr.cap;
+      var amount = w > 0 ? Math.min(raw, rr.cap) : 0;
+      var floored = w > 0 && amount < FLOOR;
+      if(floored) amount = FLOOR;
+      var selected = i <= m;
+      rows.push({ month: i, rate: rr.rate, cap: rr.cap, phase: rr.phase, raw: raw, amount: amount,
+                  capped: capped, floored: floored, selected: selected });
+      if(selected){
+        total += amount;
+        phaseSum[rr.phase] += amount;
+        phaseCnt[rr.phase] += 1;
+        if(capped) cappedCount++;
+        if(floored) flooredCount++;
+      }
+    }
+    return {
+      type: t, wage: w, months: m, rows: rows,
+      total: total, avg: Math.round(total / m),
+      phaseSum: phaseSum, phaseCnt: phaseCnt,
+      cappedCount: cappedCount, flooredCount: flooredCount,
+      total12: totalFor(t, w, 12),
+      total18: totalFor(t, w, 18),
+      totalGeneral: totalFor("general", w, m),
+      total66: totalFor("joint66", w, m),
+      totalSingle: totalFor("single", w, m)
+    };
+  }
+
+  // 선택한 기간 안에서 지급률·상한·금액이 같은 달을 묶는다
+  function runsFor(r){
+    var runs = [];
+    r.rows.forEach(function(row){
+      if(!row.selected) return;
+      var last = runs[runs.length - 1];
+      if(last && last.rate === row.rate && last.cap === row.cap && last.amount === row.amount
+         && last.capped === row.capped && last.floored === row.floored){
+        last.to = row.month; last.count++; last.sum += row.amount;
+      } else {
+        runs.push({ from: row.month, to: row.month, count: 1, rate: row.rate, cap: row.cap,
+                    raw: row.raw, amount: row.amount, sum: row.amount, capped: row.capped, floored: row.floored });
+      }
+    });
+    return runs;
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function rateLabel(r){ return r === 1 ? "100%" : (r === 0.8 ? "80%" : Math.round(r * 100) + "%"); }
+  function capNum(cap){ return (cap / 10000).toLocaleString("ko-KR") + "만"; }
+  function capWon(cap){ return (cap / 10000).toLocaleString("ko-KR") + "만원"; }
+  function typeName(t){ return t === "joint66" ? "6+6 부모함께" : (t === "single" ? "한부모" : "일반 육아휴직"); }
+  function typeShort(t){ return t === "joint66" ? "6+6 부모함께" : (t === "single" ? "한부모" : "일반"); }
+
+  var DEFAULTS = { type: "general", wage: 3500000, months: 12 };
+  var state = { type: DEFAULTS.type, wage: DEFAULTS.wage, months: DEFAULTS.months };
+
+  function parseMoney(str){
+    var d = String(str).replace(/[^0-9]/g, "");
+    if(d === "") return 0;
+    var n = Number(d);
+    if(!isFinite(n)) n = 0;
+    return Math.min(n, MAX_WAGE);
+  }
+  function fmtMoney(n){ return n > 0 ? n.toLocaleString("ko-KR") : ""; }
+
+  function bdRow(o){
+    var cls = "bd-row" + (o.muted ? " off" : "") + (o.total ? " total" : "");
+    var tag = o.tag ? ' <span class="tag' + (o.hi ? " hi" : (o.blue ? " blue" : "")) + '">' + o.tag + '</span>' : '';
+    return '<li class="' + cls + '">' +
+      '<div class="bd-top">' +
+        '<span class="bd-name">' + o.name + tag + '</span>' +
+        '<span class="bd-amt">' + o.amount + '</span>' +
+      '</div>' +
+      (o.desc ? '<p class="bd-desc">' + o.desc + '</p>' : '') +
+    '</li>';
+  }
+
+  function typeNoteText(t){
+    if(t === "joint66") return "자녀가 태어난 날부터 <b>18개월이 될 때까지 부모가 모두</b> 육아휴직을 하면(동시에 쉬지 않아도 돼요) 첫 6개월 상한이 <b>250만 → 450만 원</b>으로 올라가요. 상한은 두 부모가 <b>공통으로 사용한 기간의 월차</b>에만 적용되고, 7개월째부터는 일반과 같은 통상임금 80%·상한 160만 원이에요.";
+    if(t === "single") return "<b>한부모가족지원법 제4조 제1호의 모 또는 부</b> 기준이에요. 첫 3개월 상한이 <b>300만 원</b>으로 일반(250만 원)보다 높고, 4~6개월 200만 원·7개월 이후 80%·160만 원·하한 70만 원은 일반과 같아요. 최대 18개월까지 받을 수 있어요.";
+    return "가장 일반적인 육아휴직 급여예요. <b>1~3개월 100%·상한 250만 원, 4~6개월 100%·상한 200만 원, 7개월 이후 80%·상한 160만 원</b>, 모든 구간 <b>하한 70만 원</b>이에요. 부모가 각각 3개월 이상 사용한 경우 등에는 최대 18개월까지 받을 수 있어요.";
+  }
+  function monthsNoteText(t){
+    if(t === "single") return "한부모 근로자는 요건과 관계없이 1년에 6개월을 더해 <b>최대 18개월</b>까지 육아휴직을 쓰고 급여를 받을 수 있어요(남녀고용평등법 제19조 제2항).";
+    if(t === "joint66") return "부모가 모두 육아휴직을 쓰는 6+6는 부모 각각 3개월 이상 사용 요건을 채우면 <b>최대 18개월</b>까지 받을 수 있어요. 상대 배우자가 그만큼 쓰지 않으면 그 월차부터는 일반 상한이 적용돼요.";
+    return "기본은 1년(12개월)까지예요. 같은 자녀를 두고 <b>부모가 각각 3개월 이상</b> 육아휴직을 사용했거나 한부모·중증장애아동 부모이면 6개월을 더해 <b>최대 18개월</b>까지 받을 수 있어요(남녀고용평등법 제19조 제2항).";
+  }
+  function phaseDefs(t){
+    if(t === "joint66") return [
+      { k: 0, cls: "p0", dot: "c2", label: "1~6개월(6+6)" },
+      { k: 2, cls: "p2", dot: "c3", label: "7개월~" }
+    ];
+    return [
+      { k: 0, cls: "p0", dot: "c2", label: "1~3개월" },
+      { k: 1, cls: "p1", dot: "c1", label: "4~6개월" },
+      { k: 2, cls: "p2", dot: "c3", label: "7개월~" }
+    ];
+  }
+
+  function badgeFor(r){
+    if(r.type === "general"){
+      var d = r.total66 - r.totalGeneral;
+      if(d > 0) return { cls: "saved-badge", html: "💡 6+6 부모함께라면 <b>+" + won(d) + "원</b> (생후 18개월 이내·부모 모두 사용 시)" };
+      return { cls: "saved-badge off", html: "6+6 부모함께와 금액 차이 없음 · 통상임금이 낮아 상한 차이가 없어요" };
+    }
+    var diff = r.total - r.totalGeneral;
+    if(diff > 0){
+      var extra = r.type === "single" ? " (한부모 첫 3개월 상한 300만 원)" : " (6+6 첫 6개월 상한 250→450만 원)";
+      return { cls: "saved-badge", html: "💰 일반 육아휴직보다 <b>+" + won(diff) + "원</b> 더 받아요" + extra };
+    }
+    return { cls: "saved-badge off", html: "일반 육아휴직과 금액 차이 없음 · 통상임금이 낮아 상한 차이가 없어요" };
+  }
+
+  function renderTable(r){
+    var body = "";
+    r.rows.forEach(function(row){
+      var c = row.selected ? ' class="cur"' : ' class="mut"';
+      body += '<tr>' +
+        '<td' + c + '>' + row.month + '개월</td>' +
+        '<td' + c + '>' + rateLabel(row.rate) + '</td>' +
+        '<td' + c + '>' + capWon(row.cap) + '</td>' +
+        '<td' + c + '>' + (r.wage > 0 ? won(row.amount) + '원' : '—') + '</td>' +
+        '</tr>';
+    });
+    $("monthBody").innerHTML = body;
+    $("monthCap").textContent = typeShort(r.type) + " · 통상임금 " + won(r.wage) + "원 · 내 선택 1~" + r.months + "개월 강조 · 단위: 원";
+    $("tableSide").textContent = "내 선택: " + r.months + "개월 · 합계 " + won(r.total) + "원";
+    $("tfDesc").textContent = r.months + "개월 합계 · 월 평균 " + won(r.avg) + "원";
+    $("monthTotal").textContent = won(r.total) + "원";
+    var note;
+    if(r.wage <= 0){
+      note = "월 통상임금을 입력하면 1~18개월 각 달의 예상 수령액이 표시돼요.";
+    } else if(r.months >= 18){
+      note = "지금이 최대 기간(18개월)이에요. 7개월째부터는 통상임금의 80%에 상한 160만 원·하한 70만 원을 적용해요.";
+    } else {
+      note = "회색 행은 지금 선택(" + r.months + "개월)보다 더 오래 쓸 때의 금액이에요. 18개월까지 쓰면 총 <b>" + won(r.total18) + "원</b>으로 <b>+" + won(r.total18 - r.total) + "원</b> 더 받아요(부모 각 3개월 이상 사용 등 연장 요건 충족 시). 7개월째부터는 통상임금의 80%에 상한 160만 원·하한 70만 원을 적용해요.";
+    }
+    $("monthNote").innerHTML = note;
+  }
+
+  function render(){
+    var r = computeFor(state.type, state.wage, state.months);
+    var msgEl = $("msg");
+
+    // ---- 사이드 텍스트 ----
+    $("typeSide").textContent = r.type === "joint66" ? "6+6 부모함께 · 최대 450만" : (r.type === "single" ? "한부모 · 첫 3개월 300만" : "일반 · 250 / 200 / 160만");
+    $("monthsSide").textContent = "내 선택 " + r.months + "개월" + (r.months > 12 ? " · 최대" : "");
+    $("detailSide").textContent = "총 " + won(r.total) + "원 · 평균 " + won(r.avg) + "원";
+    $("typeNote").innerHTML = typeNoteText(r.type);
+    $("monthsNote").innerHTML = monthsNoteText(r.type);
+    $("longNote").hidden = !(r.type === "general" && r.months >= 13);
+
+    // ---- 1. 총액 블록 ----
+    $("totalLabel").textContent = "예상 총 수령액 · " + typeShort(r.type) + " " + r.months + "개월 (세전)";
+    $("totalNum").textContent = won(r.total);
+    if(r.wage <= 0){
+      $("totalSub").innerHTML = "월 통상임금을 입력하면 구간별 상한·하한을 적용해 계산해요.";
+      $("cmpBadge").className = "saved-badge off";
+      $("cmpBadge").innerHTML = "월 통상임금을 입력하면 6+6·일반과 비교해 드려요";
+    } else {
+      $("totalSub").innerHTML = "월 평균 <b>" + won(r.avg) + "원</b> · 통상임금 <b>" + won(r.wage) + "원</b> 기준" +
+        (r.cappedCount > 0 ? " · 상한 적용 <b>" + r.cappedCount + "개월</b>" : "") +
+        (r.flooredCount > 0 ? " · 하한 70만 원 적용 <b>" + r.flooredCount + "개월</b>" : "");
+      var bd = badgeFor(r);
+      $("cmpBadge").className = bd.cls;
+      $("cmpBadge").innerHTML = bd.html;
+    }
+
+    // 구간별 비중 미터
+    var defs = phaseDefs(r.type);
+    var meterHtml = "", legendHtml = "";
+    defs.forEach(function(d){
+      if(r.phaseCnt[d.k] === 0) return;
+      var sum = r.phaseSum[d.k];
+      var p = r.total > 0 ? (sum / r.total * 100) : 0;
+      meterHtml += '<span class="' + d.cls + '" style="width:' + p.toFixed(1) + '%"></span>';
+      legendHtml += '<span><i class="ldot ' + d.dot + '"></i>' + d.label + ' <b>' + won(sum) + '원</b> (' + p.toFixed(1) + '%)</span>';
+    });
+    $("shareMeter").innerHTML = meterHtml || '<span class="p0" style="width:100%"></span>';
+    $("meterLegend").innerHTML = legendHtml || '<span>금액을 계산하면 구간별 비중이 표시돼요</span>';
+
+    // ---- 안내 문구 ----
+    if(r.wage <= 0){
+      msgEl.className = "msg";
+      msgEl.innerHTML = "월 통상임금과 사용 기간을 입력하면 예상 수령액을 계산해요.";
+    } else if(r.type === "general" && r.months >= 13){
+      msgEl.className = "msg warn";
+      msgEl.innerHTML = "일반 육아휴직 " + r.months + "개월 기준 총 <b>" + won(r.total) + "원</b>, 월 평균 <b>" + won(r.avg) + "원</b>이에요. 다만 13개월 이후 구간은 <b>부모 각 3개월 이상 사용</b> 등 연장 요건을 충족해야 받을 수 있어요.";
+    } else if(r.type === "joint66"){
+      msgEl.className = "msg good";
+      msgEl.innerHTML = "6+6 부모함께 " + r.months + "개월 기준 총 <b>" + won(r.total) + "원</b>, 월 평균 <b>" + won(r.avg) + "원</b>이에요. 생후 18개월 이내 자녀를 두고 부모가 모두 쓸 때, 공통 사용 기간의 첫 6개월 상한(250→450만 원)이 적용돼요.";
+    } else if(r.type === "single"){
+      msgEl.className = "msg good";
+      msgEl.innerHTML = "한부모 육아휴직 " + r.months + "개월 기준 총 <b>" + won(r.total) + "원</b>, 월 평균 <b>" + won(r.avg) + "원</b>이에요. 첫 3개월 상한 300만 원" + (r.cappedCount > 0 ? "을 포함해 상한이 " + r.cappedCount + "개월에 적용됐어요." : "이 통상임금보다 높아 상한 없이 통상임금 기준으로 지급돼요.");
+    } else if(r.flooredCount > 0){
+      msgEl.className = "msg good";
+      msgEl.innerHTML = "일반 육아휴직 " + r.months + "개월 기준 총 <b>" + won(r.total) + "원</b>, 월 평균 <b>" + won(r.avg) + "원</b>이에요. 통상임금이 낮아 계산액이 하한 <b>70만 원</b>보다 적은 달은 70만 원으로 올려 지급돼요.";
+    } else if(r.cappedCount === 0){
+      msgEl.className = "msg good";
+      msgEl.innerHTML = "일반 육아휴직 " + r.months + "개월 기준 총 <b>" + won(r.total) + "원</b>, 월 평균 <b>" + won(r.avg) + "원</b>이에요. 통상임금이 상한을 넘지 않아 통상임금 기준(7개월 이후는 80%)으로 지급돼요.";
+    } else {
+      msgEl.className = "msg good";
+      msgEl.innerHTML = "일반 육아휴직 " + r.months + "개월 기준 총 <b>" + won(r.total) + "원</b>, 월 평균 <b>" + won(r.avg) + "원</b>이에요. 1~3개월 250만 원, 4~6개월 200만 원, 7개월 이후 80%·160만 원 상한이 적용됐어요.";
+    }
+
+    // ---- 2. 상세 지표 ----
+    $("stAvg").textContent = won(r.avg);
+    $("stAvgS").textContent = "총 " + won(r.total) + "원 ÷ " + r.months + "개월";
+    $("stFirst").textContent = won(r.rows[0].amount);
+    $("stFirstS").textContent = "1개월차 · " + rateLabel(r.rows[0].rate) + " · 상한 " + capWon(r.rows[0].cap);
+    var maxCap = 0;
+    r.rows.forEach(function(row){ if(row.selected && row.cap > maxCap) maxCap = row.cap; });
+    $("stCap").textContent = capNum(maxCap);
+    $("stCapS").textContent = "선택 기간 중 가장 높은 월 상한";
+    var ratio = r.wage > 0 ? (r.avg / r.wage * 100) : 0;
+    $("stRatio").textContent = r.wage > 0 ? ratio.toFixed(1) : "0";
+    $("stRatioS").textContent = r.wage > 0 ? ("통상임금 " + won(r.wage) + "원 대비 평균 수령 비율") : "월 통상임금을 입력하세요";
+
+    // ---- 3. 계산 과정 ----
+    var bd = "";
+    bd += bdRow({
+      name: "월 통상임금",
+      tag: "기준",
+      blue: true,
+      amount: won(r.wage) + "원",
+      desc: "휴직 시작일 기준 · 세전 월 통상임금(기본급 + 매달 고정 수당)"
+    });
+    if(r.wage > 0){
+      runsFor(r).forEach(function(run){
+        var calc = "통상임금 " + won(r.wage) + "원 × " + rateLabel(run.rate) + " = " + won(run.raw) + "원";
+        if(run.capped) calc += " → 상한 " + won(run.cap) + "원 적용";
+        else if(run.floored) calc += " → 하한 700,000원 적용";
+        else calc += " · 상한 " + won(run.cap) + "원 이하";
+        calc += " · " + run.count + "개월 × " + won(run.amount) + "원 = " + won(run.sum) + "원";
+        bd += bdRow({
+          name: run.from === run.to ? (run.from + "개월차") : (run.from + "~" + run.to + "개월"),
+          tag: rateLabel(run.rate),
+          hi: run.rate < 1,
+          blue: run.rate === 1,
+          amount: won(run.sum) + "원",
+          desc: calc
+        });
+      });
+    }
+    bd += bdRow({
+      name: "총 수령액 (" + r.months + "개월)",
+      tag: "합계",
+      hi: true,
+      amount: won(r.total) + "원",
+      desc: r.wage > 0
+        ? ("월 평균 " + won(r.avg) + "원" +
+            (r.cappedCount > 0 ? " · 상한 적용 " + r.cappedCount + "개월" : "") +
+            (r.flooredCount > 0 ? " · 하한 적용 " + r.flooredCount + "개월" : ""))
+        : "월 통상임금을 입력하세요",
+      total: true
+    });
+    $("breakdown").innerHTML = bd;
+
+    renderTable(r);
+  }
+
+  function syncSegs(){
+    document.querySelectorAll(".seg [data-type]").forEach(function(b){
+      b.setAttribute("aria-checked", b.dataset.type === state.type ? "true" : "false");
+    });
+  }
+  function syncChips(){
+    document.querySelectorAll('.chips[data-chips="wage"] button[data-val]').forEach(function(ch){
+      ch.classList.toggle("on", Number(ch.dataset.val) === state.wage);
+    });
+    document.querySelectorAll('.chips[data-chips="months"] button[data-val]').forEach(function(ch){
+      ch.classList.toggle("on", Number(ch.dataset.val) === state.months);
+    });
+  }
+
+  // ---------- 입력 이벤트 ----------
+  var wageEl = $("wage");
+  wageEl.addEventListener("input", function(){
+    var v = parseMoney(this.value);
+    state.wage = v;
+    this.value = fmtMoney(v);
+    syncChips();
+    render();
+  });
+
+  document.querySelectorAll(".seg [data-type]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.dataset.type === state.type) return;
+      state.type = btn.dataset.type;
+      syncSegs();
+      render();
+    });
+  });
+
+  document.querySelectorAll('.chips[data-chips="wage"] button[data-val]').forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var val = Number(ch.dataset.val);
+      state.wage = val;
+      wageEl.value = fmtMoney(val);
+      syncChips();
+      render();
+    });
+  });
+
+  var monthsEl = $("months");
+  monthsEl.addEventListener("input", function(){
+    var d = String(this.value).replace(/[^0-9]/g, "");
+    if(d === "") return;
+    var n = Number(d);
+    if(n > MAX_MONTHS){ n = MAX_MONTHS; this.value = String(n); }
+    if(n < 1){ n = 1; this.value = "1"; }
+    state.months = n;
+    syncChips();
+    render();
+  });
+  monthsEl.addEventListener("blur", function(){
+    this.value = String(state.months);
+  });
+
+  document.querySelectorAll('.chips[data-chips="months"] button[data-val]').forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var val = Number(ch.dataset.val);
+      state.months = val;
+      monthsEl.value = String(val);
+      syncChips();
+      render();
+    });
+  });
+
+  // ---------- 초기화 ----------
+  $("reset").addEventListener("click", function(){
+    state = { type: DEFAULTS.type, wage: DEFAULTS.wage, months: DEFAULTS.months };
+    wageEl.value = fmtMoney(state.wage);
+    monthsEl.value = String(state.months);
+    syncSegs();
+    syncChips();
+    render();
+  });
+
+  // ---------- 초기 표시 ----------
+  wageEl.value = fmtMoney(state.wage);
+  monthsEl.value = String(state.months);
+  syncSegs();
+  syncChips();
+  render();
+
+  // 콘솔·자동 검증용 (화면 계산과 같은 순수 함수)
+  window.__plcCalc = computeFor;
+  window.__plcRuns = runsFor;
+})();
+</script>
+
+</body>
+</html>

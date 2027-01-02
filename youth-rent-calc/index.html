@@ -593,8 +593,8 @@
   <!-- RESULT 2 : 스탯 + 계산 과정 -->
   <section class="card" aria-live="polite">
     <div class="card-head">
-      <h2><span class="num">3</span>한눈에 보기 · 계산 과정</h2>
-      <span class="side" id="detailSide">세액공제 0원</span>
+      <h2><span class="num">3</span>한눈에 보기</h2>
+      <span class="side" id="detailSide">세액 0원 · 체감 0원</span>
     </div>
     <div class="stat-grid">
       <div class="stat blue">
@@ -1056,7 +1056,7 @@
     $("ageSide").textContent = "만 " + r.age + "세";
     $("rentSide").textContent = "월 " + won(r.rent) + "원";
     $("salarySide").textContent = "세전 · " + fmtMan(r.salary);
-    $("detailSide").textContent = "세액공제 " + won(r.credit) + "원 · 체감 " + won(r.totalBenefit) + "원";
+    $("detailSide").textContent = "세액 " + won(r.credit) + "원 · 체감 " + won(r.totalBenefit) + "원";
 
     // ---- 소득 비교 안내 ----
     if(r.income <= 0){

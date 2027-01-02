@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>layout test (temp)</title>
+<style>body{margin:0}iframe{width:375px;height:900px;border:0;display:block}#out{white-space:pre-wrap;font:12px monospace}</style></head>
+<body>
+<pre id="out">running...</pre>
+<iframe id="f" src="/youth-rent-calc/"></iframe>
+<script>
+(function(){
+  var lines = [], pass = 0, fail = 0;
+  function log(ok, msg){ lines.push((ok ? "PASS " : "FAIL ") + msg); ok ? pass++ : fail++; }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  var f = document.getElementById("f");
+  function ready(){ return new Promise(function(res){ if(f.contentDocument && f.contentDocument.readyState === "complete" && f.contentWindow.__yrcCalc) res(); else f.addEventListener("load", function(){ setTimeout(res, 120); }); }); }
+
+  function setVal(w, id, v){
+    var el = w.document.getElementById(id);
+    el.value = v;
+    el.dispatchEvent(new w.Event("input", { bubbles: true }));
+  }
+  function clickChip(w, group, val){
+    var b = w.document.querySelector('.chips[data-chips="' + group + '"] button[data-val="' + val + '"]');
+    if(!b) throw new Error("chip not found " + group + " " + val);
+    b.click();
+  }
+  function clickHH(w, hh){
+    var b = w.document.querySelector('.seg [data-hh="' + hh + '"]');
+    b.click();
+  }
+  function txt(w, id){ return w.document.getElementById(id).textContent.trim(); }
+  function numText(w, id){ return txt(w, id).replace(/,/g, ""); }
+
+  function measure(w, stateName){
+    var d = w.document, de = d.documentElement;
+    var iw = w.innerWidth;
+    var sw = Math.max(de.scrollWidth, d.body.scrollWidth);
+    var bad = [];
+    var all = d.querySelectorAll("body *");
+    for(var i = 0; i < all.length; i++){
+      var el = all[i];
+      var cs = w.getComputedStyle(el);
+      if(cs.display === "none" || cs.visibility === "hidden") continue;
+      var r = el.getBoundingClientRect();
+      if(r.width === 0 || r.height === 0) continue;
+      if(r.right > iw + 0.5 || r.left < -0.5){
+        // ignore elements clipped by an ancestor with overflow hidden
+        var p = el.parentElement, clipped = false;
+        while(p && p !== d.body){
+          var pcs = w.getComputedStyle(p);
+          if(pcs.overflowX === "hidden" || pcs.overflow === "hidden"){ clipped = true; break; }
+          p = p.parentElement;
+        }
+        if(!clipped) bad.push(el.tagName + "." + (el.className || "") + "[" + Math.round(r.left) + "," + Math.round(r.right) + "]");
+      }
+    }
+    log(sw <= iw + 0.5 && bad.length === 0, "375px [" + stateName + "] innerWidth=" + iw + " scrollWidth=" + sw + " overflow=" + bad.length + (bad.length ? " :: " + bad.slice(0, 4).join(" | ") : ""));
+  }
+  function checkState(w, name, exp){
+    var got = {
+      badge: txt(w, "judgeBadge"),
+      total: numText(w, "totalNum"),
+      rentY: numText(w, "stRentY"),
+      rec: numText(w, "stRec"),
+      rate: numText(w, "stRate"),
+      benefit: numText(w, "stBenefit"),
+      rateBadge: txt(w, "rateBadge")
+    };
+    var ok = true, detail = [];
+    Object.keys(exp).forEach(function(k){
+      if(k === "rateBadgeHas"){ if(got.rateBadge.indexOf(exp[k]) < 0){ ok = false; detail.push(k + "=" + got.rateBadge); } }
+      else if(String(got[k]) !== String(exp[k])){ ok = false; detail.push(k + ": got " + got[k] + " want " + exp[k]); }
+    });
+    log(ok, "UI [" + name + "] " + (ok ? "badge=" + got.badge + " total=" + got.total + " rate=" + got.rate + "% benefit=" + got.benefit : detail.join("; ")));
+  }
+
+  ready().then(async function(){
+    var w = f.contentWindow;
+    await wait(150);
+    // 1) default
+    measure(w, "default");
+    checkState(w, "default", { badge: "충족 (잠정)", total: "1020000", rentY: "6000000", rec: "6000000", rate: "17", benefit: "5922000", rateBadgeHas: "17%" });
+
+    // 2) example 2 via chips: age 33 not a chip -> type 33; income 250만, rent 120만, salary 6,000만
+    setVal(w, "age", "33");
+    clickChip(w, "income", "2500000");
+    clickChip(w, "rent", "1200000");
+    setVal(w, "salary", "60000000");
+    await wait(60);
+    measure(w, "ex2 33/250만/120만/6000만");
+    checkState(w, "ex2", { badge: "충족 (잠정)", total: "2380000", rentY: "14400000", rec: "14000000", rate: "17", benefit: "7418000", rateBadgeHas: "청년 17%" });
+
+    // 3) example 3: age 36 typed, income 300만, rent 80만, salary 6,500만
+    setVal(w, "age", "36");
+    clickChip(w, "income", "3000000");
+    clickChip(w, "rent", "800000");
+    setVal(w, "salary", "65000000");
+    await wait(60);
+    measure(w, "ex3 36/300만/80만/6500만");
+    checkState(w, "ex3", { badge: "연령 외", total: "1440000", rentY: "9600000", rec: "9600000", rate: "15", benefit: "1584000", rateBadgeHas: "15%" });
+
+    // 4) income over: age 26, income 300만, rent 65만, salary 4,500만
+    clickChip(w, "age", "26");
+    clickChip(w, "income", "3000000");
+    clickChip(w, "rent", "650000"),
+    setVal(w, "salary", "45000000");
+    await wait(60);
+    measure(w, "소득 초과 26/300만/65만/4500만");
+    checkState(w, "over", { badge: "초과", total: "1326000", rentY: "7800000", rec: "7800000", rate: "17", benefit: "1458600" });
+
+    // 5) not householder
+    clickHH(w, "no");
+    await wait(60);
+    measure(w, "무주택 세대주 아님");
+    checkState(w, "noHH", { badge: "무주택 아님", total: "0", rec: "0", rate: "0", benefit: "0", rateBadgeHas: "무주택 세대주 아님" });
+    clickHH(w, "yes");
+
+    // 6) salary 1억 -> no tax credit but youth rent ok
+    clickChip(w, "age", "26");
+    clickChip(w, "income", "2000000");
+    clickChip(w, "rent", "500000");
+    clickChip(w, "salary", "100000000");
+    await wait(60);
+    measure(w, "총급여 1억");
+    checkState(w, "salary1억", { badge: "충족 (잠정)", total: "0", rec: "0", rate: "0", benefit: "4800000" });
+
+    // 7) boundary: 18 / 중위100% 2,736,042 / 30만 / 3,000만
+    clickChip(w, "age", "18");
+    clickChip(w, "income", "2736042");
+    clickChip(w, "rent", "300000");
+    clickChip(w, "salary", "30000000");
+    await wait(60);
+    measure(w, "경계 18/중위100%/30만/3000만");
+    checkState(w, "boundary", { badge: "충족 (잠정)", total: "612000", rentY: "3600000", rec: "3600000", rate: "17", benefit: "5473200" });
+
+    // 8) open condition details (layout)
+    var det = w.document.querySelector(".cond-details");
+    det.open = true;
+    await wait(60);
+    measure(w, "주택 조건 토글 열림");
+    det.open = false;
+
+    // 9) reset
+    w.document.getElementById("reset").click();
+    await wait(60);
+    measure(w, "초기화 후 기본값");
+    checkState(w, "reset", { badge: "충족 (잠정)", total: "1020000", rentY: "6000000", rec: "6000000", rate: "17", benefit: "5922000" });
+
+    // 10) very large numbers layout
+    setVal(w, "age", "99");
+    setVal(w, "income", "999999999");
+    setVal(w, "rent", "999999999");
+    setVal(w, "salary", "999999999");
+    await wait(60);
+    measure(w, "최대 입력");
+    checkState(w, "max", { badge: "연령 외", total: "0", rec: "0", rate: "0", benefit: "0" });
+
+    // 11) 35+ chip & 7,000만 chip
+    clickChip(w, "age", "35");
+    clickChip(w, "income", "2500000");
+    clickChip(w, "rent", "1000000");
+    clickChip(w, "salary", "70000000");
+    await wait(60);
+    measure(w, "35+/250만/100만/7000만");
+    checkState(w, "35+", { badge: "연령 외", total: "1800000", rentY: "12000000", rec: "12000000", rate: "15", benefit: "1980000" });
+
+    lines.unshift("SUMMARY PASS=" + pass + " FAIL=" + fail);
+    document.getElementById("out").textContent = lines.join("\n");
+    window.__done = true;
+  }).catch(function(e){
+    document.getElementById("out").textContent = "ERROR " + e + "\n" + lines.join("\n");
+    window.__done = true;
+  });
+})();
+</script>
+</body></html>
